@@ -1,0 +1,410 @@
+{
+  "Bottom of the Well Room 1 Business Scrub": {
+    "category": "scrub",
+    "instances": [
+      {
+        "map": "Banc/BottomOfTheWell/BottomOfTheWell_Static.bcett.byml.zs",
+        "hash": "15945446340598299551",
+        "position": [
+          -32.60087585449219,
+          101.0,
+          0.5236712694168091
+        ],
+        "event": "Enemy_Scrub_Business_GreenPotion_01",
+        "sha": "2e3637b84615460acfcaaabc4be2639e3e0eabc239c81894ec964e3122269670"
+      }
+    ],
+    "single": false,
+    "generator": {
+      "id": 101501,
+      "region": "BOTTOM_OF_THE_WELL_BEHIND_FAKE_WALLS",
+      "tag": "Bottom_of_the_Well",
+      "access": "well",
+      "dungeon": "BOTTOM_OF_THE_WELL"
+    }
+  },
+  "DMC Deku Scrub": {
+    "category": "scrub",
+    "instances": [
+      {
+        "map": "Banc/DeathMountainCrater/DeathMountainCrater_Child_Static.bcett.byml.zs",
+        "hash": "2518138296199711695",
+        "position": [
+          -23.000001907348633,
+          119.13664245605469,
+          33.0
+        ],
+        "event": "Enemy_Scrub_Business_Heart_02",
+        "sha": "ca2887720260eaed0cda91debfd415c3ce47f6ad0450f138999ef06d71716a94"
+      }
+    ],
+    "single": true
+  },
+  "Dodongos Cavern Room 7 Business Scrub": {
+    "category": "scrub",
+    "instances": [
+      {
+        "map": "Banc/DodongoCavern/DodongoCavern_Static.bcett.byml.zs",
+        "hash": "7388739057158296701",
+        "position": [
+          62.74999237060547,
+          100.40372467041016,
+          -94.00000762939453
+        ],
+        "event": "Enemy_Scrub_Business_Item",
+        "sha": "065236f83e80f9b1a761a467df377c2e2e059a0ac5976229aa4206cb5dc4968d"
+      }
+    ],
+    "single": false,
+    "generator": {
+      "id": 101503,
+      "region": "DODONGOS_CAVERN_NEAR_DODONGO_ROOM",
+      "tag": "Dodongos_Cavern",
+      "access": "blast",
+      "dungeon": "DODONGOS_CAVERN"
+    }
+  },
+  "HF Deku Scrub Grotto": {
+    "category": "scrub",
+    "instances": [
+      {
+        "map": "Banc/HyruleField/HyruleField_Adult_Static.bcett.byml.zs",
+        "hash": "1888007325063123154",
+        "position": [
+          25.04631805419922,
+          129.87875366210938,
+          22.06049346923828
+        ],
+        "event": "Enemy_Scrub_Business_Heart_01",
+        "sha": "8d11861fa97a0b8eecfc79b9e55de8c8659391815cc8bc8fbcc6d30a1dda14e9"
+      },
+      {
+        "map": "Banc/HyruleField/HyruleField_Child_Static.bcett.byml.zs",
+        "hash": "10364468093017215295",
+        "position": [
+          25.04631805419922,
+          129.87875366210938,
+          22.06049346923828
+        ],
+        "event": "Enemy_Scrub_Business_Heart_01",
+        "sha": "2d558121dae8ca748be32878bbcbbd116248e3b6da2cee21f975c37f99499233"
+      }
+    ],
+    "single": true
+  },
+  "HF Child Seed Business Scrub": {
+    "category": "scrub",
+    "instances": [
+      {
+        "map": "Banc/HyruleField/HyruleField_Child_Static.bcett.byml.zs",
+        "hash": "12901354557574090016",
+        "position": [
+          -48.383056640625,
+          132.65760803222656,
+          303.5802001953125
+        ],
+        "event": "Enemy_Scrub_Business_DekuSeed_01",
+        "sha": "2d558121dae8ca748be32878bbcbbd116248e3b6da2cee21f975c37f99499233"
+      }
+    ],
+    "single": false,
+    "generator": {
+      "id": 101505,
+      "region": "HYRULE_FIELD",
+      "tag": "Hyrule_Field",
+      "access": "child_blast"
+    }
+  },
+  "HF Child Nut Business Scrub": {
+    "category": "scrub",
+    "instances": [
+      {
+        "map": "Banc/HyruleField/HyruleField_Child_Static.bcett.byml.zs",
+        "hash": "17418042722045679657",
+        "position": [
+          -43.829627990722656,
+          132.65760803222656,
+          305.8605041503906
+        ],
+        "event": "Enemy_Scrub_Business_DekuNuts_01",
+        "sha": "2d558121dae8ca748be32878bbcbbd116248e3b6da2cee21f975c37f99499233"
+      }
+    ],
+    "single": false,
+    "generator": {
+      "id": 101506,
+      "region": "HYRULE_FIELD",
+      "tag": "Hyrule_Field",
+      "access": "child_blast"
+    }
+  },
+  "HF Child Bomb Business Scrub": {
+    "category": "scrub",
+    "instances": [
+      {
+        "map": "Banc/HyruleField/HyruleField_Child_Static.bcett.byml.zs",
+        "hash": "16672855544778411393",
+        "position": [
+          -50.926692962646484,
+          132.65760803222656,
+          299.1006774902344
+        ],
+        "event": "Enemy_Scrub_Business_Bomb_01",
+        "sha": "2d558121dae8ca748be32878bbcbbd116248e3b6da2cee21f975c37f99499233"
+      }
+    ],
+    "single": false,
+    "generator": {
+      "id": 101507,
+      "region": "HYRULE_FIELD",
+      "tag": "Hyrule_Field",
+      "access": "child_blast"
+    }
+  },
+  "Jabu Jabus Belly Deku Scrub": {
+    "category": "scrub",
+    "instances": [
+      {
+        "map": "Banc/InsideJabuJabuBelly/InsideJabuJabuBelly_Static.bcett.byml.zs",
+        "hash": "9496373148524757782",
+        "position": [
+          -27.668771743774414,
+          74.11381530761719,
+          -42.52000045776367
+        ],
+        "event": "Enemy_Scrub_Business_Item",
+        "sha": "928ceebe15ce54014ce52600fc809b9e16ee0ad61922723542d5dee62879165a"
+      }
+    ],
+    "single": false
+  },
+  "KF Stick Pouch Business Scrub": {
+    "category": "scrub",
+    "instances": [
+      {
+        "map": "Banc/KokiriForest/KokiriForest_Adult_Static.bcett.byml.zs",
+        "hash": "7488448334396031424",
+        "position": [
+          -128.02499389648438,
+          114.5868148803711,
+          -15.308647155761719
+        ],
+        "event": "Enemy_Scrub_Business_DekuStickPouch_01",
+        "sha": "52404700ee989d08f7a1a5e556bd97dc56490137355dec58863321d6fd81f899"
+      },
+      {
+        "map": "Banc/KokiriForest/KokiriForest_Child_Static.bcett.byml.zs",
+        "hash": "182031956235860994",
+        "position": [
+          -128.02499389648438,
+          114.5868148803711,
+          -15.308647155761719
+        ],
+        "event": "Enemy_Scrub_Business_DekuStickPouch_01",
+        "sha": "59398f2cdf1b71c0d8331244e51be60608efd2f71aa805c6af67d74710c8bc32"
+      }
+    ],
+    "single": true,
+    "generator": {
+      "id": 101509,
+      "region": "KOKIRI_FOREST",
+      "tag": "Kokiri_Forest",
+      "access": "any"
+    }
+  },
+  "LW Deku Scrub Grotto Front": {
+    "category": "scrub",
+    "instances": [
+      {
+        "map": "Banc/LostWood/LostWood_Adult_Static.bcett.byml.zs",
+        "hash": "5764461665617243979",
+        "position": [
+          7.300881385803223,
+          82.89146423339844,
+          -85.59039306640625
+        ],
+        "event": "Enemy_Scrub_Business_DekuNutsPouch_01",
+        "sha": "bbccba7ddb9b7fe6fb7fa83f016f9dd206eaf5e72ddd7bfabcffcaf28bcb369d"
+      },
+      {
+        "map": "Banc/LostWood/LostWood_Child_Static.bcett.byml.zs",
+        "hash": "4328741615941752705",
+        "position": [
+          7.300881385803223,
+          82.89146423339844,
+          -85.59039306640625
+        ],
+        "event": "Enemy_Scrub_Business_DekuNutsPouch_01",
+        "sha": "ca00303215ccaa1572778fb81954d352191693357c752612a14e7c62e6ced4d2"
+      }
+    ],
+    "single": true
+  },
+  "LW Deku Scrub Near Bridge": {
+    "category": "scrub",
+    "instances": [
+      {
+        "map": "Banc/LostWood/LostWood_Adult_Static.bcett.byml.zs",
+        "hash": "11192313919554167152",
+        "position": [
+          -45.24309158325195,
+          95.2301025390625,
+          72.55038452148438
+        ],
+        "event": "Enemy_Scrub_Business_DekuStickPouch_01",
+        "sha": "bbccba7ddb9b7fe6fb7fa83f016f9dd206eaf5e72ddd7bfabcffcaf28bcb369d"
+      },
+      {
+        "map": "Banc/LostWood/LostWood_Child_Static.bcett.byml.zs",
+        "hash": "5406759280757349546",
+        "position": [
+          -45.24309158325195,
+          95.2301025390625,
+          72.55038452148438
+        ],
+        "event": "Enemy_Scrub_Business_DekuStickPouch_01",
+        "sha": "ca00303215ccaa1572778fb81954d352191693357c752612a14e7c62e6ced4d2"
+      }
+    ],
+    "single": true
+  },
+  "LW Deku Scrub Grotto Rear": {
+    "category": "scrub",
+    "instances": [
+      {
+        "map": "Banc/LostWood/LostWood_Adult_Static.bcett.byml.zs",
+        "hash": "14619830301496284497",
+        "position": [
+          8.790180206298828,
+          82.89146423339844,
+          -89.40662384033203
+        ],
+        "event": "Enemy_Scrub_Business_Arrow_01",
+        "sha": "bbccba7ddb9b7fe6fb7fa83f016f9dd206eaf5e72ddd7bfabcffcaf28bcb369d"
+      },
+      {
+        "map": "Banc/LostWood/LostWood_Child_Static.bcett.byml.zs",
+        "hash": "2214083465643671502",
+        "position": [
+          8.790180206298828,
+          82.89146423339844,
+          -89.40662384033203
+        ],
+        "event": "Enemy_Scrub_Business_DekuSeed_01",
+        "sha": "ca00303215ccaa1572778fb81954d352191693357c752612a14e7c62e6ced4d2"
+      }
+    ],
+    "single": false
+  },
+  "LW Potion Business Scrub": {
+    "category": "scrub",
+    "instances": [
+      {
+        "map": "Banc/LostWood/LostWood_Child_Static.bcett.byml.zs",
+        "hash": "15048088372638595204",
+        "position": [
+          19.234195709228516,
+          99.91607666015625,
+          -51.2081184387207
+        ],
+        "event": "Enemy_Scrub_Business_Potion",
+        "sha": "ca00303215ccaa1572778fb81954d352191693357c752612a14e7c62e6ced4d2"
+      },
+      {
+        "map": "Banc/LostWood/LostWood_Child_Static.bcett.byml.zs",
+        "hash": "11385057993574159532",
+        "position": [
+          19.234195709228516,
+          99.91607666015625,
+          -51.2081184387207
+        ],
+        "event": "Enemy_Scrub_Business_Potion",
+        "sha": "ca00303215ccaa1572778fb81954d352191693357c752612a14e7c62e6ced4d2"
+      }
+    ],
+    "single": false,
+    "generator": {
+      "id": 101513,
+      "region": "LOST_WOODS",
+      "tag": "Lost_Woods",
+      "access": "child"
+    }
+  },
+  "LW Bug Business Scrub": {
+    "category": "scrub",
+    "instances": [
+      {
+        "map": "Banc/LostWood/LostWood_Child_Static.bcett.byml.zs",
+        "hash": "2569517939889411425",
+        "position": [
+          12.199999809265137,
+          100.0,
+          -41.20000076293945
+        ],
+        "event": "Enemy_Scrub_Business_Item_SellBug",
+        "sha": "ca00303215ccaa1572778fb81954d352191693357c752612a14e7c62e6ced4d2"
+      }
+    ],
+    "single": false,
+    "generator": {
+      "id": 101514,
+      "region": "LOST_WOODS",
+      "tag": "Lost_Woods",
+      "access": "child"
+    }
+  },
+  "Shadow Temple Room 9 Business Scrub": {
+    "category": "scrub",
+    "instances": [
+      {
+        "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+        "hash": "8721287453021850502",
+        "position": [
+          119.01168823242188,
+          61.400001525878906,
+          85.63959503173828
+        ],
+        "event": "Enemy_Scrub_Business_GreenPotion_01",
+        "sha": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563"
+      }
+    ],
+    "single": false,
+    "generator": {
+      "id": 101515,
+      "region": "SHADOW_TEMPLE_HUGE_PIT",
+      "tag": "Shadow_Temple",
+      "access": "pit",
+      "dungeon": "SHADOW_TEMPLE"
+    }
+  },
+  "Kak Granny's Shop": {
+    "category": "merchant",
+    "chart": "Npc_Hylia_053_Adult",
+    "targets": [
+      83
+    ]
+  },
+  "Wasteland Carpet Salesman": {
+    "category": "merchant",
+    "chart": "Npc_Hylia_044_Adult",
+    "targets": [
+      12,
+      13
+    ]
+  },
+  "ZR Magic Bean Salesman": {
+    "category": "merchant",
+    "chart": "Npc_Hylia_047_Child",
+    "targets": [
+      1
+    ]
+  },
+  "GC Medigoron": {
+    "category": "merchant",
+    "chart": "Npc_Goron_Medigoron_Adult",
+    "targets": [
+      2,
+      5
+    ]
+  }
+}

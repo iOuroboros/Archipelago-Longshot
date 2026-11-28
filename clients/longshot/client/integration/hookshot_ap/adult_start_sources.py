@@ -1,0 +1,8 @@
+"""Original-resource fingerprints for the experimental new-game adult start."""
+SOURCES = {'Sequence/FormalSequence.root.ainb': '0af368cf5f7ef43f37f3621a6d05aec38067ca29f9c36d4ec6703a4e8246cf3a', 'Sequence/Opening.module.ainb': '8b83a8592f0c23e47966a5df375da2919c340ba8072acdab2c0e8016474c284d', 'EventFlow/OpeningEvent.bfevfl.zs': '03b33911f42f5fdcd81dfc24b1a6f18cc8d5aafc61f02a6a345927b2d85818d5', 'EventFlow/Dm_TimeTemple_0055.bfevfl.zs': 'c9ec66fbaf7fc77fc71f7752cc8a95d62d731b1809f0d0c2d8cbda888e554d15', 'EventFlow/Dm_TimeTemple_0065.bfevfl.zs': '575fa43fb11788061b0a63afca85206501ad29bb46931f81a121b57c39cb6970', 'Banc/Market/Market_Adult_Static.bcett.byml.zs': '58c731622a53cec17a47e4f56f943b79e2b0200f181747cd8bfff411f00de15a', 'EventFlow/AllSage.bfevfl.zs': 'f8d2c58dd2f18e542a020bea73f38d3b5cae918c1baaac9054cdd5590a8bfb12', 'EventFlow/DoorOfTime.bfevfl.zs': '2956fa7a8065dcfd5ff1f247b0ea39d01669e102a28411e38d95c1d0c31595c3', 'RSDB/GameEventBaseSetting.Product.111.rstbl.byml.zs': '7e49ed503514a3648a02de6c308331c8370518a3600c71fde43c92cd5f252489', 'Banc/GameBancParam/Market_Adult.game__banc__GameBancParam.bgyml': '1ac4aae9954c0acde432f7aa2d2cfb4c9b542e0645e9707f0f4b7fde2dfb4137', 'GameData/GameDataList.Product.110.byml.zs': 'a704d680e7e1ac249c13d7407d6ae5bebabeb672e51dcc6d11be4dec6f553c99'}
+
+SOURCES['EventFlow/Market_Adult_Field_AdultToChild.bfevfl.zs'] = 'b82fe03dfa1527e2d6476e72b375065b37804acb734e8657ceffe277b4de0a6e'
+
+SOURCES['EventFlow/Market_Child_Field_ChildToAdult.bfevfl.zs'] = 'aa5f90ef2e39c81be6ee867fb0f583a5e0530ae79f20d94778ae21a854e92ec2'
+
+SOURCES['EventFlow/ReplaceEquipmentForEraChange.bfevfl.zs'] = '6291ae4d02d6b7e2557be5eab7912e58b3077a7c17dc3bfac9ec8b9bd641d030'

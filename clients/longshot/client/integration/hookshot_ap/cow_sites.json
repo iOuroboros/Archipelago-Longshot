@@ -1,0 +1,174 @@
+{
+  "HF Cow Grotto Cow": {
+    "source": "Animal_Cow",
+    "pack_sha256": "db848ba708f15b2b947b65d61bfbba339466f5a84715f1ad329bc77b76df452c",
+    "instances": [
+      {
+        "map": "Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs",
+        "hash": "1795271317212409607",
+        "position": [
+          -257.5594177246094,
+          120.2879867553711,
+          129.3490447998047
+        ],
+        "map_sha256": "df9363cfb0345563a93eaf4d655d5f4d4616eebc40396e09259117b15f31c54e"
+      },
+      {
+        "map": "Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs",
+        "hash": "4825657261695689152",
+        "position": [
+          -257.5594177246094,
+          120.2879867553711,
+          129.3490447998047
+        ],
+        "map_sha256": "3a09adf6e35a94d8abbeed353c05d5a7b4082d91712203bc8ab3df5514829886"
+      }
+    ]
+  },
+  "DMT Cow Grotto Cow": {
+    "source": "Animal_Cow",
+    "pack_sha256": "db848ba708f15b2b947b65d61bfbba339466f5a84715f1ad329bc77b76df452c",
+    "instances": [
+      {
+        "map": "Banc/DeathMountainTrail/DeathMountainTrail_Adult_Dynamic.bcett.byml.zs",
+        "hash": "15885469363360155465",
+        "position": [
+          -25.30821418762207,
+          63.71414566040039,
+          -13.922651290893555
+        ],
+        "map_sha256": "d3e8ead2625d84c1ff3ecff5b8d9a911bdad17435a8f1b4652ec6f71d3b203b0"
+      },
+      {
+        "map": "Banc/DeathMountainTrail/DeathMountainTrail_Child_Dynamic.bcett.byml.zs",
+        "hash": "6253945510651149508",
+        "position": [
+          -25.30821418762207,
+          63.71414566040039,
+          -13.922651290893555
+        ],
+        "map_sha256": "8cc99934aba45dcf82424153c2f791ba12f8005678be59f3e587a83036cd4ee3"
+      }
+    ]
+  },
+  "Kak Impas House Cow": {
+    "source": "Animal_Cow",
+    "pack_sha256": "db848ba708f15b2b947b65d61bfbba339466f5a84715f1ad329bc77b76df452c",
+    "instances": [
+      {
+        "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Alternative_Dynamic.bcett.byml.zs",
+        "hash": "17113125743534325889",
+        "position": [
+          -46.742408752441406,
+          104.60626983642578,
+          114.63538360595703
+        ],
+        "map_sha256": "474caad617c1337457005a42d522ea465c082774a3e3b9d5ee841f00b7c3398a"
+      },
+      {
+        "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Dynamic.bcett.byml.zs",
+        "hash": "13825940715109866119",
+        "position": [
+          -46.742408752441406,
+          104.60626983642578,
+          114.63538360595703
+        ],
+        "map_sha256": "e7d260c9d73571b8eac2cde464647347cf81ace415b628f62d3efa275621cdbb"
+      },
+      {
+        "map": "Banc/KakarikoVillage/KakarikoVillage_Child_Dynamic.bcett.byml.zs",
+        "hash": "3581309213670406493",
+        "position": [
+          -46.742408752441406,
+          104.60626983642578,
+          114.63538360595703
+        ],
+        "map_sha256": "5128bdeafa7b752f4c920742f3cfa44853d2da1ddaa8183fc09cc1e5f0cb80b7"
+      }
+    ]
+  },
+  "GV Cow": {
+    "source": "Animal_Cow_GerudoValley",
+    "pack_sha256": "fe2cfbe031c610129fd471079f8124bbde53a30dd938ce36d5a66e2789b68748",
+    "instances": [
+      {
+        "map": "Banc/GerudoValley/GerudoValley_Child_Static.bcett.byml.zs",
+        "hash": "9796879244811108931",
+        "position": [
+          -7.852426528930664,
+          47.1987419128418,
+          -15.228241920471191
+        ],
+        "map_sha256": "53fc67daf666fe67876c06ec3b2f54a3f28d4319b87400b6092fd3b42a07a7e4"
+      }
+    ]
+  },
+  "GF Fortress Cow": {
+    "source": "Animal_Cow_GerudoFortress",
+    "pack_sha256": "706468fdee814c7c6ba3c9232d8a9960ce0546691815e1056a5864436e251676",
+    "instances": [
+      {
+        "map": "Banc/GerudoFortress/GerudoFortress_Adult_Static.bcett.byml.zs",
+        "hash": "11341244778524449886",
+        "position": [
+          58.20341873168945,
+          115.0,
+          56.26913833618164
+        ],
+        "map_sha256": "b530d1707f1100b51f2f167e985de8e376776c0ded0e6dea5afe593050eafd81"
+      }
+    ]
+  },
+  "LLR Stable North Cow": {
+    "source": "Animal_Cow",
+    "pack_sha256": "db848ba708f15b2b947b65d61bfbba339466f5a84715f1ad329bc77b76df452c",
+    "instances": [
+      {
+        "map": "Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs",
+        "hash": "6142142215325798939",
+        "position": [
+          -85.27428436279297,
+          150.6909637451172,
+          204.98915100097656
+        ],
+        "map_sha256": "df9363cfb0345563a93eaf4d655d5f4d4616eebc40396e09259117b15f31c54e"
+      },
+      {
+        "map": "Banc/HyruleField/HyruleField_Child_Static.bcett.byml.zs",
+        "hash": "5665703420335364217",
+        "position": [
+          -85.3897476196289,
+          150.6909637451172,
+          204.94381713867188
+        ],
+        "map_sha256": "2d558121dae8ca748be32878bbcbbd116248e3b6da2cee21f975c37f99499233"
+      }
+    ]
+  },
+  "LLR Stable South Cow": {
+    "source": "Animal_Cow",
+    "pack_sha256": "db848ba708f15b2b947b65d61bfbba339466f5a84715f1ad329bc77b76df452c",
+    "instances": [
+      {
+        "map": "Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs",
+        "hash": "14685178647961621150",
+        "position": [
+          -85.96954345703125,
+          150.6909637451172,
+          208.23947143554688
+        ],
+        "map_sha256": "df9363cfb0345563a93eaf4d655d5f4d4616eebc40396e09259117b15f31c54e"
+      },
+      {
+        "map": "Banc/HyruleField/HyruleField_Child_Static.bcett.byml.zs",
+        "hash": "2139721051512122393",
+        "position": [
+          -86.10392761230469,
+          150.6909637451172,
+          208.55245971679688
+        ],
+        "map_sha256": "2d558121dae8ca748be32878bbcbbd116248e3b6da2cee21f975c37f99499233"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1695 @@
+{
+  "Deku Tree Map Chest": {
+    "actor": "8579518566955184384",
+    "map": "Banc/InsideTheDekuTree/InsideTheDekuTree_Static.bcett.byml.zs",
+    "map_sha256": "6f312c0424dfbafb9d072662fe329c9eec0892580a2905b1730f907adc48e809",
+    "vanilla": "Item_Dungeon_Map",
+    "category": "chest",
+    "position": [
+      6.513911247253418,
+      108.4000015258789,
+      7.246145248413086
+    ],
+    "evidence": "unique dungeon + vanilla item; native gameplay pending",
+    "event": "InsideTheDekuTree_GetMap"
+  },
+  "Deku Tree Compass Chest": {
+    "actor": "9284193025315608699",
+    "map": "Banc/InsideTheDekuTree/InsideTheDekuTree_Static.bcett.byml.zs",
+    "map_sha256": "6f312c0424dfbafb9d072662fe329c9eec0892580a2905b1730f907adc48e809",
+    "vanilla": "Item_Dungeon_Compass",
+    "category": "chest",
+    "position": [
+      -48.2940673828125,
+      120.36531066894531,
+      0.0
+    ],
+    "evidence": "unique dungeon + vanilla item; native gameplay pending",
+    "event": "InsideTheDekuTree_GetCompass"
+  },
+  "Dodongos Cavern Map Chest": {
+    "actor": "8291119063305855945",
+    "map": "Banc/DodongoCavern/DodongoCavern_Dynamic.bcett.byml.zs",
+    "map_sha256": "ee20f93a2627632d20253c1374c1450ade81520175dee914acd8de772b2f0462",
+    "vanilla": "Item_Dungeon_Map",
+    "category": "chest",
+    "position": [
+      -26.500003814697266,
+      100.25000762939453,
+      -37.999996185302734
+    ],
+    "evidence": "unique dungeon + vanilla item; native gameplay pending",
+    "event": "DodongoCavern_GetMap"
+  },
+  "Dodongos Cavern Compass Chest": {
+    "actor": "17531994809974271603",
+    "map": "Banc/DodongoCavern/DodongoCavern_Static.bcett.byml.zs",
+    "map_sha256": "065236f83e80f9b1a761a467df377c2e2e059a0ac5976229aa4206cb5dc4968d",
+    "vanilla": "Item_Dungeon_Compass",
+    "category": "chest",
+    "position": [
+      -49.0,
+      103.6193618774414,
+      7.500003814697266
+    ],
+    "evidence": "unique dungeon + vanilla item; native gameplay pending",
+    "event": "DodongoCavern_GetCompass"
+  },
+  "Jabu Jabus Belly Map Chest": {
+    "actor": "14933854942830098290",
+    "map": "Banc/InsideJabuJabuBelly/InsideJabuJabuBelly_Static.bcett.byml.zs",
+    "map_sha256": "928ceebe15ce54014ce52600fc809b9e16ee0ad61922723542d5dee62879165a",
+    "vanilla": "Item_Dungeon_Map",
+    "category": "chest",
+    "position": [
+      37.70000076293945,
+      77.55000305175781,
+      -57.118343353271484
+    ],
+    "evidence": "unique dungeon + vanilla item; native gameplay pending"
+  },
+  "Jabu Jabus Belly Compass Chest": {
+    "actor": "3510516276638146208",
+    "map": "Banc/InsideJabuJabuBelly/InsideJabuJabuBelly_Static.bcett.byml.zs",
+    "map_sha256": "928ceebe15ce54014ce52600fc809b9e16ee0ad61922723542d5dee62879165a",
+    "vanilla": "Item_Dungeon_Compass",
+    "category": "chest",
+    "position": [
+      25.51691436767578,
+      92.29351806640625,
+      -175.93125915527344
+    ],
+    "evidence": "unique dungeon + vanilla item; native gameplay pending",
+    "event": "InsideJabuJabuBelly_TreasureBoxWithRuto12"
+  },
+  "Forest Temple Map Chest": {
+    "actor": "3174893090599461927",
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "vanilla": "Item_Dungeon_Map",
+    "category": "chest",
+    "position": [
+      38.75251007080078,
+      101.41349029541016,
+      -35.749996185302734
+    ],
+    "evidence": "unique dungeon + vanilla item; native gameplay pending",
+    "event": "ForesetTemple_GetMap"
+  },
+  "Forest Temple Blue Poe Chest": {
+    "actor": "6948525240950728236",
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "vanilla": "Item_Dungeon_Compass",
+    "category": "chest",
+    "position": [
+      17.084999084472656,
+      114.8189926147461,
+      -63.61600112915039
+    ],
+    "evidence": "unique dungeon + vanilla item; native gameplay pending",
+    "event": "ForesetTemple_GetCompass"
+  },
+  "Fire Temple Map Chest": {
+    "actor": "3688520809244472975",
+    "map": "Banc/FireTemple/FireTemple_Dynamic.bcett.byml.zs",
+    "map_sha256": "f8b67e31f890995772ea793a2dd64969a1c54fd0e924f5a2ca1eabec1b5c3622",
+    "vanilla": "Item_Dungeon_Map",
+    "category": "chest",
+    "position": [
+      58.22758483886719,
+      147.08131408691406,
+      40.551998138427734
+    ],
+    "evidence": "unique dungeon + vanilla item; native gameplay pending",
+    "event": "FireTemple_GetCompass"
+  },
+  "Fire Temple Compass Chest": {
+    "actor": "16713240760352215634",
+    "map": "Banc/FireTemple/FireTemple_Static.bcett.byml.zs",
+    "map_sha256": "8f5597d740e41551105e0ff9a22f405ce0f74268d170aa6acec4dee46d533983",
+    "vanilla": "Item_Dungeon_Compass",
+    "category": "chest",
+    "position": [
+      34.136070251464844,
+      147.06590270996094,
+      -5.745555877685547
+    ],
+    "evidence": "unique dungeon + vanilla item; native gameplay pending",
+    "event": "FireTemple_GetMap"
+  },
+  "Water Temple Map Chest": {
+    "actor": "16384925224245172970",
+    "map": "Banc/WaterTemple/WaterTemple_Static.bcett.byml.zs",
+    "map_sha256": "5a7717cb6658ce61a89888f1bb2d69880bfef2d455c86b57a14ba5314de18d53",
+    "vanilla": "Item_Dungeon_Map",
+    "category": "chest",
+    "position": [
+      36.75,
+      119.51000213623047,
+      -4.489998817443848
+    ],
+    "evidence": "unique dungeon + vanilla item; native gameplay pending",
+    "event": "WaterTemple_GetMap"
+  },
+  "Water Temple Compass Chest": {
+    "actor": "16424266294822218796",
+    "map": "Banc/WaterTemple/WaterTemple_Static.bcett.byml.zs",
+    "map_sha256": "5a7717cb6658ce61a89888f1bb2d69880bfef2d455c86b57a14ba5314de18d53",
+    "vanilla": "Item_Dungeon_Compass",
+    "category": "chest",
+    "position": [
+      -68.2562484741211,
+      104.26000213623047,
+      20.149999618530273
+    ],
+    "evidence": "unique dungeon + vanilla item; native gameplay pending",
+    "event": "WaterTemple_GetCompass"
+  },
+  "Spirit Temple Map Chest": {
+    "actor": "13852283723126411131",
+    "map": "Banc/SpiritTemple/SpiritTemple_Static.bcett.byml.zs",
+    "map_sha256": "54d405e241c291bb424a2a780ee5cba0db00a9a6ca1fb162b8d3cb88c17b9277",
+    "vanilla": "Item_Dungeon_Map",
+    "category": "chest",
+    "position": [
+      0.0,
+      114.1500015258789,
+      -57.58060073852539
+    ],
+    "evidence": "unique dungeon + vanilla item; native gameplay pending"
+  },
+  "Spirit Temple Compass Chest": {
+    "actor": "15633505270333176438",
+    "map": "Banc/SpiritTemple/SpiritTemple_Static.bcett.byml.zs",
+    "map_sha256": "54d405e241c291bb424a2a780ee5cba0db00a9a6ca1fb162b8d3cb88c17b9277",
+    "vanilla": "Item_Dungeon_Compass",
+    "category": "chest",
+    "position": [
+      13.0,
+      104.76075744628906,
+      -63.74300003051758
+    ],
+    "evidence": "unique dungeon + vanilla item; native gameplay pending",
+    "event": "SpiritTemple_GetCompass"
+  },
+  "Shadow Temple Map Chest": {
+    "actor": "13528903653876646082",
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "vanilla": "Item_Dungeon_Map",
+    "category": "chest",
+    "position": [
+      2.63100004196167,
+      90.54215240478516,
+      -26.214271545410156
+    ],
+    "evidence": "unique dungeon + vanilla item; native gameplay pending",
+    "event": "ShadowTemple_GetMap"
+  },
+  "Shadow Temple Compass Chest": {
+    "actor": "1733372171176975157",
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "vanilla": "Item_Dungeon_Compass",
+    "category": "chest",
+    "position": [
+      84.08194732666016,
+      87.31476593017578,
+      22.87545394897461
+    ],
+    "evidence": "unique dungeon + vanilla item; native gameplay pending",
+    "event": "ShadowTemple_GetCompass"
+  },
+  "Bottom of the Well Map Chest": {
+    "actor": "9466613428674883506",
+    "map": "Banc/BottomOfTheWell/BottomOfTheWell_Dynamic.bcett.byml.zs",
+    "map_sha256": "1013e1300c9e0a9956c923fd717a48d482027084118976e3b83043139dc56703",
+    "vanilla": "Item_Dungeon_Map",
+    "category": "chest",
+    "position": [
+      18.319231033325195,
+      87.44866180419922,
+      1.1546916961669922
+    ],
+    "evidence": "unique dungeon + vanilla item; native gameplay pending"
+  },
+  "Bottom of the Well Compass Chest": {
+    "actor": "14911602953212243797",
+    "map": "Banc/BottomOfTheWell/BottomOfTheWell_Dynamic.bcett.byml.zs",
+    "map_sha256": "1013e1300c9e0a9956c923fd717a48d482027084118976e3b83043139dc56703",
+    "vanilla": "Item_Dungeon_Compass",
+    "category": "chest",
+    "position": [
+      -12.394590377807617,
+      100.11688995361328,
+      -10.958719253540039
+    ],
+    "evidence": "unique dungeon + vanilla item; native gameplay pending",
+    "event": "BottomOfTheWell_GetCompass"
+  },
+  "Ice Cavern Map Chest": {
+    "actor": "11498802739257120175",
+    "map": "Banc/IceCavern/IceCavern_Static.bcett.byml.zs",
+    "map_sha256": "8a851c5e70b2243e7a8aa47e6cfcc0817371939cad8d048f745c0563fbfde78d",
+    "vanilla": "Item_Dungeon_Map",
+    "category": "chest",
+    "position": [
+      3.380000114440918,
+      113.71260833740234,
+      -80.19999694824219
+    ],
+    "evidence": "unique dungeon + vanilla item; native gameplay pending"
+  },
+  "Ice Cavern Compass Chest": {
+    "actor": "13542013937093159888",
+    "map": "Banc/IceCavern/IceCavern_Static.bcett.byml.zs",
+    "map_sha256": "8a851c5e70b2243e7a8aa47e6cfcc0817371939cad8d048f745c0563fbfde78d",
+    "vanilla": "Item_Dungeon_Compass",
+    "category": "chest",
+    "position": [
+      90.21640014648438,
+      104.51268005371094,
+      2.9221553802490234
+    ],
+    "evidence": "unique dungeon + vanilla item; native gameplay pending"
+  },
+  "Forest Temple Boss Key Chest": {
+    "actor": "5306318520835485827",
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "vanilla": "Item_Dungeon_BossKey",
+    "category": "chest",
+    "position": [
+      -49.459999084472656,
+      129.5,
+      -63.70591735839844
+    ],
+    "evidence": "unique dungeon + vanilla item; native gameplay pending",
+    "event": "ForesetTemple_GetBossKey"
+  },
+  "Fire Temple Boss Key Chest": {
+    "actor": "14060099092170010696",
+    "map": "Banc/FireTemple/FireTemple_Static.bcett.byml.zs",
+    "map_sha256": "8f5597d740e41551105e0ff9a22f405ce0f74268d170aa6acec4dee46d533983",
+    "vanilla": "Item_Dungeon_BossKey",
+    "category": "chest",
+    "position": [
+      -5.062701225280762,
+      100.9000015258789,
+      -8.699999809265137
+    ],
+    "evidence": "unique dungeon + vanilla item; native gameplay pending",
+    "event": "ForesetTemple_GetBossKey"
+  },
+  "Water Temple Boss Key Chest": {
+    "actor": "10378828369334876242",
+    "map": "Banc/WaterTemple/WaterTemple_Static.bcett.byml.zs",
+    "map_sha256": "5a7717cb6658ce61a89888f1bb2d69880bfef2d455c86b57a14ba5314de18d53",
+    "vanilla": "Item_Dungeon_BossKey",
+    "category": "chest",
+    "position": [
+      33.119998931884766,
+      103.65535736083984,
+      -81.48907470703125
+    ],
+    "evidence": "unique dungeon + vanilla item; native gameplay pending",
+    "event": "ForesetTemple_GetBossKey"
+  },
+  "Spirit Temple Boss Key Chest": {
+    "actor": "16272168033146555902",
+    "map": "Banc/SpiritTemple/SpiritTemple_Static.bcett.byml.zs",
+    "map_sha256": "54d405e241c291bb424a2a780ee5cba0db00a9a6ca1fb162b8d3cb88c17b9277",
+    "vanilla": "Item_Dungeon_BossKey",
+    "category": "chest",
+    "position": [
+      19.799999237060547,
+      151.02000427246094,
+      -65.08999633789062
+    ],
+    "evidence": "unique dungeon + vanilla item; native gameplay pending",
+    "event": "ForesetTemple_GetBossKey"
+  },
+  "Shadow Temple Boss Key Chest": {
+    "actor": "9221365632831348137",
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "vanilla": "Item_Dungeon_BossKey",
+    "category": "chest",
+    "position": [
+      -173.22999572753906,
+      41.40999984741211,
+      -69.0999984741211
+    ],
+    "evidence": "unique dungeon + vanilla item; native gameplay pending",
+    "event": "ForesetTemple_GetBossKey"
+  },
+  "Ganon's Castle Tower Boss Key Chest": {
+    "actor": "17092385671602176550",
+    "map": "Banc/InsideGanonCastle/InsideGanonCastle_Static.bcett.byml.zs",
+    "map_sha256": "632468a2edcd973a5ac758a98b196bc24b8e1b8e623222e66a204f4e245cf649",
+    "vanilla": "Item_Dungeon_BossKey",
+    "category": "chest",
+    "position": [
+      0.0731363296508789,
+      149.6500244140625,
+      -24.685300827026367
+    ],
+    "evidence": "unique dungeon + vanilla item; native gameplay pending"
+  },
+  "Dodongos Cavern Bomb Bag Chest": {
+    "actor": "12161709650443144121",
+    "map": "Banc/DodongoCavern/DodongoCavern_Static.bcett.byml.zs",
+    "map_sha256": "065236f83e80f9b1a761a467df377c2e2e059a0ac5976229aa4206cb5dc4968d",
+    "vanilla": "Item_BombBag_Small",
+    "category": "chest",
+    "position": [
+      39.0,
+      115.71800231933594,
+      -23.000003814697266
+    ],
+    "evidence": "unique equipment chest + native named acquisition event; gameplay pending",
+    "event": "Get_StoneOfFire_GetBombBag"
+  },
+  "Jabu Jabus Belly Boomerang Chest": {
+    "actor": "5527401621172639818",
+    "map": "Banc/InsideJabuJabuBelly/InsideJabuJabuBelly_Static.bcett.byml.zs",
+    "map_sha256": "928ceebe15ce54014ce52600fc809b9e16ee0ad61922723542d5dee62879165a",
+    "vanilla": "Item_Boomerang",
+    "category": "chest",
+    "position": [
+      -31.303817749023438,
+      92.3927993774414,
+      -131.90882873535156
+    ],
+    "evidence": "unique equipment chest + native named acquisition event; gameplay pending",
+    "event": "InsideJabuJabuBelly_TreasureBoxWithRuto09"
+  },
+  "Forest Temple Bow Chest": {
+    "actor": "11082303891540711688",
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "vanilla": "Item_Range_Bow",
+    "category": "chest",
+    "position": [
+      0.19999997317790985,
+      114.7607192993164,
+      -68.5
+    ],
+    "evidence": "unique equipment chest + native named acquisition event; gameplay pending",
+    "event": "ForestTemple_GetBow"
+  },
+  "Fire Temple Megaton Hammer Chest": {
+    "actor": "12083259659219538030",
+    "map": "Banc/FireTemple/FireTemple_Static.bcett.byml.zs",
+    "map_sha256": "8f5597d740e41551105e0ff9a22f405ce0f74268d170aa6acec4dee46d533983",
+    "vanilla": "Item_Hammer",
+    "category": "chest",
+    "position": [
+      -31.76620864868164,
+      196.10000610351562,
+      -12.711023330688477
+    ],
+    "evidence": "unique equipment chest + native named acquisition event; gameplay pending",
+    "event": "FireTemple_GetHammer"
+  },
+  "Water Temple Longshot Chest": {
+    "actor": "18059711820131847165",
+    "map": "Banc/WaterTemple/WaterTemple_Static.bcett.byml.zs",
+    "map_sha256": "5a7717cb6658ce61a89888f1bb2d69880bfef2d455c86b57a14ba5314de18d53",
+    "vanilla": "Item_Longshot",
+    "category": "chest",
+    "position": [
+      -77.9000015258789,
+      126.600341796875,
+      -99.1657485961914
+    ],
+    "evidence": "unique equipment chest + native named acquisition event; gameplay pending",
+    "event": "WaterTemple_Room07_LongHook_FocusOnGimmick"
+  },
+  "Shadow Temple Hover Boots Chest": {
+    "actor": "14535080241831873137",
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "vanilla": "Item_HoverBoot",
+    "category": "chest",
+    "position": [
+      -72.6235580444336,
+      90.52069854736328,
+      -10.149049758911133
+    ],
+    "evidence": "unique equipment chest + native named acquisition event; gameplay pending",
+    "event": "SageOfShdawo_GetHoverBoots"
+  },
+  "Bottom of the Well Lens of Truth Chest": {
+    "actor": "16654774376625985726",
+    "map": "Banc/BottomOfTheWell/BottomOfTheWell_Static.bcett.byml.zs",
+    "map_sha256": "2e3637b84615460acfcaaabc4be2639e3e0eabc239c81894ec964e3122269670",
+    "vanilla": "Item_GlassTruth",
+    "category": "chest",
+    "position": [
+      -0.04537588357925415,
+      92.42119598388672,
+      -110.26893615722656
+    ],
+    "evidence": "unique equipment chest + native named acquisition event; gameplay pending",
+    "event": "BottomOfTheWell_GetGlassTruth"
+  },
+  "Ice Cavern Iron Boots Chest": {
+    "actor": "6859289214373847284",
+    "map": "Banc/IceCavern/IceCavern_Static.bcett.byml.zs",
+    "map_sha256": "8a851c5e70b2243e7a8aa47e6cfcc0817371939cad8d048f745c0563fbfde78d",
+    "vanilla": "Item_HeavyBoot",
+    "category": "chest",
+    "position": [
+      -46.22481155395508,
+      109.70999908447266,
+      42.527000427246094
+    ],
+    "evidence": "unique equipment chest + native named acquisition event; gameplay pending",
+    "event": "SageOfWater_MelodyGet_Water"
+  },
+  "Gerudo Training Ground Maze Path Final Chest": {
+    "actor": "1941083939696166170",
+    "map": "Banc/GerudoTrainingGround/GerudoTrainingGround_Static.bcett.byml.zs",
+    "map_sha256": "61ba696a6051d26ffe3b950255cd614ac17b3a4bba7282612db125e935fba3be",
+    "vanilla": "Item_Arrow_Ice",
+    "category": "chest",
+    "position": [
+      -1.8639999628067017,
+      98.02972412109375,
+      -48.0
+    ],
+    "evidence": "unique equipment chest + native named acquisition event; gameplay pending",
+    "event": "SubEvent_GetIceArrow_OpenTBox"
+  },
+  "Ganon's Castle Shadow Trial Golden Gauntlets Chest": {
+    "actor": "17657623307936361670",
+    "map": "Banc/InsideGanonCastle/InsideGanonCastle_Static.bcett.byml.zs",
+    "map_sha256": "632468a2edcd973a5ac758a98b196bc24b8e1b8e623222e66a204f4e245cf649",
+    "vanilla": "Item_Gauntlet_Gold",
+    "category": "chest",
+    "position": [
+      48.28610610961914,
+      104.00733947753906,
+      -105.30329132080078
+    ],
+    "evidence": "unique equipment chest + native named acquisition event; gameplay pending",
+    "event": "InsideGanonCastle_Get_Gauntlet_Gold"
+  },
+  "Spirit Temple Silver Gauntlets Chest": {
+    "actor": "2490063409521505179",
+    "map": "Banc/DesertColossus/DesertColossus_Adult_Static.bcett.byml.zs",
+    "map_sha256": "09dd060ad27d80c2bb4de69ececb17d1dac3637a2fdfdddc66d76ca34c0e93fe",
+    "vanilla": "Item_Gauntlet_Silver",
+    "category": "chest",
+    "position": [
+      -168.6367645263672,
+      113.25,
+      29.545825958251953
+    ],
+    "evidence": "unique equipment chest + native named acquisition event; gameplay pending",
+    "event": "SageOfSpirit_NaboorIsTakenAway",
+    "variants": [
+      {
+        "map": "Banc/DesertColossus/DesertColossus_Child_Static.bcett.byml.zs",
+        "map_sha256": "1f6b77867f32796cda9cb2864075fc4d740b73ceb108d12d4966efb3aab3cb04"
+      }
+    ]
+  },
+  "Spirit Temple Mirror Shield Chest": {
+    "actor": "10012167258643363548",
+    "map": "Banc/DesertColossus/DesertColossus_Adult_Static.bcett.byml.zs",
+    "map_sha256": "09dd060ad27d80c2bb4de69ececb17d1dac3637a2fdfdddc66d76ca34c0e93fe",
+    "vanilla": "Item_Shield_Mirror",
+    "category": "chest",
+    "position": [
+      -168.62867736816406,
+      113.25,
+      -8.628860473632812
+    ],
+    "evidence": "unique equipment chest + native named acquisition event; gameplay pending",
+    "event": "SageOfSpirit_GetShield",
+    "variants": [
+      {
+        "map": "Banc/DesertColossus/DesertColossus_Child_Static.bcett.byml.zs",
+        "map_sha256": "1f6b77867f32796cda9cb2864075fc4d740b73ceb108d12d4966efb3aab3cb04"
+      }
+    ]
+  },
+  "Forest Temple First Room Chest": {
+    "actor": "1171460703078800858",
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      -9.854165077209473,
+      117.50995635986328,
+      64.37187194824219
+    ],
+    "evidence": "Room00Prefab64af chest; entrance room 0"
+  },
+  "Forest Temple First Stalfos Chest": {
+    "actor": "14776684749746592758",
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      0.013999970629811287,
+      105.78541564941406,
+      -62.75
+    ],
+    "evidence": "Room06Prefab61dc chest with Stalfos; lower room 4 distinct from upper bow encounter"
+  },
+  "Forest Temple Floormaster Chest": {
+    "actor": "7535137041266964235",
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      -70.23164367675781,
+      107.0999984741211,
+      -26.485614776611328
+    ],
+    "evidence": "Room18Prefabd8e6 chest grouped with Floormaster and shutters"
+  },
+  "Forest Temple Red Poe Chest": {
+    "actor": "3433400840978782007",
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      -17.094999313354492,
+      114.81584167480469,
+      -63.643001556396484
+    ],
+    "evidence": "Room12Prefab5266 chest grouped with red Poe Joelle; room 16"
+  },
+  "Fire Temple Flare Dancer Chest": {
+    "actor": "8757492004108970488",
+    "map": "Banc/FireTemple/FireTemple_Static.bcett.byml.zs",
+    "map_sha256": "8f5597d740e41551105e0ff9a22f405ce0f74268d170aa6acec4dee46d533983",
+    "vanilla": "TBox_Rupee_Red",
+    "category": "chest",
+    "position": [
+      -6.979769229888916,
+      102.01001739501953,
+      -33.26520538330078
+    ],
+    "evidence": "Room03Prefabdf07: chest spawned by Flare Dancer encounter; native gameplay pending"
+  },
+  "Forest Temple Eye Switch Chest": {
+    "actor": "15920957434854338961",
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "vanilla": "TBox_Rupee_Purple",
+    "category": "chest",
+    "position": [
+      -52.82581329345703,
+      115.00021362304688,
+      4.233699798583984
+    ],
+    "evidence": "Room11Prefab599e: chest spawned by eye switch; native gameplay pending"
+  },
+  "Shadow Temple Invisible Floormaster Chest": {
+    "actor": "17902550525792072472",
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      -181.8605194091797,
+      41.387996673583984,
+      -12.582869529724121
+    ],
+    "evidence": "B3FB4FLPrefab96ae: chest spawned by invisible Floormaster encounter; native gameplay pending"
+  },
+  "Gerudo Training Ground Stalfos Chest": {
+    "actor": "13501407288943710656",
+    "map": "Banc/GerudoTrainingGround/GerudoTrainingGround_Static.bcett.byml.zs",
+    "map_sha256": "61ba696a6051d26ffe3b950255cd614ac17b3a4bba7282612db125e935fba3be",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      -50.25470733642578,
+      98.13371276855469,
+      -15.586512565612793
+    ],
+    "evidence": "Room01Prefabdd8b: Stalfos encounter chest; native gameplay pending"
+  },
+  "Gerudo Training Ground Beamos Chest": {
+    "actor": "4709724720801091788",
+    "map": "Banc/GerudoTrainingGround/GerudoTrainingGround_Static.bcett.byml.zs",
+    "map_sha256": "61ba696a6051d26ffe3b950255cd614ac17b3a4bba7282612db125e935fba3be",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      44.438899993896484,
+      98.65312957763672,
+      -5.399999618530273
+    ],
+    "evidence": "Room07Prefab13f4: Beamos and Dinolfos encounter chest; native gameplay pending"
+  },
+  "Forest Temple Well Chest": {
+    "actor": "6449977980406424425",
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      16.44232749938965,
+      88.0250244140625,
+      -42.55992126464844
+    ],
+    "evidence": "Room 15 key chest directly below the courtyard well structure; well-water and drain route, not a courtyard ledge. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 15
+  },
+  "Forest Temple Falling Ceiling Room Chest": {
+    "actor": "15117164073907033527",
+    "map": "Banc/ForestTemple/ForestTemple_Dynamic.bcett.byml.zs",
+    "map_sha256": "3aff3a9d7900cba51cd2a1778340afe947b1c00f1743922e688caede6d34a4f6",
+    "vanilla": null,
+    "category": "chest",
+    "position": [
+      56.030426025390625,
+      103.99652862548828,
+      -22.79631805419922
+    ],
+    "evidence": "Room 24 has the falling-ceiling actor, three Skulltulas and a step switch; its only chest uses the pack default drop. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 24,
+    "vanilla_default": "Obj_Rupee_Green"
+  },
+  "Forest Temple Basement Chest": {
+    "actor": "9038700938965170329",
+    "map": "Banc/ForestTemple/ForestTemple_Dynamic.bcett.byml.zs",
+    "map_sha256": "3aff3a9d7900cba51cd2a1778340afe947b1c00f1743922e688caede6d34a4f6",
+    "vanilla": "TBox_ArrowBundle_Large",
+    "category": "chest",
+    "position": [
+      -16.258508682250977,
+      60.71368408203125,
+      12.604936599731445
+    ],
+    "evidence": "Room 27 contains the pivoted basement floor and its eye/step-switch shutters; only chest in that chamber. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 27
+  },
+  "Dodongos Cavern End Of Bridge Chest": {
+    "actor": "7524527082521156886",
+    "map": "Banc/DodongoCavern/DodongoCavern_Dynamic.bcett.byml.zs",
+    "map_sha256": "ee20f93a2627632d20253c1374c1450ade81520175dee914acd8de772b2f0462",
+    "vanilla": "TBox_Shield_Deku",
+    "category": "chest",
+    "position": [
+      -20.750003814697266,
+      113.2750015258789,
+      -36.5
+    ],
+    "evidence": "Upper main-chamber shield chest at the west end of the bridge, distinct from the lower-floor blue-rupee chest. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_06",
+    "room": 1
+  },
+  "Dodongos Cavern Bomb Flower Platform Chest": {
+    "actor": "11582649900854566065",
+    "map": "Banc/DodongoCavern/DodongoCavern_Dynamic.bcett.byml.zs",
+    "map_sha256": "ee20f93a2627632d20253c1374c1450ade81520175dee914acd8de772b2f0462",
+    "vanilla": "TBox_Shield_Deku",
+    "category": "chest",
+    "position": [
+      43.0438232421875,
+      113.1561508178711,
+      -8.749996185302734
+    ],
+    "evidence": "Room 13 shield chest on the bomb-flower/moving-spike platform beside the Bomb Bag route; distinct from the bridge shield chest. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_06",
+    "room": 13
+  },
+  "Fire Temple Near Boss Chest": {
+    "actor": "5634724236470386190",
+    "map": "Banc/FireTemple/FireTemple_Static.bcett.byml.zs",
+    "map_sha256": "8f5597d740e41551105e0ff9a22f405ce0f74268d170aa6acec4dee46d533983",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      -39.16148376464844,
+      104.9905014038086,
+      24.638607025146484
+    ],
+    "evidence": "Room 2 with Darunia, boss door, hammer-drop pillar and the Goron cell; sole small-key chest. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 2
+  },
+  "Fire Temple Big Lava Room Lower Open Door Chest": {
+    "actor": "3949488292768750868",
+    "map": "Banc/FireTemple/FireTemple_Static.bcett.byml.zs",
+    "map_sha256": "8f5597d740e41551105e0ff9a22f405ce0f74268d170aa6acec4dee46d533983",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      34.21538162231445,
+      105.30000305175781,
+      -46.45723342895508
+    ],
+    "evidence": "North Goron cell of the large lava/bridge chamber; room-20 cell controller, no cracked-wall gate. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 1
+  },
+  "Fire Temple Big Lava Room Blocked Door Chest": {
+    "actor": "1705064956286753527",
+    "map": "Banc/FireTemple/FireTemple_Static.bcett.byml.zs",
+    "map_sha256": "8f5597d740e41551105e0ff9a22f405ce0f74268d170aa6acec4dee46d533983",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      39.44905471801758,
+      105.2894287109375,
+      51.246742248535156
+    ],
+    "evidence": "South Goron cell in room 22, with the cracked wall and step-switch cage. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 22
+  },
+  "Fire Temple Boulder Maze Shortcut Chest": {
+    "actor": "16785682308850448108",
+    "map": "Banc/FireTemple/FireTemple_Static.bcett.byml.zs",
+    "map_sha256": "8f5597d740e41551105e0ff9a22f405ce0f74268d170aa6acec4dee46d533983",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      77.43024444580078,
+      141.1256103515625,
+      0.19242799282073975
+    ],
+    "evidence": "Goron cell in the shortcut climbing room with movable box, flame barriers and hit switch, below the maze cracked-floor route. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 4
+  },
+  "Fire Temple Boulder Maze Upper Chest": {
+    "actor": "9634924691849556346",
+    "map": "Banc/FireTemple/FireTemple_Static.bcett.byml.zs",
+    "map_sha256": "8f5597d740e41551105e0ff9a22f405ce0f74268d170aa6acec4dee46d533983",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      46.55499267578125,
+      150.5,
+      33.415409088134766
+    ],
+    "evidence": "Elevated Goron cell on the upper tier of rolling-boulder room 5; distinct from the lower northern side-cell candidate. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 5
+  },
+  "Fire Temple Highest Goron Chest": {
+    "actor": "10521366928524045067",
+    "map": "Banc/FireTemple/FireTemple_Static.bcett.byml.zs",
+    "map_sha256": "8f5597d740e41551105e0ff9a22f405ce0f74268d170aa6acec4dee46d533983",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      -37.83451843261719,
+      145.23391723632812,
+      -0.5518722534179688
+    ],
+    "evidence": "Room 11 Goron cell is explicitly paired with the hammer switch and Song of Time block/sign; matches SoH west-central-upper requirement. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 11
+  },
+  "Water Temple Torches Chest": {
+    "actor": "18099019250896853049",
+    "map": "Banc/WaterTemple/WaterTemple_Static.bcett.byml.zs",
+    "map_sha256": "5a7717cb6658ce61a89888f1bb2d69880bfef2d455c86b57a14ba5314de18d53",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      43.75,
+      99.97901153564453,
+      -4.5
+    ],
+    "evidence": "Room 18 enemy-clear key chest behind the paired torches in room 17; chest and enemies share the room-18 controller. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01_NoBake",
+    "room": 18
+  },
+  "Water Temple Central Pillar Chest": {
+    "actor": "11682974908842171598",
+    "map": "Banc/WaterTemple/WaterTemple_Static.bcett.byml.zs",
+    "map_sha256": "5a7717cb6658ce61a89888f1bb2d69880bfef2d455c86b57a14ba5314de18d53",
+    "vanilla": "TBox_Rupee_Red",
+    "category": "chest",
+    "position": [
+      12.0,
+      92.70881652832031,
+      -4.5
+    ],
+    "evidence": "Basement chamber under the central pillar: Shellblade/Spikes and submerged hit-switch shutters; native reward changed to a red rupee. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 2
+  },
+  "Water Temple Central Bow Target Chest": {
+    "actor": "3693930347660122883",
+    "map": "Banc/WaterTemple/WaterTemple_Static.bcett.byml.zs",
+    "map_sha256": "5a7717cb6658ce61a89888f1bb2d69880bfef2d455c86b57a14ba5314de18d53",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      -1.2143666744232178,
+      112.0,
+      -51.849998474121094
+    ],
+    "evidence": "Middle-level central bow-target route ends at the movable-box room-20 key chest; central eye switch lies on this corridor axis. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 20
+  },
+  "Spirit Temple Child Bridge Chest": {
+    "actor": "5309180490719879013",
+    "map": "Banc/SpiritTemple/SpiritTemple_Dynamic.bcett.byml.zs",
+    "map_sha256": "b14e082cdde14980ae92b8aeaa6259e8aa86ed0cc5804d61f6b9257935ee7ce3",
+    "vanilla": "TBox_Shield_Deku",
+    "category": "chest",
+    "position": [
+      -56.028404235839844,
+      104.7476577758789,
+      -67.56875610351562
+    ],
+    "evidence": "Child Stalfos/green-Bubble bridge chamber with the falling net and switch; sole substitute shield chest in room 2. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_06",
+    "room": 2
+  },
+  "Spirit Temple Child Early Torches Chest": {
+    "actor": "5703423643219134246",
+    "map": "Banc/SpiritTemple/SpiritTemple_Static.bcett.byml.zs",
+    "map_sha256": "54d405e241c291bb424a2a780ee5cba0db00a9a6ca1fb162b8d3cb88c17b9277",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      -15.323025703430176,
+      104.7392349243164,
+      -60.244529724121094
+    ],
+    "evidence": "Room-05 controller references the two torches and this spawned key chest in child room 4. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01_NoBake",
+    "room": 4
+  },
+  "Spirit Temple Child Climb North Chest": {
+    "actor": "1501288453962537671",
+    "map": "Banc/SpiritTemple/SpiritTemple_Static.bcett.byml.zs",
+    "map_sha256": "54d405e241c291bb424a2a780ee5cba0db00a9a6ca1fb162b8d3cb88c17b9277",
+    "vanilla": "Item_BombchuBundle_Small",
+    "category": "chest",
+    "position": [
+      -39.24767303466797,
+      119.1500015258789,
+      -39.6173210144043
+    ],
+    "evidence": "Child climb room 6: hit-switch controller spawns the Bombchu chest; no second climb chest placed in the supplied maps. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01_NoBake",
+    "room": 6
+  },
+  "Spirit Temple Sun Block Room Chest": {
+    "actor": "17407066694905911064",
+    "map": "Banc/SpiritTemple/SpiritTemple_Static.bcett.byml.zs",
+    "map_sha256": "54d405e241c291bb424a2a780ee5cba0db00a9a6ca1fb162b8d3cb88c17b9277",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      -61.224998474121094,
+      132.75,
+      -27.67871856689453
+    ],
+    "evidence": "Child sun-block room: movable sun blocks, solar switches and this key chest share the room-10 controller. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01_NoBake",
+    "room": 9
+  },
+  "Spirit Temple Early Adult Right Chest": {
+    "actor": "4277978357934400600",
+    "map": "Banc/SpiritTemple/SpiritTemple_Static.bcett.byml.zs",
+    "map_sha256": "54d405e241c291bb424a2a780ee5cba0db00a9a6ca1fb162b8d3cb88c17b9277",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      48.88932800292969,
+      100.2800064086914,
+      -77.9800033569336
+    ],
+    "evidence": "Early adult right-hand route ends in the Like Like chamber, room 16, with a single key chest. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 16
+  },
+  "Spirit Temple First Mirror Right Chest": {
+    "actor": "12909857529499414969",
+    "map": "Banc/SpiritTemple/SpiritTemple_Static.bcett.byml.zs",
+    "map_sha256": "54d405e241c291bb424a2a780ee5cba0db00a9a6ca1fb162b8d3cb88c17b9277",
+    "vanilla": "Item_BombBundle_Small",
+    "category": "chest",
+    "position": [
+      43.40170669555664,
+      119.1500015258789,
+      -47.540000915527344
+    ],
+    "evidence": "First rotating-mirror room-19 controller spawns this ordinary chest on the right; opposite the trap chest. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01_NoBake",
+    "room": 18
+  },
+  "Spirit Temple Statue Room Hand Chest": {
+    "actor": "2203243501006528435",
+    "map": "Banc/SpiritTemple/SpiritTemple_Static.bcett.byml.zs",
+    "map_sha256": "54d405e241c291bb424a2a780ee5cba0db00a9a6ca1fb162b8d3cb88c17b9277",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      -10.895488739013672,
+      124.75932312011719,
+      -60.568626403808594
+    ],
+    "evidence": "Central statue room: Triforce-point song controller and event proxy spawn this small-key chest at the statue hand. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01_NoBake",
+    "room": 7
+  },
+  "Spirit Temple Near Four Armos Chest": {
+    "actor": "12042193296697281461",
+    "map": "Banc/SpiritTemple/SpiritTemple_Static.bcett.byml.zs",
+    "map_sha256": "54d405e241c291bb424a2a780ee5cba0db00a9a6ca1fb162b8d3cb88c17b9277",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      55.79999923706055,
+      130.89202880859375,
+      -50.02566146850586
+    ],
+    "evidence": "Small-key chamber beyond the adult Armos/Armos-switch chamber, reached through its north door; room-27 prefab. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 26
+  },
+  "Spirit Temple Hallway Left Invisible Chest": {
+    "actor": "14040210993541550542",
+    "map": "Banc/SpiritTemple/SpiritTemple_Static.bcett.byml.zs",
+    "map_sha256": "54d405e241c291bb424a2a780ee5cba0db00a9a6ca1fb162b8d3cb88c17b9277",
+    "vanilla": "TBox_Rupee_Red",
+    "category": "chest",
+    "position": [
+      57.95800018310547,
+      132.09999084472656,
+      4.736478805541992
+    ],
+    "evidence": "Facing from Armos approach toward the Iron Knuckle door (+Z), left is +X; left invisible chest at X=58, same hallway pair. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_GlassTruth_A_01",
+    "room": 23
+  },
+  "Spirit Temple Hallway Right Invisible Chest": {
+    "actor": "9143177002861777924",
+    "map": "Banc/SpiritTemple/SpiritTemple_Static.bcett.byml.zs",
+    "map_sha256": "54d405e241c291bb424a2a780ee5cba0db00a9a6ca1fb162b8d3cb88c17b9277",
+    "vanilla": "TBox_Rupee_Red",
+    "category": "chest",
+    "position": [
+      53.65800094604492,
+      132.09999084472656,
+      4.736478805541992
+    ],
+    "evidence": "Facing from Armos approach toward the Iron Knuckle door (+Z), right is -X; right invisible chest at X=53.7, same hallway pair. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_GlassTruth_A_01",
+    "room": 23
+  },
+  "Spirit Temple Topmost Chest": {
+    "actor": "13828480906010430010",
+    "map": "Banc/SpiritTemple/SpiritTemple_Static.bcett.byml.zs",
+    "map_sha256": "54d405e241c291bb424a2a780ee5cba0db00a9a6ca1fb162b8d3cb88c17b9277",
+    "vanilla": "Item_BombBundle_Small",
+    "category": "chest",
+    "position": [
+      -25.43305778503418,
+      158.21356201171875,
+      -51.285160064697266
+    ],
+    "evidence": "Top mirror chamber room 31; its solar-switch controller spawns the sole bomb chest. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01_NoBake",
+    "room": 31
+  },
+  "Shadow Temple Early Silver Rupee Chest": {
+    "actor": "1111717451118505545",
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      98.895263671875,
+      87.18690490722656,
+      -25.659481048583984
+    ],
+    "evidence": "Early rotating-blade chamber room 6, five silver rupees/counter and the only small-key chest. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 6
+  },
+  "Shadow Temple Invisible Blades Visible Chest": {
+    "actor": "10344372963276519235",
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "vanilla": "TBox_Rupee_Red",
+    "category": "chest",
+    "position": [
+      177.7633514404297,
+      60.904930114746094,
+      95.23897552490234
+    ],
+    "evidence": "Visible member of the paired chests in the invisible rotating-blade side chamber, room 31; invisible member has GlassTruth class. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 31
+  },
+  "Shadow Temple Invisible Blades Invisible Chest": {
+    "actor": "3718790579351798247",
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "vanilla": "TBox_Rupee_Red",
+    "category": "chest",
+    "position": [
+      177.7633514404297,
+      60.904930114746094,
+      98.61054992675781
+    ],
+    "evidence": "GlassTruth member of the paired chests in the invisible rotating-blade side chamber, room 31. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_GlassTruth_A_01",
+    "room": 31
+  },
+  "Shadow Temple Falling Spikes Lower Chest": {
+    "actor": "8858270325665149688",
+    "map": "Banc/ShadowTemple/ShadowTemple_Dynamic.bcett.byml.zs",
+    "map_sha256": "03e9211f7bd6cb7f73c0df91240073eefcd9245400373efcf421213a62104405",
+    "vanilla": "TBox_Rupee_Red",
+    "category": "chest",
+    "position": [
+      21.131282806396484,
+      56.400001525878906,
+      98.35862731933594
+    ],
+    "evidence": "Lower-floor chest in room 11 with the two falling spiked ceilings and movable protection box. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 11
+  },
+  "Shadow Temple Falling Spikes Switch Chest": {
+    "actor": "5781953901224064730",
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      -1.46999990940094,
+      63.5,
+      98.64646911621094
+    ],
+    "evidence": "Upper small-key chest controlled with both falling-ceiling actors in room-11 prefab; distinct from lower-floor chest. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 11
+  },
+  "Shadow Temple Wind Hint Chest": {
+    "actor": "12345747231768877602",
+    "map": "Banc/ShadowTemple/ShadowTemple_Dynamic.bcett.byml.zs",
+    "map_sha256": "03e9211f7bd6cb7f73c0df91240073eefcd9245400373efcf421213a62104405",
+    "vanilla": "Item_ScrubBusinessSeed",
+    "category": "chest",
+    "position": [
+      128.01904296875,
+      51.979736328125,
+      10.48712158203125
+    ],
+    "evidence": "Invisible chest in monument/ReDead room 15 at the end of the fan corridor, beside the hint monument. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_GlassTruth_A_01",
+    "room": 15
+  },
+  "Shadow Temple After Wind Enemy Chest": {
+    "actor": "5681107746948738726",
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "vanilla": "TBox_Rupee_Green",
+    "category": "chest",
+    "position": [
+      101.19000244140625,
+      52.099998474121094,
+      -17.600000381469727
+    ],
+    "evidence": "After-wind room-16 controller includes two Gibdos and spawns this ordinary green-rupee chest. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01_NoBake",
+    "room": 16
+  },
+  "Shadow Temple After Wind Hidden Chest": {
+    "actor": "169081039115821925",
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      118.38680267333984,
+      52.13592529296875,
+      -17.66887664794922
+    ],
+    "evidence": "Hidden small-key chest behind the cracked-wall section of the same after-wind room-16 controller. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_GlassTruth_A_01",
+    "room": 16
+  },
+  "Shadow Temple Spike Walls Left Chest": {
+    "actor": "9852624243105848451",
+    "map": "Banc/ShadowTemple/ShadowTemple_Dynamic.bcett.byml.zs",
+    "map_sha256": "03e9211f7bd6cb7f73c0df91240073eefcd9245400373efcf421213a62104405",
+    "vanilla": "Tbox_MagicJar_Large",
+    "category": "chest",
+    "position": [
+      -190.05667114257812,
+      41.28810501098633,
+      -69.42733764648438
+    ],
+    "evidence": "Non-boss-key chest beside the paired crushing spike walls in room 19; the other chest is the already-bound boss key. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 19
+  },
+  "Bottom of the Well Front Left Fake Wall Chest": {
+    "actor": "8975637636514249074",
+    "map": "Banc/BottomOfTheWell/BottomOfTheWell_Dynamic.bcett.byml.zs",
+    "map_sha256": "1013e1300c9e0a9956c923fd717a48d482027084118976e3b83043139dc56703",
+    "vanilla": "TBox_Rupee_Red",
+    "category": "chest",
+    "position": [
+      -11.000000953674316,
+      99.9800033569336,
+      -5.4305009841918945
+    ],
+    "evidence": "Front-left alcove behind the fake wall at X=-11, Z=-2; chest lies immediately behind it at Z=-5.4. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 1
+  },
+  "Bottom of the Well Right Bottom Fake Wall Chest": {
+    "actor": "8397646530660039355",
+    "map": "Banc/BottomOfTheWell/BottomOfTheWell_Dynamic.bcett.byml.zs",
+    "map_sha256": "1013e1300c9e0a9956c923fd717a48d482027084118976e3b83043139dc56703",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      10.570440292358398,
+      99.9800033569336,
+      -4.5
+    ],
+    "evidence": "Front-right key alcove behind the fake wall at X=14, Z=-4.5; distinct from the center Skulltula compartment. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 1
+  },
+  "Bottom of the Well Center Skulltula Chest": {
+    "actor": "631709185320708287",
+    "map": "Banc/BottomOfTheWell/BottomOfTheWell_Dynamic.bcett.byml.zs",
+    "map_sha256": "1013e1300c9e0a9956c923fd717a48d482027084118976e3b83043139dc56703",
+    "vanilla": "TBox_Rupee_Blue",
+    "category": "chest",
+    "position": [
+      11.97252082824707,
+      100.0,
+      -11.061166763305664
+    ],
+    "evidence": "Central compartment guarded by the Skulltula at X=4.5, Z=-11; chest at X=12, Z=-11.1. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 1
+  },
+  "Bottom of the Well Underwater Front Chest": {
+    "actor": "5429815628949128345",
+    "map": "Banc/BottomOfTheWell/BottomOfTheWell_Dynamic.bcett.byml.zs",
+    "map_sha256": "1013e1300c9e0a9956c923fd717a48d482027084118976e3b83043139dc56703",
+    "vanilla": "TBox_Rupee_Blue",
+    "category": "chest",
+    "position": [
+      -0.20073986053466797,
+      96.1925277709961,
+      -5.0
+    ],
+    "evidence": "Sunken chest immediately below the front central water channel at X=0, Z=-5; below the first floor. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 1
+  },
+  "Bottom of the Well Fire Keese Chest": {
+    "actor": "874970148260328653",
+    "map": "Banc/BottomOfTheWell/BottomOfTheWell_Static.bcett.byml.zs",
+    "map_sha256": "2e3637b84615460acfcaaabc4be2639e3e0eabc239c81894ec964e3122269670",
+    "vanilla": "TBox_Shield_Deku",
+    "category": "chest",
+    "position": [
+      33.85025405883789,
+      100.0,
+      -22.542991638183594
+    ],
+    "evidence": "Room 6 shield chest with three Fire Keese and a Beamos; adjacent Like Like room has no placed chest. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_06",
+    "room": 6
+  },
+  "Gerudo Training Ground Lobby Left Chest": {
+    "actor": "11182647876438515984",
+    "map": "Banc/GerudoTrainingGround/GerudoTrainingGround_Dynamic.bcett.byml.zs",
+    "map_sha256": "9026d0fc731e879ca3c80a866d93253c0f133f183099baec7d5e55aeb71d6980",
+    "vanilla": null,
+    "category": "chest",
+    "position": [
+      -7.644073486328125,
+      99.48465728759766,
+      -11.444685935974121
+    ],
+    "evidence": "Left of the entry axis while entering toward -Z (X=-7.6). Native chest is now invisible; SoH access equivalence requires review. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_GlassTruth_A_01",
+    "room": 0,
+    "vanilla_default": "Obj_Rupee_Green"
+  },
+  "Gerudo Training Ground Lobby Right Chest": {
+    "actor": "2436665354602612279",
+    "map": "Banc/GerudoTrainingGround/GerudoTrainingGround_Static.bcett.byml.zs",
+    "map_sha256": "61ba696a6051d26ffe3b950255cd614ac17b3a4bba7282612db125e935fba3be",
+    "vanilla": "TBox_Rupee_Blue",
+    "category": "chest",
+    "position": [
+      4.060357093811035,
+      99.46806335449219,
+      -11.430798530578613
+    ],
+    "evidence": "Right of the entry axis while entering toward -Z (X=4.1); eye-switch-spawned chest. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01_NoBake",
+    "room": 0
+  },
+  "Gerudo Training Ground Before Heavy Block Chest": {
+    "actor": "4519534997122863169",
+    "map": "Banc/GerudoTrainingGround/GerudoTrainingGround_Static.bcett.byml.zs",
+    "map_sha256": "61ba696a6051d26ffe3b950255cd614ac17b3a4bba7282612db125e935fba3be",
+    "vanilla": "TBox_Rupee_Blue",
+    "category": "chest",
+    "position": [
+      -55.12794876098633,
+      104.01863098144531,
+      -90.28524017333984
+    ],
+    "evidence": "Wolfos encounter room 3, before the heavy movable block; encounter-controlled spawned chest. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01_NoBake",
+    "room": 3
+  },
+  "Gerudo Training Ground Heavy Block Third Chest": {
+    "actor": "5329807728555596183",
+    "map": "Banc/GerudoTrainingGround/GerudoTrainingGround_Static.bcett.byml.zs",
+    "map_sha256": "61ba696a6051d26ffe3b950255cd614ac17b3a4bba7282612db125e935fba3be",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      -42.09869384765625,
+      104.21499633789062,
+      -137.67062377929688
+    ],
+    "evidence": "Only small-key chest in the Like Like/heavy-block room, now invisible. Other reward chests and extra eye-switch chest are distinct. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_GlassTruth_A_01",
+    "room": 10
+  },
+  "Gerudo Training Ground Eye Statue Chest": {
+    "actor": "11563468890171962383",
+    "map": "Banc/GerudoTrainingGround/GerudoTrainingGround_Static.bcett.byml.zs",
+    "map_sha256": "61ba696a6051d26ffe3b950255cd614ac17b3a4bba7282612db125e935fba3be",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      -2.3399999141693115,
+      96.26948547363281,
+      -77.32904815673828
+    ],
+    "evidence": "Lower chest beside the multi-eye stone statue in room 4; distinguish from any upper/scarecrow check. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 4
+  },
+  "Gerudo Training Ground Hammer Room Clear Chest": {
+    "actor": "4961588221597286817",
+    "map": "Banc/GerudoTrainingGround/GerudoTrainingGround_Static.bcett.byml.zs",
+    "map_sha256": "61ba696a6051d26ffe3b950255cd614ac17b3a4bba7282612db125e935fba3be",
+    "vanilla": null,
+    "category": "chest",
+    "position": [
+      43.499996185302734,
+      98.00885772705078,
+      -90.85616302490234
+    ],
+    "evidence": "Enemy-clear spawned substitute-arrow chest in hammer room 5; distinct from its fire-guarded key chest. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_06_NoBake",
+    "room": 5,
+    "vanilla_default": "Obj_Rupee_Green"
+  },
+  "Gerudo Training Ground Hammer Room Switch Chest": {
+    "actor": "4372363658229299619",
+    "map": "Banc/GerudoTrainingGround/GerudoTrainingGround_Static.bcett.byml.zs",
+    "map_sha256": "61ba696a6051d26ffe3b950255cd614ac17b3a4bba7282612db125e935fba3be",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      43.290000915527344,
+      98.4449234008789,
+      -82.44000244140625
+    ],
+    "evidence": "Small-key chest guarded by the fire wall/step switch in hammer room 5; distinct from the enemy-clear reward. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 5
+  },
+  "Gerudo Training Ground Maze Right Central Chest": {
+    "actor": "196331300747102419",
+    "map": "Banc/GerudoTrainingGround/GerudoTrainingGround_Static.bcett.byml.zs",
+    "map_sha256": "61ba696a6051d26ffe3b950255cd614ac17b3a4bba7282612db125e935fba3be",
+    "vanilla": "Item_BombchuBundle_Small",
+    "category": "chest",
+    "position": [
+      5.5,
+      98.02999877929688,
+      -45.5
+    ],
+    "evidence": "Bombchu chest in the central part of the maze right-hand access branch; distinct from the bow-substitute side chest. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 8
+  },
+  "Gerudo Training Ground Maze Right Side Chest": {
+    "actor": "11683433230229591151",
+    "map": "Banc/GerudoTrainingGround/GerudoTrainingGround_Static.bcett.byml.zs",
+    "map_sha256": "61ba696a6051d26ffe3b950255cd614ac17b3a4bba7282612db125e935fba3be",
+    "vanilla": "TBox_Rupee_Red",
+    "category": "chest",
+    "position": [
+      10.25,
+      98.02999877929688,
+      -50.5
+    ],
+    "evidence": "Bow-substitute chest on the east side of the maze right-hand branch; distinct from central Bombchu and western path chest. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_06",
+    "room": 8
+  },
+  "Gerudo Training Ground Underwater Silver Rupee Chest": {
+    "actor": "3717705376223508790",
+    "map": "Banc/GerudoTrainingGround/GerudoTrainingGround_Static.bcett.byml.zs",
+    "map_sha256": "61ba696a6051d26ffe3b950255cd614ac17b3a4bba7282612db125e935fba3be",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      78.51373291015625,
+      94.02999877929688,
+      -43.900001525878906
+    ],
+    "evidence": "Room 9 underwater silver-rupee counter controls this spawned key chest; five rupees, Shellblades and Song of Time blocks. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01_NoBake",
+    "room": 9
+  },
+  "Gerudo Training Ground Maze Path First Chest": {
+    "actor": "10696620323243142689",
+    "map": "Banc/GerudoTrainingGround/GerudoTrainingGround_Static.bcett.byml.zs",
+    "map_sha256": "61ba696a6051d26ffe3b950255cd614ac17b3a4bba7282612db125e935fba3be",
+    "vanilla": "TBox_Rupee_Purple",
+    "category": "chest",
+    "position": [
+      -19.25,
+      98.02999877929688,
+      -46.25
+    ],
+    "evidence": "Western outside lane of the locked maze path; purple-rupee chest before the northern red-rupee and bow-substitute chests. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 8
+  },
+  "Gerudo Training Ground Maze Path Second Chest": {
+    "actor": "8186301369655588602",
+    "map": "Banc/GerudoTrainingGround/GerudoTrainingGround_Static.bcett.byml.zs",
+    "map_sha256": "61ba696a6051d26ffe3b950255cd614ac17b3a4bba7282612db125e935fba3be",
+    "vanilla": "TBox_Rupee_Red",
+    "category": "chest",
+    "position": [
+      -13.25,
+      98.02999877929688,
+      -60.5
+    ],
+    "evidence": "Northern turn of the locked western maze path; red-rupee chest between purple first and bow-substitute third. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 8
+  },
+  "Gerudo Training Ground Maze Path Third Chest": {
+    "actor": "10743352138513225188",
+    "map": "Banc/GerudoTrainingGround/GerudoTrainingGround_Static.bcett.byml.zs",
+    "map_sha256": "61ba696a6051d26ffe3b950255cd614ac17b3a4bba7282612db125e935fba3be",
+    "vanilla": "TBox_Rupee_Red",
+    "category": "chest",
+    "position": [
+      -9.0,
+      98.02999877929688,
+      -60.0
+    ],
+    "evidence": "Northern inner turn of the locked western maze path; bow-substitute chest west of the final central chest, not the right-side substitute chest. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_06",
+    "room": null
+  },
+  "Ganon's Castle Forest Trial Chest": {
+    "actor": "16913531450403950487",
+    "map": "Banc/InsideGanonCastle/InsideGanonCastle_Static.bcett.byml.zs",
+    "map_sha256": "632468a2edcd973a5ac758a98b196bc24b8e1b8e623222e66a204f4e245cf649",
+    "vanilla": "TBox_ArrowBundle_Medium",
+    "category": "chest",
+    "position": [
+      25.260623931884766,
+      103.00012969970703,
+      23.694896697998047
+    ],
+    "evidence": "Forest trial room 2 Wolfos-clear controller spawns this chest. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01_NoBake",
+    "room": 2
+  },
+  "Ganon's Castle Water Trial Right Chest": {
+    "actor": "14404733996390762670",
+    "map": "Banc/InsideGanonCastle/InsideGanonCastle_Dynamic.bcett.byml.zs",
+    "map_sha256": "2031ddd0889bb32e3a1403175c75c77103e091aabc811587a90345635c9fe73f",
+    "vanilla": "Item_BombchuBundle_Small",
+    "category": "chest",
+    "position": [
+      56.39374923706055,
+      99.49540710449219,
+      -15.179287910461426
+    ],
+    "evidence": "Water trial room 5, ordinary chest is right on approach from the lobby; paired with left trap chest. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 5
+  },
+  "Ganon's Castle Shadow Trial Front Chest": {
+    "actor": "18277713685010400796",
+    "map": "Banc/InsideGanonCastle/InsideGanonCastle_Dynamic.bcett.byml.zs",
+    "map_sha256": "2031ddd0889bb32e3a1403175c75c77103e091aabc811587a90345635c9fe73f",
+    "vanilla": "TBox_ArrowBundle_Medium",
+    "category": "chest",
+    "position": [
+      12.584466934204102,
+      103.8997802734375,
+      -65.89408874511719
+    ],
+    "evidence": "First chest in shadow trial room 8, distinct from the step-switch Golden Gauntlets chest at the far end. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 8
+  },
+  "Ganon's Castle Light Trial First Left Chest": {
+    "actor": "1029712040059298120",
+    "map": "Banc/InsideGanonCastle/InsideGanonCastle_Dynamic.bcett.byml.zs",
+    "map_sha256": "2031ddd0889bb32e3a1403175c75c77103e091aabc811587a90345635c9fe73f",
+    "vanilla": "TBox_Rupee_Blue",
+    "category": "chest",
+    "position": [
+      -36.02769088745117,
+      99.7453384399414,
+      -16.491859436035156
+    ],
+    "evidence": "Light trial room 12, enter from east and face -X: +Z is left. Nearest left chest, X=-36. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 12
+  },
+  "Ganon's Castle Light Trial Third Left Chest": {
+    "actor": "7461796063704896255",
+    "map": "Banc/InsideGanonCastle/InsideGanonCastle_Dynamic.bcett.byml.zs",
+    "map_sha256": "2031ddd0889bb32e3a1403175c75c77103e091aabc811587a90345635c9fe73f",
+    "vanilla": "TBox_Rupee_Blue",
+    "category": "chest",
+    "position": [
+      -45.055137634277344,
+      99.7453384399414,
+      -16.60946273803711
+    ],
+    "evidence": "Light trial room 12, east-to-west approach: far left (+Z) chest at X=-45.1. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 12
+  },
+  "Ganon's Castle Light Trial Second Right Chest": {
+    "actor": "14046623154429024571",
+    "map": "Banc/InsideGanonCastle/InsideGanonCastle_Dynamic.bcett.byml.zs",
+    "map_sha256": "2031ddd0889bb32e3a1403175c75c77103e091aabc811587a90345635c9fe73f",
+    "vanilla": "TBox_Rupee_Blue",
+    "category": "chest",
+    "position": [
+      -40.55765151977539,
+      99.7453384399414,
+      -27.34482192993164
+    ],
+    "evidence": "Light trial room 12, east-to-west approach: middle right (-Z) ordinary chest at X=-40.6. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01",
+    "room": 12
+  },
+  "Ganon's Castle Light Trial Invisible Enemies Chest": {
+    "actor": "14962432460641118089",
+    "map": "Banc/InsideGanonCastle/InsideGanonCastle_Static.bcett.byml.zs",
+    "map_sha256": "632468a2edcd973a5ac758a98b196bc24b8e1b8e623222e66a204f4e245cf649",
+    "vanilla": "TBox_Rupee_Red",
+    "category": "chest",
+    "position": [
+      -40.44684982299805,
+      99.86312866210938,
+      -20.99730682373047
+    ],
+    "evidence": "Room-12 invisible Skulltula/Keese enemy-clear controller spawns the central chest; native reward is now red rupees. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01_NoBake",
+    "room": 12
+  },
+  "Ganon's Castle Light Trial Lullaby Chest": {
+    "actor": "4733634471038136588",
+    "map": "Banc/InsideGanonCastle/InsideGanonCastle_Static.bcett.byml.zs",
+    "map_sha256": "632468a2edcd973a5ac758a98b196bc24b8e1b8e623222e66a204f4e245cf649",
+    "vanilla": "TBox_Rupee_Green",
+    "category": "chest",
+    "position": [
+      -52.191505432128906,
+      99.99542999267578,
+      -25.485021591186523
+    ],
+    "evidence": "Room-13 Ocarina flag triggers the event proxy and spawns this chest; distinct from the permanently placed invisible key chest. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_01_NoBake",
+    "room": 13
+  },
+  "Water Temple Dragon Chest": {
+    "actor": "2503861086004941173",
+    "map": "Banc/WaterTemple/WaterTemple_Static.bcett.byml.zs",
+    "map_sha256": "5a7717cb6658ce61a89888f1bb2d69880bfef2d455c86b57a14ba5314de18d53",
+    "vanilla": "Item_Dungeon_SmallKey",
+    "category": "chest",
+    "position": [
+      -44.0,
+      102.30000305175781,
+      -19.503679275512695
+    ],
+    "native_class": "Obj_TBox_A_01",
+    "room": 8,
+    "evidence": "West-side whirlpool chamber: flowing-water actor, submerged timed hit-switch grates and Shellblades lead to this sole key chest, above the grated tunnel. Native gameplay and access-equivalence testing pending."
+  },
+  "Spirit Temple First Mirror Left Chest": {
+    "actor": "876108895472176682",
+    "map": "Banc/SpiritTemple/SpiritTemple_Static.bcett.byml.zs",
+    "map_sha256": "54d405e241c291bb424a2a780ee5cba0db00a9a6ca1fb162b8d3cb88c17b9277",
+    "vanilla": null,
+    "category": "chest",
+    "position": [
+      29.624963760375977,
+      119.1500015258789,
+      -41.846275329589844
+    ],
+    "evidence": "First rotating-mirror room 18 has the trap chest on its left branch and the spawned ordinary chest on its right branch. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_04",
+    "room": 18,
+    "vanilla_default": "trap; no normal chest grant",
+    "adapter": "trap",
+    "request_actor": "2067215933357296012",
+    "controller_group": "18278687550113823064",
+    "controller_logic": "Logic/Module/SpiritTemple_Level_Room_19_Prefab/SpiritTemple_Level_Room_19_Prefab_c32c.logic.module.ain"
+  },
+  "Gerudo Training Ground Heavy Block Fourth Chest": {
+    "actor": "7881496104962067240",
+    "map": "Banc/GerudoTrainingGround/GerudoTrainingGround_Static.bcett.byml.zs",
+    "map_sha256": "61ba696a6051d26ffe3b950255cd614ac17b3a4bba7282612db125e935fba3be",
+    "vanilla": null,
+    "category": "chest",
+    "position": [
+      -45.59796905517578,
+      104.74099731445312,
+      -145.93698120117188
+    ],
+    "evidence": "Only trap chest in the Like Like/heavy-block room; separate trap controller. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_04",
+    "room": 10,
+    "vanilla_default": "trap; no normal chest grant",
+    "adapter": "trap",
+    "request_actor": "6888336019738816718",
+    "controller_group": "7741782551297636432",
+    "controller_logic": "Logic/Module/GerudoTrainingGround_Level_Room_10_Prefab/GerudoTrainingGround_Level_Room_10_Prefab_8aa0.logic.module.ain"
+  },
+  "Ganon's Castle Water Trial Left Chest": {
+    "actor": "3253191540272036329",
+    "map": "Banc/InsideGanonCastle/InsideGanonCastle_Static.bcett.byml.zs",
+    "map_sha256": "632468a2edcd973a5ac758a98b196bc24b8e1b8e623222e66a204f4e245cf649",
+    "vanilla": null,
+    "category": "chest",
+    "position": [
+      56.3287353515625,
+      99.49540710449219,
+      -26.833683013916016
+    ],
+    "evidence": "Water trial room 5, trap chest is left on approach from the lobby; paired with right ordinary chest. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_04",
+    "room": 5,
+    "vanilla_default": "trap; no normal chest grant",
+    "adapter": "trap",
+    "request_actor": "4595112818147050850",
+    "controller_group": "11124355011572602514",
+    "controller_logic": "Logic/Module/Gimmick_TrapTreasureBox_Set/Gimmick_TrapTreasureBox_Set_cbc2.logic.module.ain"
+  },
+  "Ganon's Castle Light Trial Second Left Chest": {
+    "actor": "17726220643880970879",
+    "map": "Banc/InsideGanonCastle/InsideGanonCastle_Static.bcett.byml.zs",
+    "map_sha256": "632468a2edcd973a5ac758a98b196bc24b8e1b8e623222e66a204f4e245cf649",
+    "vanilla": null,
+    "category": "chest",
+    "position": [
+      -40.586795806884766,
+      99.7453384399414,
+      -14.5564546585083
+    ],
+    "evidence": "Light trial room 12, east-to-west approach: middle left (+Z) chest is the trap at X=-40.6. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_04",
+    "room": 12,
+    "vanilla_default": "trap; no normal chest grant",
+    "adapter": "trap",
+    "request_actor": "191817702678430459",
+    "controller_group": "17944062292784556382",
+    "controller_logic": "Logic/Module/Gimmick_TrapTreasureBox_Set/Gimmick_TrapTreasureBox_Set_cbc2.logic.module.ain"
+  },
+  "Ganon's Castle Light Trial First Right Chest": {
+    "actor": "5732331492537302993",
+    "map": "Banc/InsideGanonCastle/InsideGanonCastle_Static.bcett.byml.zs",
+    "map_sha256": "632468a2edcd973a5ac758a98b196bc24b8e1b8e623222e66a204f4e245cf649",
+    "vanilla": null,
+    "category": "chest",
+    "position": [
+      -35.8229866027832,
+      99.73999786376953,
+      -25.469099044799805
+    ],
+    "evidence": "Light trial room 12, east-to-west approach: nearest right (-Z) chest is the trap at X=-35.8. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_04",
+    "room": 12,
+    "vanilla_default": "trap; no normal chest grant",
+    "adapter": "trap",
+    "request_actor": "6711014277982911364",
+    "controller_group": "4363332560929784039",
+    "controller_logic": "Logic/Module/Gimmick_TrapTreasureBox_Set/Gimmick_TrapTreasureBox_Set_cbc2.logic.module.ain"
+  },
+  "Ganon's Castle Light Trial Third Right Chest": {
+    "actor": "11406545451127340703",
+    "map": "Banc/InsideGanonCastle/InsideGanonCastle_Static.bcett.byml.zs",
+    "map_sha256": "632468a2edcd973a5ac758a98b196bc24b8e1b8e623222e66a204f4e245cf649",
+    "vanilla": null,
+    "category": "chest",
+    "position": [
+      -45.11115646362305,
+      99.7453384399414,
+      -25.516948699951172
+    ],
+    "evidence": "Light trial room 12, east-to-west approach: far right (-Z) trap at X=-45.1. Native gameplay and access-equivalence testing pending.",
+    "native_class": "Obj_TBox_A_04",
+    "room": 12,
+    "vanilla_default": "trap; no normal chest grant",
+    "adapter": "trap",
+    "request_actor": "12257224995623107931",
+    "controller_group": "7902979915937996088",
+    "controller_logic": "Logic/Module/Gimmick_TrapTreasureBox_Set/Gimmick_TrapTreasureBox_Set_cbc2.logic.module.ain"
+  }
+}

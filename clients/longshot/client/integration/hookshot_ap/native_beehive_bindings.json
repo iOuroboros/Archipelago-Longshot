@@ -1,0 +1,356 @@
+{
+  "Longshot Kak Beehive 1": {
+    "category": "beehive",
+    "map": "Banc/KakarikoVillage/KakarikoVillage_Child_Dynamic.bcett.byml.zs",
+    "map_sha256": "5128bdeafa7b752f4c920742f3cfa44853d2da1ddaa8183fc09cc1e5f0cb80b7",
+    "actor_hash": "630435123241072803",
+    "actor_type": "Obj_Kokiri_Beehive_A_01",
+    "presence": null,
+    "position": [
+      -5.760412216186523,
+      88.81996154785156,
+      69.35493469238281
+    ],
+    "dynamic": null,
+    "evidence": "Native Kakariko hive; corresponding age variants within 0.35 world units. No SoH grotto alias.",
+    "variants": [
+      {
+        "category": "beehive",
+        "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Alternative_Dynamic.bcett.byml.zs",
+        "map_sha256": "474caad617c1337457005a42d522ea465c082774a3e3b9d5ee841f00b7c3398a",
+        "actor_hash": "13581472975735926379",
+        "actor_type": "Obj_Kokiri_Beehive_A_01",
+        "presence": null,
+        "position": [
+          -5.760411262512207,
+          88.90811157226562,
+          69.35493469238281
+        ],
+        "dynamic": null,
+        "evidence": "Native Kakariko hive; corresponding age variants within 0.35 world units. No SoH grotto alias."
+      },
+      {
+        "category": "beehive",
+        "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Dynamic.bcett.byml.zs",
+        "map_sha256": "e7d260c9d73571b8eac2cde464647347cf81ace415b628f62d3efa275621cdbb",
+        "actor_hash": "15194145214241428457",
+        "actor_type": "Obj_Kokiri_Beehive_A_01",
+        "presence": null,
+        "position": [
+          -5.760412216186523,
+          88.81996154785156,
+          69.35493469238281
+        ],
+        "dynamic": null,
+        "evidence": "Native Kakariko hive; corresponding age variants within 0.35 world units. No SoH grotto alias."
+      }
+    ],
+    "source_pack_sha256": "ecbd45dc5caedd3ffea5a97e50e0ef027440d02bcd014b3272326c00b7fd675e"
+  },
+  "Longshot Kak Beehive 2": {
+    "category": "beehive",
+    "map": "Banc/KakarikoVillage/KakarikoVillage_Child_Dynamic.bcett.byml.zs",
+    "map_sha256": "5128bdeafa7b752f4c920742f3cfa44853d2da1ddaa8183fc09cc1e5f0cb80b7",
+    "actor_hash": "6909031777249284340",
+    "actor_type": "Obj_Kokiri_Beehive_A_01",
+    "presence": null,
+    "position": [
+      -4.3988189697265625,
+      88.1467514038086,
+      66.08062744140625
+    ],
+    "dynamic": {
+      "Drop__DropActor": "Obj_Rupee_Blue"
+    },
+    "evidence": "Native Kakariko hive; corresponding age variants within 0.35 world units. No SoH grotto alias.",
+    "variants": [
+      {
+        "category": "beehive",
+        "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Alternative_Dynamic.bcett.byml.zs",
+        "map_sha256": "474caad617c1337457005a42d522ea465c082774a3e3b9d5ee841f00b7c3398a",
+        "actor_hash": "1202776697094645489",
+        "actor_type": "Obj_Kokiri_Beehive_A_01",
+        "presence": null,
+        "position": [
+          -4.401238918304443,
+          87.9969482421875,
+          66.10436248779297
+        ],
+        "dynamic": {
+          "Drop__DropActor": "Obj_Rupee_Blue"
+        },
+        "evidence": "Native Kakariko hive; corresponding age variants within 0.35 world units. No SoH grotto alias."
+      },
+      {
+        "category": "beehive",
+        "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Dynamic.bcett.byml.zs",
+        "map_sha256": "e7d260c9d73571b8eac2cde464647347cf81ace415b628f62d3efa275621cdbb",
+        "actor_hash": "7122842226382586963",
+        "actor_type": "Obj_Kokiri_Beehive_A_01",
+        "presence": null,
+        "position": [
+          -4.3988189697265625,
+          88.1467514038086,
+          66.08062744140625
+        ],
+        "dynamic": {
+          "Drop__DropActor": "Obj_Rupee_Blue"
+        },
+        "evidence": "Native Kakariko hive; corresponding age variants within 0.35 world units. No SoH grotto alias."
+      }
+    ],
+    "source_pack_sha256": "ecbd45dc5caedd3ffea5a97e50e0ef027440d02bcd014b3272326c00b7fd675e"
+  },
+  "Longshot Kak Beehive 3": {
+    "category": "beehive",
+    "map": "Banc/KakarikoVillage/KakarikoVillage_Child_Dynamic.bcett.byml.zs",
+    "map_sha256": "5128bdeafa7b752f4c920742f3cfa44853d2da1ddaa8183fc09cc1e5f0cb80b7",
+    "actor_hash": "13688624943009703242",
+    "actor_type": "Obj_Kokiri_Beehive_A_01",
+    "presence": null,
+    "position": [
+      -5.063015937805176,
+      88.880859375,
+      67.03726959228516
+    ],
+    "dynamic": null,
+    "evidence": "Native Kakariko hive; corresponding age variants within 0.35 world units. No SoH grotto alias.",
+    "variants": [
+      {
+        "category": "beehive",
+        "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Alternative_Dynamic.bcett.byml.zs",
+        "map_sha256": "474caad617c1337457005a42d522ea465c082774a3e3b9d5ee841f00b7c3398a",
+        "actor_hash": "18024025553142632322",
+        "actor_type": "Obj_Kokiri_Beehive_A_01",
+        "presence": null,
+        "position": [
+          -5.063003063201904,
+          88.95299530029297,
+          67.03727722167969
+        ],
+        "dynamic": null,
+        "evidence": "Native Kakariko hive; corresponding age variants within 0.35 world units. No SoH grotto alias."
+      },
+      {
+        "category": "beehive",
+        "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Dynamic.bcett.byml.zs",
+        "map_sha256": "e7d260c9d73571b8eac2cde464647347cf81ace415b628f62d3efa275621cdbb",
+        "actor_hash": "10145298046756223872",
+        "actor_type": "Obj_Kokiri_Beehive_A_01",
+        "presence": null,
+        "position": [
+          -5.063015937805176,
+          88.880859375,
+          67.03726959228516
+        ],
+        "dynamic": null,
+        "evidence": "Native Kakariko hive; corresponding age variants within 0.35 world units. No SoH grotto alias."
+      }
+    ],
+    "source_pack_sha256": "ecbd45dc5caedd3ffea5a97e50e0ef027440d02bcd014b3272326c00b7fd675e"
+  },
+  "Longshot Kak Beehive 4": {
+    "category": "beehive",
+    "map": "Banc/KakarikoVillage/KakarikoVillage_Child_Dynamic.bcett.byml.zs",
+    "map_sha256": "5128bdeafa7b752f4c920742f3cfa44853d2da1ddaa8183fc09cc1e5f0cb80b7",
+    "actor_hash": "14822820938445509245",
+    "actor_type": "Obj_Kokiri_Beehive_A_01",
+    "presence": null,
+    "position": [
+      -4.469286918640137,
+      87.92031860351562,
+      70.67789459228516
+    ],
+    "dynamic": {
+      "Drop__DropActor": "Obj_Rupee_Blue"
+    },
+    "evidence": "Native Kakariko hive; corresponding age variants within 0.35 world units. No SoH grotto alias.",
+    "variants": [
+      {
+        "category": "beehive",
+        "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Alternative_Dynamic.bcett.byml.zs",
+        "map_sha256": "474caad617c1337457005a42d522ea465c082774a3e3b9d5ee841f00b7c3398a",
+        "actor_hash": "6233273780664277824",
+        "actor_type": "Obj_Kokiri_Beehive_A_01",
+        "presence": null,
+        "position": [
+          -4.469282627105713,
+          87.92031860351562,
+          70.67789459228516
+        ],
+        "dynamic": {
+          "Drop__DropActor": "Obj_Rupee_Blue"
+        },
+        "evidence": "Native Kakariko hive; corresponding age variants within 0.35 world units. No SoH grotto alias."
+      },
+      {
+        "category": "beehive",
+        "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Dynamic.bcett.byml.zs",
+        "map_sha256": "e7d260c9d73571b8eac2cde464647347cf81ace415b628f62d3efa275621cdbb",
+        "actor_hash": "313487388078450371",
+        "actor_type": "Obj_Kokiri_Beehive_A_01",
+        "presence": null,
+        "position": [
+          -4.469286918640137,
+          87.92031860351562,
+          70.67789459228516
+        ],
+        "dynamic": {
+          "Drop__DropActor": "Obj_Rupee_Blue"
+        },
+        "evidence": "Native Kakariko hive; corresponding age variants within 0.35 world units. No SoH grotto alias."
+      }
+    ],
+    "source_pack_sha256": "ecbd45dc5caedd3ffea5a97e50e0ef027440d02bcd014b3272326c00b7fd675e"
+  },
+  "Longshot Kak Beehive 5": {
+    "category": "beehive",
+    "map": "Banc/KakarikoVillage/KakarikoVillage_Child_Dynamic.bcett.byml.zs",
+    "map_sha256": "5128bdeafa7b752f4c920742f3cfa44853d2da1ddaa8183fc09cc1e5f0cb80b7",
+    "actor_hash": "15036633555144416666",
+    "actor_type": "Obj_Kokiri_Beehive_A_01",
+    "presence": null,
+    "position": [
+      -3.94120717048645,
+      88.2418212890625,
+      68.4084243774414
+    ],
+    "dynamic": {
+      "Drop__DropActor": "Obj_Rupee_Blue"
+    },
+    "evidence": "Native Kakariko hive; corresponding age variants within 0.35 world units. No SoH grotto alias.",
+    "variants": [
+      {
+        "category": "beehive",
+        "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Alternative_Dynamic.bcett.byml.zs",
+        "map_sha256": "474caad617c1337457005a42d522ea465c082774a3e3b9d5ee841f00b7c3398a",
+        "actor_hash": "17138417389390636986",
+        "actor_type": "Obj_Kokiri_Beehive_A_01",
+        "presence": null,
+        "position": [
+          -3.941206693649292,
+          88.28656005859375,
+          68.4084243774414
+        ],
+        "dynamic": {
+          "Drop__DropActor": "Obj_Rupee_Blue"
+        },
+        "evidence": "Native Kakariko hive; corresponding age variants within 0.35 world units. No SoH grotto alias."
+      },
+      {
+        "category": "beehive",
+        "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Dynamic.bcett.byml.zs",
+        "map_sha256": "e7d260c9d73571b8eac2cde464647347cf81ace415b628f62d3efa275621cdbb",
+        "actor_hash": "11490165347466345300",
+        "actor_type": "Obj_Kokiri_Beehive_A_01",
+        "presence": null,
+        "position": [
+          -3.94120717048645,
+          88.2418212890625,
+          68.4084243774414
+        ],
+        "dynamic": {
+          "Drop__DropActor": "Obj_Rupee_Blue"
+        },
+        "evidence": "Native Kakariko hive; corresponding age variants within 0.35 world units. No SoH grotto alias."
+      }
+    ],
+    "source_pack_sha256": "ecbd45dc5caedd3ffea5a97e50e0ef027440d02bcd014b3272326c00b7fd675e"
+  },
+  "Longshot Kak Beehive 6": {
+    "category": "beehive",
+    "map": "Banc/KakarikoVillage/KakarikoVillage_Child_Dynamic.bcett.byml.zs",
+    "map_sha256": "5128bdeafa7b752f4c920742f3cfa44853d2da1ddaa8183fc09cc1e5f0cb80b7",
+    "actor_hash": "15621232994617920561",
+    "actor_type": "Obj_Kokiri_Beehive_A_01",
+    "presence": null,
+    "position": [
+      -2.2606630325317383,
+      87.52157592773438,
+      67.56854248046875
+    ],
+    "dynamic": null,
+    "evidence": "Native Kakariko hive; corresponding age variants within 0.35 world units. No SoH grotto alias.",
+    "variants": [
+      {
+        "category": "beehive",
+        "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Alternative_Dynamic.bcett.byml.zs",
+        "map_sha256": "474caad617c1337457005a42d522ea465c082774a3e3b9d5ee841f00b7c3398a",
+        "actor_hash": "4974669760799564503",
+        "actor_type": "Obj_Kokiri_Beehive_A_01",
+        "presence": null,
+        "position": [
+          -2.022832155227661,
+          87.6949691772461,
+          67.5927963256836
+        ],
+        "dynamic": null,
+        "evidence": "Native Kakariko hive; corresponding age variants within 0.35 world units. No SoH grotto alias."
+      },
+      {
+        "category": "beehive",
+        "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Dynamic.bcett.byml.zs",
+        "map_sha256": "e7d260c9d73571b8eac2cde464647347cf81ace415b628f62d3efa275621cdbb",
+        "actor_hash": "1653162402693744760",
+        "actor_type": "Obj_Kokiri_Beehive_A_01",
+        "presence": null,
+        "position": [
+          -2.2606630325317383,
+          87.52157592773438,
+          67.56854248046875
+        ],
+        "dynamic": null,
+        "evidence": "Native Kakariko hive; corresponding age variants within 0.35 world units. No SoH grotto alias."
+      }
+    ],
+    "source_pack_sha256": "ecbd45dc5caedd3ffea5a97e50e0ef027440d02bcd014b3272326c00b7fd675e"
+  },
+  "Longshot Kak Beehive 7": {
+    "category": "beehive",
+    "map": "Banc/KakarikoVillage/KakarikoVillage_Child_Dynamic.bcett.byml.zs",
+    "map_sha256": "5128bdeafa7b752f4c920742f3cfa44853d2da1ddaa8183fc09cc1e5f0cb80b7",
+    "actor_hash": "16372087067032602965",
+    "actor_type": "Obj_Kokiri_Beehive_A_01",
+    "presence": null,
+    "position": [
+      -3.139671564102173,
+      87.50993347167969,
+      69.60994720458984
+    ],
+    "dynamic": null,
+    "evidence": "Native Kakariko hive; corresponding age variants within 0.35 world units. No SoH grotto alias.",
+    "variants": [
+      {
+        "category": "beehive",
+        "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Alternative_Dynamic.bcett.byml.zs",
+        "map_sha256": "474caad617c1337457005a42d522ea465c082774a3e3b9d5ee841f00b7c3398a",
+        "actor_hash": "11170096559973302143",
+        "actor_type": "Obj_Kokiri_Beehive_A_01",
+        "presence": null,
+        "position": [
+          -3.139667272567749,
+          87.50993347167969,
+          69.60994720458984
+        ],
+        "dynamic": null,
+        "evidence": "Native Kakariko hive; corresponding age variants within 0.35 world units. No SoH grotto alias."
+      },
+      {
+        "category": "beehive",
+        "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Dynamic.bcett.byml.zs",
+        "map_sha256": "e7d260c9d73571b8eac2cde464647347cf81ace415b628f62d3efa275621cdbb",
+        "actor_hash": "16799768758395032082",
+        "actor_type": "Obj_Kokiri_Beehive_A_01",
+        "presence": null,
+        "position": [
+          -3.139671564102173,
+          87.50993347167969,
+          69.60994720458984
+        ],
+        "dynamic": null,
+        "evidence": "Native Kakariko hive; corresponding age variants within 0.35 world units. No SoH grotto alias."
+      }
+    ],
+    "source_pack_sha256": "ecbd45dc5caedd3ffea5a97e50e0ef027440d02bcd014b3272326c00b7fd675e"
+  }
+}

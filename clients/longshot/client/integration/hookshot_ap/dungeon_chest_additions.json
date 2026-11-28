@@ -1,0 +1,860 @@
+{
+  "Dodongos Cavern Boss Room Chest": {
+    "actor": "16882744175968012545",
+    "map": "Banc/DodongoCavern/DodongoCavern_Static.bcett.byml.zs",
+    "map_sha256": "065236f83e80f9b1a761a467df377c2e2e059a0ac5976229aa4206cb5dc4968d",
+    "vanilla": "Obj_Rupee_Green",
+    "category": "chest",
+    "native_class": "Obj_TBox_A_01",
+    "room": 21,
+    "position": [
+      28.640073776245117,
+      92.4000015258789,
+      -80.879638671875
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evidence": "New AP chest placement: Boss-entry room beside the cracked-floor route, before dropping to the boss.",
+    "addition": {
+      "anchor": "8698939491446015433",
+      "anchor_class": "Obj_Pot_A_03",
+      "anchor_position": [
+        30.140073776245117,
+        92.4000015258789,
+        -80.879638671875
+      ],
+      "previous_matching_blocker": "No placed chest or unresolved chest reference at the boss-entry route in the supplied Banc files. Extra Lizalfos/stairway chests are not equivalent checks.",
+      "placement_verified": false,
+      "access_verified": false,
+      "canonical_logic": {
+        "region": "DODONGOS_CAVERN_BOSS_ROOM",
+        "rule": "lambda bundle: True_()",
+        "source": "dodongos_cavern.py",
+        "line": 446,
+        "sha256": "dc523be23b7c72cfefb8587316a42025c4868c58bb161332caf142f5384f3568"
+      }
+    }
+  },
+  "Forest Temple Raised Island Courtyard Chest": {
+    "actor": "4548303571078721743",
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "vanilla": "Obj_Rupee_Green",
+    "category": "chest",
+    "native_class": "Obj_TBox_A_01",
+    "room": 14,
+    "position": [
+      40.2650032043457,
+      105.5,
+      -37.999996185302734
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evidence": "New AP chest placement: Northeast courtyard elevated doorway ledge; hookshot/hover route parity pending.",
+    "addition": {
+      "anchor": "15348182411067911245",
+      "anchor_class": "Obj_ForestTemple_Door_A_01",
+      "anchor_position": [
+        42.2650032043457,
+        105.5,
+        -39.999996185302734
+      ],
+      "previous_matching_blocker": "All 12 native placed chests are accounted for by other identities; SoH defines 13. No dangling chest actor references were found. Do not alias the eye-switch chest to this check.",
+      "placement_verified": false,
+      "access_verified": false,
+      "canonical_logic": {
+        "region": "FOREST_TEMPLE_NE_COURTYARD_SKULLTULA_ISLAND",
+        "rule": "lambda bundle: True_()",
+        "source": "forest_temple.py",
+        "line": 241,
+        "sha256": "7aa57a8395963bc206e815aed22822abedd684d8954d580ad111a749c8210c16"
+      }
+    }
+  },
+  "Fire Temple Boulder Maze Lower Chest": {
+    "actor": "18332860217088170400",
+    "map": "Banc/FireTemple/FireTemple_Static.bcett.byml.zs",
+    "map_sha256": "8f5597d740e41551105e0ff9a22f405ce0f74268d170aa6acec4dee46d533983",
+    "vanilla": "Obj_Rupee_Green",
+    "category": "chest",
+    "native_class": "Obj_TBox_A_01",
+    "room": 5,
+    "position": [
+      46.99911117553711,
+      146.9970703125,
+      -43.39179611206055
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evidence": "New AP chest placement: Lower maze key-cell vicinity; independently added west of the native key chest.",
+    "addition": {
+      "anchor": "12567412825200613393",
+      "anchor_class": "Obj_TBox_A_01",
+      "anchor_position": [
+        48.49911117553711,
+        146.9970703125,
+        -43.39179611206055
+      ],
+      "previous_matching_blocker": "One remaining lower-maze key cell is a candidate for two SoH checks; its room-23 prefab is embedded in native room 5. Need doorway/access correspondence to distinguish lower and side-room checks.",
+      "placement_verified": false,
+      "access_verified": false,
+      "canonical_logic": {
+        "region": "FIRE_TEMPLE_BOULDER_MAZE_LOWER",
+        "rule": "lambda bundle: True_()",
+        "source": "fire_temple.py",
+        "line": 252,
+        "sha256": "8fdcc5cca4cff7640c4f9ae1fc87fba26428876c93b588913a690d7cd7e1a346"
+      }
+    }
+  },
+  "Fire Temple Boulder Maze Side Room Chest": {
+    "actor": "5848751562759980280",
+    "map": "Banc/FireTemple/FireTemple_Static.bcett.byml.zs",
+    "map_sha256": "8f5597d740e41551105e0ff9a22f405ce0f74268d170aa6acec4dee46d533983",
+    "vanilla": "Obj_Rupee_Green",
+    "category": "chest",
+    "native_class": "Obj_TBox_A_01",
+    "room": 5,
+    "position": [
+      49.99911117553711,
+      146.9970703125,
+      -43.39179611206055
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evidence": "New AP chest placement: Lower maze side-cell candidate east of native key chest; doorway distinction still needs validation.",
+    "addition": {
+      "anchor": "12567412825200613393",
+      "anchor_class": "Obj_TBox_A_01",
+      "anchor_position": [
+        48.49911117553711,
+        146.9970703125,
+        -43.39179611206055
+      ],
+      "previous_matching_blocker": "Shares the lower-maze candidate with Boulder Maze Lower. The separate room-10 key chest is in the fire-wall maze, not a proven equivalent.",
+      "placement_verified": false,
+      "access_verified": false,
+      "canonical_logic": {
+        "region": "FIRE_TEMPLE_BOULDER_MAZE_LOWER_SIDE_ROOM",
+        "rule": "lambda bundle: True_()",
+        "source": "fire_temple.py",
+        "line": 270,
+        "sha256": "8fdcc5cca4cff7640c4f9ae1fc87fba26428876c93b588913a690d7cd7e1a346"
+      }
+    }
+  },
+  "Fire Temple Scarecrow Chest": {
+    "actor": "12507678074720244088",
+    "map": "Banc/FireTemple/FireTemple_Static.bcett.byml.zs",
+    "map_sha256": "8f5597d740e41551105e0ff9a22f405ce0f74268d170aa6acec4dee46d533983",
+    "vanilla": "Obj_Rupee_Green",
+    "category": "chest",
+    "native_class": "Obj_TBox_A_01",
+    "room": 8,
+    "position": [
+      31.400426864624023,
+      194.35394287109375,
+      -8.187762260437012
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evidence": "New AP chest placement: East peak reward platform reached by the native scarecrow route.",
+    "addition": {
+      "anchor": "862385681502746018",
+      "anchor_class": "Obj_TBox_A_01",
+      "anchor_position": [
+        31.400426864624023,
+        194.35394287109375,
+        -10.187762260437012
+      ],
+      "previous_matching_blocker": "Native east-peak reward contains three adjacent rupee chests behind the same puzzle. No source identity selects one as the single SoH Scarecrow check; choosing the highest-value reward would be a guess.",
+      "placement_verified": false,
+      "access_verified": false,
+      "canonical_logic": {
+        "region": "FIRE_TEMPLE_EAST_PEAK",
+        "rule": "lambda bundle: True_()",
+        "source": "fire_temple.py",
+        "line": 367,
+        "sha256": "8fdcc5cca4cff7640c4f9ae1fc87fba26428876c93b588913a690d7cd7e1a346"
+      }
+    }
+  },
+  "Water Temple Cracked Wall Chest": {
+    "actor": "2088255141044410011",
+    "map": "Banc/WaterTemple/WaterTemple_Static.bcett.byml.zs",
+    "map_sha256": "5a7717cb6658ce61a89888f1bb2d69880bfef2d455c86b57a14ba5314de18d53",
+    "vanilla": "Obj_Rupee_Green",
+    "category": "chest",
+    "native_class": "Obj_TBox_A_01",
+    "room": 17,
+    "position": [
+      36.70000076293945,
+      111.5,
+      -4.5
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evidence": "New AP chest placement: Behind the eastern middle-level cracked wall; wall-side/floor clearance pending.",
+    "addition": {
+      "anchor": "8260753825821756465",
+      "anchor_class": "Obj_WaterTemple_CrackWall_A_01",
+      "anchor_position": [
+        34.70000076293945,
+        111.5,
+        -4.5
+      ],
+      "previous_matching_blocker": "Cracked-wall route is present, but no placed chest exists in room 19. Room-4 fountain key chest is not established as this check.",
+      "placement_verified": false,
+      "access_verified": false,
+      "canonical_logic": {
+        "region": "WATER_TEMPLE_CRACKED_WALL",
+        "rule": "lambda bundle: has_explosives(bundle)",
+        "source": "water_temple.py",
+        "line": 159,
+        "sha256": "2caff34c6f4ff25ed8057cdbf1c119ab12ddff1ff0aa137d503c3b463d8bfc51"
+      }
+    }
+  },
+  "Water Temple River Chest": {
+    "actor": "11861082814638371138",
+    "map": "Banc/WaterTemple/WaterTemple_Dynamic.bcett.byml.zs",
+    "map_sha256": "9e58fca830dd2fa9122fb38ac7fd67c8bd5294ad2a118327a042b07b3a0442d1",
+    "vanilla": "Obj_Rupee_Green",
+    "category": "chest",
+    "native_class": "Obj_TBox_A_01",
+    "room": 21,
+    "position": [
+      -45.0,
+      110.4656982421875,
+      -31.850000381469727
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evidence": "New AP chest placement: River exit bank beside the native pots; switch-door access parity pending.",
+    "addition": {
+      "anchor": "6304980196399281219",
+      "anchor_class": "Obj_Pot_A_04",
+      "anchor_position": [
+        -46.5,
+        110.4656982421875,
+        -31.850000381469727
+      ],
+      "previous_matching_blocker": "River room 21 and its eye switch exist, but no chest is placed there. Only remaining unmatched key chest belongs to the room-4 fountain controller; do not relocate the check by elimination.",
+      "placement_verified": false,
+      "access_verified": false,
+      "canonical_logic": {
+        "region": "WATER_TEMPLE_RIVER",
+        "rule": "lambda bundle: ((can_use(Items.FAIRY_SLINGSHOT, bundle) |\n                                                              can_use(Items.FAIRY_BOW, bundle)) &\n                                                             (is_adult(bundle) |\n                                                              can_use(Items.HOVER_BOOTS, bundle) |\n                                                              can_use(Items.HOOKSHOT, bundle)))",
+        "source": "water_temple.py",
+        "line": 502,
+        "sha256": "2caff34c6f4ff25ed8057cdbf1c119ab12ddff1ff0aa137d503c3b463d8bfc51"
+      }
+    }
+  },
+  "Spirit Temple Child Climb East Chest": {
+    "actor": "17990204243912865418",
+    "map": "Banc/SpiritTemple/SpiritTemple_Static.bcett.byml.zs",
+    "map_sha256": "54d405e241c291bb424a2a780ee5cba0db00a9a6ca1fb162b8d3cb88c17b9277",
+    "vanilla": "Obj_Rupee_Green",
+    "category": "chest",
+    "native_class": "Obj_TBox_A_01",
+    "room": 6,
+    "position": [
+      -37.24767303466797,
+      119.1500015258789,
+      -39.6173210144043
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evidence": "New AP chest placement: East side of the native child-climb reward platform.",
+    "addition": {
+      "anchor": "1501288453962537671",
+      "anchor_class": "Obj_TBox_A_01_NoBake",
+      "anchor_position": [
+        -39.24767303466797,
+        119.1500015258789,
+        -39.6173210144043
+      ],
+      "previous_matching_blocker": "Child climb room has one switch-spawned Bombchu chest, already bound to Climb North; no distinct second chest actor/reference found.",
+      "placement_verified": false,
+      "access_verified": false,
+      "canonical_logic": {
+        "region": "SPIRIT_TEMPLE_CHILD_CLIMB",
+        "rule": "lambda bundle: has_projectile(bundle) | (small_keys(Items.SPIRIT_TEMPLE_SMALL_KEY, 2, bundle) & can_use(\n            Items.SILVER_GAUNTLETS, bundle) & has_projectile(bundle, Ages.ADULT)) | (small_keys(Items.SPIRIT_TEMPLE_SMALL_KEY, 5, bundle) & is_child(bundle) & has_projectile(bundle, Ages.CHILD))",
+        "source": "spirit_temple.py",
+        "line": 72,
+        "sha256": "ec863400288e93449e5939f2743f24906f3e49ba314a0ce1471f0cce5914771f"
+      }
+    }
+  },
+  "Spirit Temple Statue Room Northeast Chest": {
+    "actor": "8110748892224356919",
+    "map": "Banc/SpiritTemple/SpiritTemple_Static.bcett.byml.zs",
+    "map_sha256": "54d405e241c291bb424a2a780ee5cba0db00a9a6ca1fb162b8d3cb88c17b9277",
+    "vanilla": "Obj_Rupee_Green",
+    "category": "chest",
+    "native_class": "Obj_TBox_A_01",
+    "room": 7,
+    "position": [
+      16.470558166503906,
+      129.14100646972656,
+      -66.96614837646484
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evidence": "New AP chest placement: Northeast upper statue-room ledge beside the hammer switch.",
+    "addition": {
+      "anchor": "14655181435324636700",
+      "anchor_class": "Obj_HammerSwitch_A_01",
+      "anchor_position": [
+        17.970558166503906,
+        129.14100646972656,
+        -68.46614837646484
+      ],
+      "previous_matching_blocker": "Statue room contains map and song-triggered hand chests, already bound. No third placed chest/reference found.",
+      "placement_verified": false,
+      "access_verified": false,
+      "canonical_logic": {
+        "region": "SPIRIT_TEMPLE_CENTRAL_CHAMBER",
+        "rule": "lambda bundle: small_keys(Items.SPIRIT_TEMPLE_SMALL_KEY, 3, bundle) & can_use(Items.SILVER_GAUNTLETS, bundle)\n         & can_use(Items.ZELDAS_LULLABY, bundle) & (can_use_any([Items.HOOKSHOT, Items.HOVER_BOOTS], bundle) | can_do_trick(Tricks.SPIRIT_LOBBY_JUMP, bundle))",
+        "source": "spirit_temple.py",
+        "line": 116,
+        "sha256": "ec863400288e93449e5939f2743f24906f3e49ba314a0ce1471f0cce5914771f"
+      }
+    }
+  },
+  "Shadow Temple Falling Spikes Upper Chest": {
+    "actor": "6627982038464931725",
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "vanilla": "Obj_Rupee_Green",
+    "category": "chest",
+    "native_class": "Obj_TBox_A_01",
+    "room": 11,
+    "position": [
+      0.03000009059906006,
+      63.5,
+      98.64646911621094
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evidence": "New AP chest placement: Upper falling-spikes reward ledge beside the existing switch chest.",
+    "addition": {
+      "anchor": "5781953901224064730",
+      "anchor_class": "Obj_TBox_A_01",
+      "anchor_position": [
+        -1.46999990940094,
+        63.5,
+        98.64646911621094
+      ],
+      "previous_matching_blocker": "Native spike-ceiling room contains the lower chest and switch key chest; no third ordinary upper chest found.",
+      "placement_verified": false,
+      "access_verified": false,
+      "canonical_logic": {
+        "region": "SHADOW_TEMPLE_HUGE_PIT",
+        "rule": "lambda bundle: (can_do_trick(Tricks.SHADOW_UMBRELLA_HOVER, bundle) & can_use(\n            Items.HOVER_BOOTS, bundle)) | can_do_trick(Tricks.SHADOW_UMBRELLA_CLIP, bundle) | has_item(Items.GORONS_BRACELET, bundle)",
+        "source": "shadow_temple.py",
+        "line": 83,
+        "sha256": "7cca3d96af4b9b77c558d66e587f0f8b0b6faebe5497bcc3e44893d63a643f5f"
+      }
+    }
+  },
+  "Shadow Temple Invisible Spikes Chest": {
+    "actor": "13976808343142662732",
+    "map": "Banc/ShadowTemple/ShadowTemple_Dynamic.bcett.byml.zs",
+    "map_sha256": "03e9211f7bd6cb7f73c0df91240073eefcd9245400373efcf421213a62104405",
+    "vanilla": "Obj_Rupee_Green",
+    "category": "chest",
+    "native_class": "Obj_TBox_A_01",
+    "room": 12,
+    "position": [
+      48.20079803466797,
+      52.5,
+      38.27770233154297
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evidence": "New AP chest placement: Invisible-spikes/silver-rupee room floor near the west ReDead.",
+    "addition": {
+      "anchor": "12805689876835658968",
+      "anchor_class": "Enemy_ReDead",
+      "anchor_position": [
+        48.20079803466797,
+        52.5,
+        36.27770233154297
+      ],
+      "previous_matching_blocker": "No independent chest identity resolved for this room. Do not reuse the invisible-blade pair or after-wind hidden chest.",
+      "placement_verified": false,
+      "access_verified": false,
+      "canonical_logic": {
+        "region": "SHADOW_TEMPLE_HUGE_PIT",
+        "rule": "lambda bundle: small_keys(Items.SHADOW_TEMPLE_SMALL_KEY, 2, bundle) & (\n            (can_do_trick(Tricks.LENS_SHADOW_PLATFORM, bundle) & can_do_trick(Tricks.LENS_SHADOW, bundle)) | can_use(Items.LENS_OF_TRUTH, bundle))",
+        "source": "shadow_temple.py",
+        "line": 87,
+        "sha256": "7cca3d96af4b9b77c558d66e587f0f8b0b6faebe5497bcc3e44893d63a643f5f"
+      }
+    }
+  },
+  "Bottom of the Well Front Center Bombable Chest": {
+    "actor": "3509958283137478468",
+    "map": "Banc/BottomOfTheWell/BottomOfTheWell_Dynamic.bcett.byml.zs",
+    "map_sha256": "1013e1300c9e0a9956c923fd717a48d482027084118976e3b83043139dc56703",
+    "vanilla": "Obj_Rupee_Green",
+    "category": "chest",
+    "native_class": "Obj_TBox_A_01",
+    "room": 1,
+    "position": [
+      10.47252082824707,
+      100.0,
+      -11.061166763305664
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evidence": "New AP chest placement: Front central compartment; additional explosives gating still needs native verification.",
+    "addition": {
+      "anchor": "631709185320708287",
+      "anchor_class": "Obj_TBox_A_01",
+      "anchor_position": [
+        11.97252082824707,
+        100.0,
+        -11.061166763305664
+      ],
+      "previous_matching_blocker": "Native central compartment/channel chests are already assigned to the Skulltula and underwater-front checks. No separate bombable-center chest/gate correspondence found.",
+      "placement_verified": false,
+      "access_verified": false,
+      "canonical_logic": {
+        "region": "BOTTOM_OF_THE_WELL_PERIMETER",
+        "rule": "lambda bundle: has_explosives(bundle)",
+        "source": "bottom_of_the_well.py",
+        "line": 44,
+        "sha256": "e91ad0fca5530f41be58fa16da4ae9d080d8efa97d557d9e24ee4a56ba0a955a"
+      }
+    }
+  },
+  "Bottom of the Well Back Left Bombable Chest": {
+    "actor": "11876550037551552226",
+    "map": "Banc/BottomOfTheWell/BottomOfTheWell_Dynamic.bcett.byml.zs",
+    "map_sha256": "1013e1300c9e0a9956c923fd717a48d482027084118976e3b83043139dc56703",
+    "vanilla": "Obj_Rupee_Green",
+    "category": "chest",
+    "native_class": "Obj_TBox_A_01",
+    "room": 1,
+    "position": [
+      -29.58990478515625,
+      100.0,
+      -35.47732162475586
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evidence": "New AP chest placement: Back-left compartment beside the native chest; explosives-gate adaptation pending.",
+    "addition": {
+      "anchor": "10905582354954996284",
+      "anchor_class": "Obj_TBox_A_01",
+      "anchor_position": [
+        -29.58990478515625,
+        100.0,
+        -36.97732162475586
+      ],
+      "previous_matching_blocker": "Back-left candidate is behind truth-wall geometry rather than a verified bombable gate. Requires comparison of the changed compartment and SoH access rule.",
+      "placement_verified": false,
+      "access_verified": false,
+      "canonical_logic": {
+        "region": "BOTTOM_OF_THE_WELL_BEHIND_FAKE_WALLS",
+        "rule": "lambda bundle: has_explosives(bundle)",
+        "source": "bottom_of_the_well.py",
+        "line": 82,
+        "sha256": "e91ad0fca5530f41be58fa16da4ae9d080d8efa97d557d9e24ee4a56ba0a955a"
+      }
+    }
+  },
+  "Bottom of the Well Underwater Left Chest": {
+    "actor": "17200908904677089594",
+    "map": "Banc/BottomOfTheWell/BottomOfTheWell_Dynamic.bcett.byml.zs",
+    "map_sha256": "1013e1300c9e0a9956c923fd717a48d482027084118976e3b83043139dc56703",
+    "vanilla": "Obj_Rupee_Green",
+    "category": "chest",
+    "native_class": "Obj_TBox_A_01",
+    "room": 1,
+    "position": [
+      19.8576602935791,
+      97.81129455566406,
+      -17.074298858642578
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evidence": "New AP chest placement: Sunken main-loop compartment; orientation and water access require native verification.",
+    "addition": {
+      "anchor": "12988877782812797760",
+      "anchor_class": "Obj_TBox_A_01",
+      "anchor_position": [
+        19.8576602935791,
+        97.81129455566406,
+        -18.574298858642578
+      ],
+      "previous_matching_blocker": "An unmatched sunken chest exists on the east side of the native main loop. The left-side canonical identity and approach orientation are not established.",
+      "placement_verified": false,
+      "access_verified": false,
+      "canonical_logic": {
+        "region": "BOTTOM_OF_THE_WELL_PERIMETER",
+        "rule": "lambda bundle: has_item(\n            LocalEvents.LOWERED_WATER_INSIDE_BOTTOM_OF_THE_WELL, bundle) | can_open_underwater_chest(bundle)",
+        "source": "bottom_of_the_well.py",
+        "line": 48,
+        "sha256": "e91ad0fca5530f41be58fa16da4ae9d080d8efa97d557d9e24ee4a56ba0a955a"
+      }
+    }
+  },
+  "Bottom of the Well Like Like Chest": {
+    "actor": "2451079085071602855",
+    "map": "Banc/BottomOfTheWell/BottomOfTheWell_Static.bcett.byml.zs",
+    "map_sha256": "2e3637b84615460acfcaaabc4be2639e3e0eabc239c81894ec964e3122269670",
+    "vanilla": "Obj_Rupee_Green",
+    "category": "chest",
+    "native_class": "Obj_TBox_A_01",
+    "room": 7,
+    "position": [
+      22.63466453552246,
+      100.0,
+      -12.186239242553711
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evidence": "New AP chest placement: Like Like cage room beside the pots, preserving the original enemy and Skulltula.",
+    "addition": {
+      "anchor": "4922541437458008474",
+      "anchor_class": "Obj_Pot_A_08",
+      "anchor_position": [
+        21.13466453552246,
+        100.0,
+        -12.186239242553711
+      ],
+      "previous_matching_blocker": "Like Like room 7 has its Skulltula but no placed chest/reference. Fire Keese shield chest is separately mapped and cannot serve both checks.",
+      "placement_verified": false,
+      "access_verified": false,
+      "canonical_logic": {
+        "region": "BOTTOM_OF_THE_WELL_LIKE_LIKE_CAGE",
+        "rule": "lambda bundle: True_()",
+        "source": "bottom_of_the_well.py",
+        "line": 133,
+        "sha256": "e91ad0fca5530f41be58fa16da4ae9d080d8efa97d557d9e24ee4a56ba0a955a"
+      }
+    }
+  },
+  "Bottom of the Well Invisible Chest": {
+    "actor": "3605689970206161320",
+    "map": "Banc/BottomOfTheWell/BottomOfTheWell_Static.bcett.byml.zs",
+    "map_sha256": "2e3637b84615460acfcaaabc4be2639e3e0eabc239c81894ec964e3122269670",
+    "vanilla": "Obj_Rupee_Green",
+    "category": "chest",
+    "native_class": "Obj_TBox_GlassTruth_A_01",
+    "room": 8,
+    "position": [
+      1.9546241760253906,
+      92.42119598388672,
+      -110.26893615722656
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evidence": "New AP chest placement: Dead Hand room reward area; separate invisible chest beside the Lens chest.",
+    "addition": {
+      "anchor": "16654774376625985726",
+      "anchor_class": "Obj_TBox_A_02_NoBake",
+      "anchor_position": [
+        -0.04537588357925415,
+        92.42119598388672,
+        -110.26893615722656
+      ],
+      "previous_matching_blocker": "Native invisible chest is in room 2, apart from the Lens/Dead Hand room. Need source evidence that it corresponds to the original invisible reward rather than a new remake check.",
+      "placement_verified": false,
+      "access_verified": false,
+      "canonical_logic": {
+        "region": "BOTTOM_OF_THE_WELL_DEAD_HAND_ROOM",
+        "rule": "lambda bundle: can_do_trick(\n            Tricks.LENS_BOTW, bundle) | can_use(Items.LENS_OF_TRUTH, bundle)",
+        "source": "bottom_of_the_well.py",
+        "line": 184,
+        "sha256": "e91ad0fca5530f41be58fa16da4ae9d080d8efa97d557d9e24ee4a56ba0a955a"
+      }
+    }
+  },
+  "Gerudo Training Ground Heavy Block First Chest": {
+    "actor": "4946241730453789909",
+    "map": "Banc/GerudoTrainingGround/GerudoTrainingGround_Static.bcett.byml.zs",
+    "map_sha256": "61ba696a6051d26ffe3b950255cd614ac17b3a4bba7282612db125e935fba3be",
+    "vanilla": "Obj_Rupee_Green",
+    "category": "chest",
+    "native_class": "Obj_TBox_A_01",
+    "room": 10,
+    "position": [
+      -42.09869384765625,
+      104.21499633789062,
+      -136.17062377929688
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evidence": "New AP chest placement: Heavy-block/Like Like room; first new chest beside the native key chest.",
+    "addition": {
+      "anchor": "5329807728555596183",
+      "anchor_class": "Obj_TBox_GlassTruth_A_01",
+      "anchor_position": [
+        -42.09869384765625,
+        104.21499633789062,
+        -137.67062377929688
+      ],
+      "previous_matching_blocker": "Native Like Like chamber has five rewards for four SoH checks; ordinary chests include an added eye-switch route. Key and trap are distinguishable, but first/second ordinary identities are not.",
+      "placement_verified": false,
+      "access_verified": false,
+      "canonical_logic": {
+        "region": "GERUDO_TRAINING_GROUND_LIKE_LIKE_ROOM",
+        "rule": "lambda bundle: can_jump_slash_except_hammer(bundle)",
+        "source": "gerudo_training_ground.py",
+        "line": 155,
+        "sha256": "f8b0872051ac3d3f71b977558ee373e408bbae4ac76af1b09547bfeec9a58b4f"
+      }
+    }
+  },
+  "Gerudo Training Ground Heavy Block Second Chest": {
+    "actor": "7118546937817428816",
+    "map": "Banc/GerudoTrainingGround/GerudoTrainingGround_Static.bcett.byml.zs",
+    "map_sha256": "61ba696a6051d26ffe3b950255cd614ac17b3a4bba7282612db125e935fba3be",
+    "vanilla": "Obj_Rupee_Green",
+    "category": "chest",
+    "native_class": "Obj_TBox_A_01",
+    "room": 10,
+    "position": [
+      -44.09796905517578,
+      104.74099731445312,
+      -145.93698120117188
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evidence": "New AP chest placement: Heavy-block/Like Like room; second new chest beside the native trap chest.",
+    "addition": {
+      "anchor": "7881496104962067240",
+      "anchor_class": "Obj_TBox_A_04",
+      "anchor_position": [
+        -45.59796905517578,
+        104.74099731445312,
+        -145.93698120117188
+      ],
+      "previous_matching_blocker": "Same ambiguous ordinary chest group as Heavy Block First. Actor order or rupee value cannot establish which native chest matches this identity.",
+      "placement_verified": false,
+      "access_verified": false,
+      "canonical_logic": {
+        "region": "GERUDO_TRAINING_GROUND_LIKE_LIKE_ROOM",
+        "rule": "lambda bundle: can_jump_slash_except_hammer(bundle)",
+        "source": "gerudo_training_ground.py",
+        "line": 157,
+        "sha256": "f8b0872051ac3d3f71b977558ee373e408bbae4ac76af1b09547bfeec9a58b4f"
+      }
+    }
+  },
+  "Gerudo Training Ground Near Scarecrow Chest": {
+    "actor": "8014164523993415611",
+    "map": "Banc/GerudoTrainingGround/GerudoTrainingGround_Static.bcett.byml.zs",
+    "map_sha256": "61ba696a6051d26ffe3b950255cd614ac17b3a4bba7282612db125e935fba3be",
+    "vanilla": "Obj_Rupee_Green",
+    "category": "chest",
+    "native_class": "Obj_TBox_A_01",
+    "room": 4,
+    "position": [
+      -0.0042618513107299805,
+      105.9749984741211,
+      -63.142024993896484
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evidence": "New AP chest placement: Upper eye-statue room ledge beside the scarecrow marker.",
+    "addition": {
+      "anchor": "6572899987226388103",
+      "anchor_class": "Obj_ScarecrowMarker_B_00",
+      "anchor_position": [
+        1.49573814868927,
+        105.9749984741211,
+        -63.142024993896484
+      ],
+      "previous_matching_blocker": "Eye-statue room contains only its lower chest. Extra upper-maze keys cannot be substituted without establishing the scarecrow route.",
+      "placement_verified": false,
+      "access_verified": false,
+      "canonical_logic": {
+        "region": "GERUDO_TRAINING_GROUND_EYE_STATUE_UPPER",
+        "rule": "lambda bundle: can_use(Items.FAIRY_BOW, bundle)",
+        "source": "gerudo_training_ground.py",
+        "line": 124,
+        "sha256": "f8b0872051ac3d3f71b977558ee373e408bbae4ac76af1b09547bfeec9a58b4f"
+      }
+    }
+  },
+  "Gerudo Training Ground Hidden Ceiling Chest": {
+    "actor": "4349470845932470394",
+    "map": "Banc/GerudoTrainingGround/GerudoTrainingGround_Static.bcett.byml.zs",
+    "map_sha256": "61ba696a6051d26ffe3b950255cd614ac17b3a4bba7282612db125e935fba3be",
+    "vanilla": "Obj_Rupee_Green",
+    "category": "chest",
+    "native_class": "Obj_TBox_A_01",
+    "room": 8,
+    "position": [
+      -0.25,
+      105.0270004272461,
+      -37.880157470703125
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evidence": "New AP chest placement: Upper maze ceiling platform; three-key-route correspondence pending.",
+    "addition": {
+      "anchor": "4320448574091221496",
+      "anchor_class": "Obj_TBox_A_01",
+      "anchor_position": [
+        -1.75,
+        105.0270004272461,
+        -37.880157470703125
+      ],
+      "previous_matching_blocker": "Two key chests sit above the maze. The truth-ceiling geometry/access route must distinguish which is behind the three-key path; nearest-position selection is insufficient.",
+      "placement_verified": false,
+      "access_verified": false,
+      "canonical_logic": {
+        "region": "GERUDO_TRAINING_GROUND_CENTRAL_MAZE",
+        "rule": "lambda bundle: small_keys(Items.TRAINING_GROUND_SMALL_KEY, 3, bundle) & (\n             can_use(Items.LENS_OF_TRUTH, bundle) | can_do_trick(Tricks.LENS_GTG, bundle))",
+        "source": "gerudo_training_ground.py",
+        "line": 47,
+        "sha256": "f8b0872051ac3d3f71b977558ee373e408bbae4ac76af1b09547bfeec9a58b4f"
+      }
+    }
+  },
+  "Ganon's Castle Spirit Trial Crystal Switch Chest": {
+    "actor": "3529053112494650045",
+    "map": "Banc/InsideGanonCastle/InsideGanonCastle_Static.bcett.byml.zs",
+    "map_sha256": "632468a2edcd973a5ac758a98b196bc24b8e1b8e623222e66a204f4e245cf649",
+    "vanilla": "Obj_Rupee_Green",
+    "category": "chest",
+    "native_class": "Obj_TBox_A_01",
+    "room": 17,
+    "position": [
+      -36.527687072753906,
+      104.00112915039062,
+      13.321775436401367
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evidence": "New AP chest placement: Spirit trial crystal-switch chamber; separate chest beside the native reward.",
+    "addition": {
+      "anchor": "7899179288432849355",
+      "anchor_class": "Obj_TBox_A_01_NoBake",
+      "anchor_position": [
+        -38.027687072753906,
+        104.00112915039062,
+        13.321775436401367
+      ],
+      "previous_matching_blocker": "Native Spirit trial has one spawned chest controlled by Torch Slugs and a reworked light/switch route. No direct match to the two original crystal-switch/invisible rewards.",
+      "placement_verified": false,
+      "access_verified": false,
+      "canonical_logic": {
+        "region": "GANONS_CASTLE_SPIRIT_TRIAL",
+        "rule": "lambda bundle: ((can_do_trick(Tricks.GANON_SPIRIT_TRIAL_HOOKSHOT, bundle) |\n                                                                                     can_use(Items.HOOKSHOT, bundle)) &\n                                                                                    (can_jump_slash_except_hammer(bundle) |\n                                                                                     (can_use(Items.BOMBCHUS_5, bundle) |\n                                                                                      (can_do_trick(Tricks.HOOKSHOT_EXTENSION, bundle) &\n                                                                                       (can_use(Items.FAIRY_BOW, bundle) |\n                                                                                        can_use(Items.FAIRY_SLINGSHOT, bundle))))))",
+        "source": "ganons_castle.py",
+        "line": 230,
+        "sha256": "ad9399319ca5d632bdec451afb0d46dc0fc026087532fbe6cacfea47267eadc1"
+      }
+    }
+  },
+  "Ganon's Castle Spirit Trial Invisible Chest": {
+    "actor": "9566592087089201839",
+    "map": "Banc/InsideGanonCastle/InsideGanonCastle_Static.bcett.byml.zs",
+    "map_sha256": "632468a2edcd973a5ac758a98b196bc24b8e1b8e623222e66a204f4e245cf649",
+    "vanilla": "Obj_Rupee_Green",
+    "category": "chest",
+    "native_class": "Obj_TBox_GlassTruth_A_01",
+    "room": 17,
+    "position": [
+      -45.19659423828125,
+      103.90956115722656,
+      24.12006378173828
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evidence": "New AP chest placement: Spirit trial second chamber beyond the internal shutter; switch and Lens requirements pending.",
+    "addition": {
+      "anchor": "17670522532229319616",
+      "anchor_class": "Obj_InsideGanonCastle_SwitchShutter_A_01",
+      "anchor_position": [
+        -43.19659423828125,
+        103.90956115722656,
+        22.12006378173828
+      ],
+      "previous_matching_blocker": "No invisible chest is placed in the Spirit trial; the invisible key in the Light trial is a separate location and cannot substitute.",
+      "placement_verified": false,
+      "access_verified": false,
+      "canonical_logic": {
+        "region": "GANONS_CASTLE_SPIRIT_TRIAL",
+        "rule": "lambda bundle: (can_do_trick(Tricks.GANON_SPIRIT_TRIAL_HOOKSHOT, bundle) | can_use(Items.HOOKSHOT, bundle)) & (can_use(Items.BOMBCHUS_5, bundle) | (\n            can_do_trick(Tricks.HOOKSHOT_EXTENSION, bundle) & (can_use_any([Items.FAIRY_BOW, Items.FAIRY_SLINGSHOT], bundle)))) & (can_do_trick(Tricks.LENS_GANON, bundle) | can_use(Items.LENS_OF_TRUTH, bundle))",
+        "source": "ganons_castle.py",
+        "line": 237,
+        "sha256": "ad9399319ca5d632bdec451afb0d46dc0fc026087532fbe6cacfea47267eadc1"
+      }
+    }
+  }
+}

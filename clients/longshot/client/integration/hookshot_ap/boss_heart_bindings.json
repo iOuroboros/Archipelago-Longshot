@@ -1,0 +1,114 @@
+{
+  "Deku Tree Queen Gohma Heart Container": {
+    "category": "boss_heart",
+    "map": "Banc/InsideTheDekuTree/InsideTheDekuTree_Static.bcett.byml.zs",
+    "map_sha256": "6f312c0424dfbafb9d072662fe329c9eec0892580a2905b1730f907adc48e809",
+    "actor_hash": "17948245526767051747",
+    "vanilla": "Obj_Heart_Container",
+    "controller": "Logic/InsideTheDekuTree_Level_Room_L_Common_865f.logic.module.ainb",
+    "controller_sha256": "fd12b1da2689f12fe285cd78b5c2850ffb7ed7a1b8704addefd28eae95800db0",
+    "position": [
+      17.31432342529297,
+      47.0,
+      67.63400268554688
+    ]
+  },
+  "Dodongos Cavern King Dodongo Heart Container": {
+    "category": "boss_heart",
+    "map": "Banc/DodongoCavern/DodongoCavern_Static.bcett.byml.zs",
+    "map_sha256": "065236f83e80f9b1a761a467df377c2e2e059a0ac5976229aa4206cb5dc4968d",
+    "actor_hash": "5936534468710061389",
+    "vanilla": "Obj_Heart_Container",
+    "controller": "Logic/Gimmick_DodongoCavern_BossBattle_75a7.logic.module.ainb",
+    "controller_sha256": "786668ad8466f249840c9254274888d2449b57adc87a113c18e76ef9e227a620",
+    "position": [
+      23.99999237060547,
+      73.25,
+      -66.5
+    ]
+  },
+  "Jabu Jabus Belly Barinade Heart Container": {
+    "category": "boss_heart",
+    "map": "Banc/InsideJabuJabuBelly/InsideJabuJabuBelly_Static.bcett.byml.zs",
+    "map_sha256": "928ceebe15ce54014ce52600fc809b9e16ee0ad61922723542d5dee62879165a",
+    "actor_hash": "17608884438514432711",
+    "vanilla": "Obj_Heart_Container",
+    "controller": "Logic/InsideJabuJabuBelly_Level_Room_15_Prefab_39e3.logic.module.ainb",
+    "controller_sha256": "8b1744a41ad82a91d114a238766d658b6e72b6c793e4912ea98eba9dc2864130",
+    "position": [
+      42.39699935913086,
+      102.01024627685547,
+      -108.16699981689453
+    ]
+  },
+  "Forest Temple Phantom Ganon Heart Container": {
+    "category": "boss_heart",
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "actor_hash": "18379569660496940670",
+    "vanilla": "Obj_Heart_Container",
+    "controller": "Logic/ForestTemple_Level_Room_22_Prefab_c724.logic.module.ainb",
+    "controller_sha256": "e31ea55d6adca748d453763efc5038dd63ccf1995eea640455df2755d4fed0a0",
+    "position": [
+      -3.23799991607666,
+      74.72760009765625,
+      -64.4260025024414
+    ]
+  },
+  "Fire Temple Volvagia Heart Container": {
+    "category": "boss_heart",
+    "map": "Banc/FireTemple/FireTemple_Static.bcett.byml.zs",
+    "map_sha256": "8f5597d740e41551105e0ff9a22f405ce0f74268d170aa6acec4dee46d533983",
+    "actor_hash": "9478330070473364248",
+    "vanilla": "Obj_Heart_Container",
+    "controller": "Logic/FireTemple_Level_Room_26_Prefab_80f5.logic.module.ainb",
+    "controller_sha256": "7adcaad0f455cca6507dbe57dcebff8dc7735e2d0faee4f0548d5ee721d475ca",
+    "position": [
+      -76.36563873291016,
+      102.5,
+      0.0
+    ]
+  },
+  "Water Temple Morpha Heart Container": {
+    "category": "boss_heart",
+    "map": "Banc/WaterTemple/WaterTemple_Static.bcett.byml.zs",
+    "map_sha256": "5a7717cb6658ce61a89888f1bb2d69880bfef2d455c86b57a14ba5314de18d53",
+    "actor_hash": "14426685265732353862",
+    "vanilla": "Obj_Heart_Container",
+    "controller": "Logic/WaterTemple_Level_Room_23_Prefab_eb85.logic.module.ainb",
+    "controller_sha256": "9e1e18cf64ce9b9fbc46dc6609add5b2f151acb4d4730ea17cca2aec6129febd",
+    "position": [
+      -4.5,
+      124.36000061035156,
+      -88.05000305175781
+    ]
+  },
+  "Shadow Temple Bongo Bongo Heart Container": {
+    "category": "boss_heart",
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "actor_hash": "17599164808183510748",
+    "vanilla": "Obj_Heart_Container",
+    "controller": "Logic/ShadowTemple_Level_Room_B3FB4F_Q_Prefab_f38f.logic.module.ainb",
+    "controller_sha256": "b27f10d6f79270d80ec5a6728a172b6c1fbdc84861e29479ff41081bac8e95f8",
+    "position": [
+      -138.3280029296875,
+      -11.461357116699219,
+      26.00705909729004
+    ]
+  },
+  "Spirit Temple Twinrova Heart Container": {
+    "category": "boss_heart",
+    "map": "Banc/SpiritTemple/SpiritTemple_Static.bcett.byml.zs",
+    "map_sha256": "54d405e241c291bb424a2a780ee5cba0db00a9a6ca1fb162b8d3cb88c17b9277",
+    "actor_hash": "4720088048159616469",
+    "vanilla": "Obj_Heart_Container",
+    "controller": "Logic/SpiritTemple_Level_Room_34_Prefab_90de.logic.module.ainb",
+    "controller_sha256": "e42f85cc32004f7ce5fd7ef197ebf5c4cb765b68fbccdb925602d5db7be3e49f",
+    "position": [
+      -2.695761203765869,
+      142.25381469726562,
+      -160.57911682128906
+    ]
+  }
+}

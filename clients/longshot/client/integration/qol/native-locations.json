@@ -1,0 +1,2846 @@
+{
+  "candidates": [
+    {
+      "candidate_id": "chest:631709185320708287",
+      "actor_hash_u64": "631709185320708287",
+      "category": "chest",
+      "areas": [
+        "BottomOfTheWell"
+      ]
+    },
+    {
+      "candidate_id": "chest:874970148260328653",
+      "actor_hash_u64": "874970148260328653",
+      "category": "chest",
+      "areas": [
+        "BottomOfTheWell"
+      ]
+    },
+    {
+      "candidate_id": "chest:5429815628949128345",
+      "actor_hash_u64": "5429815628949128345",
+      "category": "chest",
+      "areas": [
+        "BottomOfTheWell"
+      ]
+    },
+    {
+      "candidate_id": "chest:6064359710907908886",
+      "actor_hash_u64": "6064359710907908886",
+      "category": "chest",
+      "areas": [
+        "BottomOfTheWell"
+      ]
+    },
+    {
+      "candidate_id": "chest:8397646530660039355",
+      "actor_hash_u64": "8397646530660039355",
+      "category": "chest",
+      "areas": [
+        "BottomOfTheWell"
+      ]
+    },
+    {
+      "candidate_id": "chest:8975637636514249074",
+      "actor_hash_u64": "8975637636514249074",
+      "category": "chest",
+      "areas": [
+        "BottomOfTheWell"
+      ]
+    },
+    {
+      "candidate_id": "chest:9466613428674883506",
+      "actor_hash_u64": "9466613428674883506",
+      "category": "chest",
+      "areas": [
+        "BottomOfTheWell"
+      ]
+    },
+    {
+      "candidate_id": "chest:10905582354954996284",
+      "actor_hash_u64": "10905582354954996284",
+      "category": "chest",
+      "areas": [
+        "BottomOfTheWell"
+      ]
+    },
+    {
+      "candidate_id": "chest:11718708984125260282",
+      "actor_hash_u64": "11718708984125260282",
+      "category": "chest",
+      "areas": [
+        "BottomOfTheWell"
+      ]
+    },
+    {
+      "candidate_id": "chest:12988877782812797760",
+      "actor_hash_u64": "12988877782812797760",
+      "category": "chest",
+      "areas": [
+        "BottomOfTheWell"
+      ]
+    },
+    {
+      "candidate_id": "chest:14911602953212243797",
+      "actor_hash_u64": "14911602953212243797",
+      "category": "chest",
+      "areas": [
+        "BottomOfTheWell"
+      ]
+    },
+    {
+      "candidate_id": "chest:16654774376625985726",
+      "actor_hash_u64": "16654774376625985726",
+      "category": "chest",
+      "areas": [
+        "BottomOfTheWell"
+      ]
+    },
+    {
+      "candidate_id": "chest:1158729434763801603",
+      "actor_hash_u64": "1158729434763801603",
+      "category": "chest",
+      "areas": [
+        "DeathMountainCrater"
+      ]
+    },
+    {
+      "candidate_id": "chest:9128916506605227251",
+      "actor_hash_u64": "9128916506605227251",
+      "category": "chest",
+      "areas": [
+        "DeathMountainCrater"
+      ]
+    },
+    {
+      "candidate_id": "chest:9809508929088891725",
+      "actor_hash_u64": "9809508929088891725",
+      "category": "chest",
+      "areas": [
+        "DeathMountainTrail"
+      ]
+    },
+    {
+      "candidate_id": "chest:1186167733408299582",
+      "actor_hash_u64": "1186167733408299582",
+      "category": "chest",
+      "areas": [
+        "DesertColossus"
+      ]
+    },
+    {
+      "candidate_id": "chest:2490063409521505179",
+      "actor_hash_u64": "2490063409521505179",
+      "category": "chest",
+      "areas": [
+        "DesertColossus"
+      ]
+    },
+    {
+      "candidate_id": "chest:10012167258643363548",
+      "actor_hash_u64": "10012167258643363548",
+      "category": "chest",
+      "areas": [
+        "DesertColossus"
+      ]
+    },
+    {
+      "candidate_id": "chest:850464708089653824",
+      "actor_hash_u64": "850464708089653824",
+      "category": "chest",
+      "areas": [
+        "DodongoCavern"
+      ]
+    },
+    {
+      "candidate_id": "chest:7524527082521156886",
+      "actor_hash_u64": "7524527082521156886",
+      "category": "chest",
+      "areas": [
+        "DodongoCavern"
+      ]
+    },
+    {
+      "candidate_id": "chest:7764016096998075927",
+      "actor_hash_u64": "7764016096998075927",
+      "category": "chest",
+      "areas": [
+        "DodongoCavern"
+      ]
+    },
+    {
+      "candidate_id": "chest:8291119063305855945",
+      "actor_hash_u64": "8291119063305855945",
+      "category": "chest",
+      "areas": [
+        "DodongoCavern"
+      ]
+    },
+    {
+      "candidate_id": "chest:8607798771661947511",
+      "actor_hash_u64": "8607798771661947511",
+      "category": "chest",
+      "areas": [
+        "DodongoCavern"
+      ]
+    },
+    {
+      "candidate_id": "chest:11582649900854566065",
+      "actor_hash_u64": "11582649900854566065",
+      "category": "chest",
+      "areas": [
+        "DodongoCavern"
+      ]
+    },
+    {
+      "candidate_id": "chest:12161709650443144121",
+      "actor_hash_u64": "12161709650443144121",
+      "category": "chest",
+      "areas": [
+        "DodongoCavern"
+      ]
+    },
+    {
+      "candidate_id": "chest:12253889300578348965",
+      "actor_hash_u64": "12253889300578348965",
+      "category": "chest",
+      "areas": [
+        "DodongoCavern"
+      ]
+    },
+    {
+      "candidate_id": "chest:17531994809974271603",
+      "actor_hash_u64": "17531994809974271603",
+      "category": "chest",
+      "areas": [
+        "DodongoCavern"
+      ]
+    },
+    {
+      "candidate_id": "chest:566103236844767323",
+      "actor_hash_u64": "566103236844767323",
+      "category": "chest",
+      "areas": [
+        "DreamWorld"
+      ]
+    },
+    {
+      "candidate_id": "chest:2854211238375368215",
+      "actor_hash_u64": "2854211238375368215",
+      "category": "chest",
+      "areas": [
+        "DreamWorld"
+      ]
+    },
+    {
+      "candidate_id": "chest:3522439980243161940",
+      "actor_hash_u64": "3522439980243161940",
+      "category": "chest",
+      "areas": [
+        "DreamWorld"
+      ]
+    },
+    {
+      "candidate_id": "chest:4529748032854378492",
+      "actor_hash_u64": "4529748032854378492",
+      "category": "chest",
+      "areas": [
+        "DreamWorld"
+      ]
+    },
+    {
+      "candidate_id": "chest:7234638808238324101",
+      "actor_hash_u64": "7234638808238324101",
+      "category": "chest",
+      "areas": [
+        "DreamWorld"
+      ]
+    },
+    {
+      "candidate_id": "chest:7346745174625046398",
+      "actor_hash_u64": "7346745174625046398",
+      "category": "chest",
+      "areas": [
+        "DreamWorld"
+      ]
+    },
+    {
+      "candidate_id": "chest:7458365564915336038",
+      "actor_hash_u64": "7458365564915336038",
+      "category": "chest",
+      "areas": [
+        "DreamWorld"
+      ]
+    },
+    {
+      "candidate_id": "chest:7589985979641292928",
+      "actor_hash_u64": "7589985979641292928",
+      "category": "chest",
+      "areas": [
+        "DreamWorld"
+      ]
+    },
+    {
+      "candidate_id": "chest:9947351236862205040",
+      "actor_hash_u64": "9947351236862205040",
+      "category": "chest",
+      "areas": [
+        "DreamWorld"
+      ]
+    },
+    {
+      "candidate_id": "chest:15858708076894317041",
+      "actor_hash_u64": "15858708076894317041",
+      "category": "chest",
+      "areas": [
+        "DreamWorld"
+      ]
+    },
+    {
+      "candidate_id": "chest:862385681502746018",
+      "actor_hash_u64": "862385681502746018",
+      "category": "chest",
+      "areas": [
+        "FireTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:1705064956286753527",
+      "actor_hash_u64": "1705064956286753527",
+      "category": "chest",
+      "areas": [
+        "FireTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:3688520809244472975",
+      "actor_hash_u64": "3688520809244472975",
+      "category": "chest",
+      "areas": [
+        "FireTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:3949488292768750868",
+      "actor_hash_u64": "3949488292768750868",
+      "category": "chest",
+      "areas": [
+        "FireTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:5634724236470386190",
+      "actor_hash_u64": "5634724236470386190",
+      "category": "chest",
+      "areas": [
+        "FireTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:8757492004108970488",
+      "actor_hash_u64": "8757492004108970488",
+      "category": "chest",
+      "areas": [
+        "FireTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:9634924691849556346",
+      "actor_hash_u64": "9634924691849556346",
+      "category": "chest",
+      "areas": [
+        "FireTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:10521366928524045067",
+      "actor_hash_u64": "10521366928524045067",
+      "category": "chest",
+      "areas": [
+        "FireTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:12083259659219538030",
+      "actor_hash_u64": "12083259659219538030",
+      "category": "chest",
+      "areas": [
+        "FireTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:12567412825200613393",
+      "actor_hash_u64": "12567412825200613393",
+      "category": "chest",
+      "areas": [
+        "FireTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:12945617941305968586",
+      "actor_hash_u64": "12945617941305968586",
+      "category": "chest",
+      "areas": [
+        "FireTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:14060099092170010696",
+      "actor_hash_u64": "14060099092170010696",
+      "category": "chest",
+      "areas": [
+        "FireTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:15073195886628236505",
+      "actor_hash_u64": "15073195886628236505",
+      "category": "chest",
+      "areas": [
+        "FireTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:16713240760352215634",
+      "actor_hash_u64": "16713240760352215634",
+      "category": "chest",
+      "areas": [
+        "FireTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:16785682308850448108",
+      "actor_hash_u64": "16785682308850448108",
+      "category": "chest",
+      "areas": [
+        "FireTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:17001858340376096722",
+      "actor_hash_u64": "17001858340376096722",
+      "category": "chest",
+      "areas": [
+        "FireTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:1171460703078800858",
+      "actor_hash_u64": "1171460703078800858",
+      "category": "chest",
+      "areas": [
+        "ForestTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:3174893090599461927",
+      "actor_hash_u64": "3174893090599461927",
+      "category": "chest",
+      "areas": [
+        "ForestTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:3433400840978782007",
+      "actor_hash_u64": "3433400840978782007",
+      "category": "chest",
+      "areas": [
+        "ForestTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:5306318520835485827",
+      "actor_hash_u64": "5306318520835485827",
+      "category": "chest",
+      "areas": [
+        "ForestTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:6449977980406424425",
+      "actor_hash_u64": "6449977980406424425",
+      "category": "chest",
+      "areas": [
+        "ForestTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:6948525240950728236",
+      "actor_hash_u64": "6948525240950728236",
+      "category": "chest",
+      "areas": [
+        "ForestTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:7535137041266964235",
+      "actor_hash_u64": "7535137041266964235",
+      "category": "chest",
+      "areas": [
+        "ForestTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:9038700938965170329",
+      "actor_hash_u64": "9038700938965170329",
+      "category": "chest",
+      "areas": [
+        "ForestTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:11082303891540711688",
+      "actor_hash_u64": "11082303891540711688",
+      "category": "chest",
+      "areas": [
+        "ForestTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:14776684749746592758",
+      "actor_hash_u64": "14776684749746592758",
+      "category": "chest",
+      "areas": [
+        "ForestTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:15117164073907033527",
+      "actor_hash_u64": "15117164073907033527",
+      "category": "chest",
+      "areas": [
+        "ForestTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:15920957434854338961",
+      "actor_hash_u64": "15920957434854338961",
+      "category": "chest",
+      "areas": [
+        "ForestTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:12343753510713797715",
+      "actor_hash_u64": "12343753510713797715",
+      "category": "chest",
+      "areas": [
+        "GerudoFortress"
+      ]
+    },
+    {
+      "candidate_id": "chest:16619432200060282313",
+      "actor_hash_u64": "16619432200060282313",
+      "category": "chest",
+      "areas": [
+        "GerudoFortress"
+      ]
+    },
+    {
+      "candidate_id": "chest:196331300747102419",
+      "actor_hash_u64": "196331300747102419",
+      "category": "chest",
+      "areas": [
+        "GerudoTrainingGround"
+      ]
+    },
+    {
+      "candidate_id": "chest:1883068192328530224",
+      "actor_hash_u64": "1883068192328530224",
+      "category": "chest",
+      "areas": [
+        "GerudoTrainingGround"
+      ]
+    },
+    {
+      "candidate_id": "chest:1941083939696166170",
+      "actor_hash_u64": "1941083939696166170",
+      "category": "chest",
+      "areas": [
+        "GerudoTrainingGround"
+      ]
+    },
+    {
+      "candidate_id": "chest:2436665354602612279",
+      "actor_hash_u64": "2436665354602612279",
+      "category": "chest",
+      "areas": [
+        "GerudoTrainingGround"
+      ]
+    },
+    {
+      "candidate_id": "chest:3717705376223508790",
+      "actor_hash_u64": "3717705376223508790",
+      "category": "chest",
+      "areas": [
+        "GerudoTrainingGround"
+      ]
+    },
+    {
+      "candidate_id": "chest:3750231902048775592",
+      "actor_hash_u64": "3750231902048775592",
+      "category": "chest",
+      "areas": [
+        "GerudoTrainingGround"
+      ]
+    },
+    {
+      "candidate_id": "chest:4320448574091221496",
+      "actor_hash_u64": "4320448574091221496",
+      "category": "chest",
+      "areas": [
+        "GerudoTrainingGround"
+      ]
+    },
+    {
+      "candidate_id": "chest:4372363658229299619",
+      "actor_hash_u64": "4372363658229299619",
+      "category": "chest",
+      "areas": [
+        "GerudoTrainingGround"
+      ]
+    },
+    {
+      "candidate_id": "chest:4519534997122863169",
+      "actor_hash_u64": "4519534997122863169",
+      "category": "chest",
+      "areas": [
+        "GerudoTrainingGround"
+      ]
+    },
+    {
+      "candidate_id": "chest:4709724720801091788",
+      "actor_hash_u64": "4709724720801091788",
+      "category": "chest",
+      "areas": [
+        "GerudoTrainingGround"
+      ]
+    },
+    {
+      "candidate_id": "chest:4961588221597286817",
+      "actor_hash_u64": "4961588221597286817",
+      "category": "chest",
+      "areas": [
+        "GerudoTrainingGround"
+      ]
+    },
+    {
+      "candidate_id": "chest:5329807728555596183",
+      "actor_hash_u64": "5329807728555596183",
+      "category": "chest",
+      "areas": [
+        "GerudoTrainingGround"
+      ]
+    },
+    {
+      "candidate_id": "chest:6897789835137994741",
+      "actor_hash_u64": "6897789835137994741",
+      "category": "chest",
+      "areas": [
+        "GerudoTrainingGround"
+      ]
+    },
+    {
+      "candidate_id": "chest:7881496104962067240",
+      "actor_hash_u64": "7881496104962067240",
+      "category": "chest",
+      "areas": [
+        "GerudoTrainingGround"
+      ]
+    },
+    {
+      "candidate_id": "chest:8186301369655588602",
+      "actor_hash_u64": "8186301369655588602",
+      "category": "chest",
+      "areas": [
+        "GerudoTrainingGround"
+      ]
+    },
+    {
+      "candidate_id": "chest:9911316961118170383",
+      "actor_hash_u64": "9911316961118170383",
+      "category": "chest",
+      "areas": [
+        "GerudoTrainingGround"
+      ]
+    },
+    {
+      "candidate_id": "chest:10696620323243142689",
+      "actor_hash_u64": "10696620323243142689",
+      "category": "chest",
+      "areas": [
+        "GerudoTrainingGround"
+      ]
+    },
+    {
+      "candidate_id": "chest:10743352138513225188",
+      "actor_hash_u64": "10743352138513225188",
+      "category": "chest",
+      "areas": [
+        "GerudoTrainingGround"
+      ]
+    },
+    {
+      "candidate_id": "chest:11182647876438515984",
+      "actor_hash_u64": "11182647876438515984",
+      "category": "chest",
+      "areas": [
+        "GerudoTrainingGround"
+      ]
+    },
+    {
+      "candidate_id": "chest:11563468890171962383",
+      "actor_hash_u64": "11563468890171962383",
+      "category": "chest",
+      "areas": [
+        "GerudoTrainingGround"
+      ]
+    },
+    {
+      "candidate_id": "chest:11683433230229591151",
+      "actor_hash_u64": "11683433230229591151",
+      "category": "chest",
+      "areas": [
+        "GerudoTrainingGround"
+      ]
+    },
+    {
+      "candidate_id": "chest:11754783663699171680",
+      "actor_hash_u64": "11754783663699171680",
+      "category": "chest",
+      "areas": [
+        "GerudoTrainingGround"
+      ]
+    },
+    {
+      "candidate_id": "chest:13501407288943710656",
+      "actor_hash_u64": "13501407288943710656",
+      "category": "chest",
+      "areas": [
+        "GerudoTrainingGround"
+      ]
+    },
+    {
+      "candidate_id": "chest:6205043616869463865",
+      "actor_hash_u64": "6205043616869463865",
+      "category": "chest",
+      "areas": [
+        "GerudoValley"
+      ]
+    },
+    {
+      "candidate_id": "chest:6463521162691873710",
+      "actor_hash_u64": "6463521162691873710",
+      "category": "chest",
+      "areas": [
+        "GerudoValley"
+      ]
+    },
+    {
+      "candidate_id": "chest:13612880783193811229",
+      "actor_hash_u64": "13612880783193811229",
+      "category": "chest",
+      "areas": [
+        "GerudoValley"
+      ]
+    },
+    {
+      "candidate_id": "chest:15856256242099990922",
+      "actor_hash_u64": "15856256242099990922",
+      "category": "chest",
+      "areas": [
+        "GerudoValley"
+      ]
+    },
+    {
+      "candidate_id": "chest:17750686910716887133",
+      "actor_hash_u64": "17750686910716887133",
+      "category": "chest",
+      "areas": [
+        "GerudoValley"
+      ]
+    },
+    {
+      "candidate_id": "chest:18413589940135955604",
+      "actor_hash_u64": "18413589940135955604",
+      "category": "chest",
+      "areas": [
+        "GerudoValley"
+      ]
+    },
+    {
+      "candidate_id": "chest:1176975953041865014",
+      "actor_hash_u64": "1176975953041865014",
+      "category": "chest",
+      "areas": [
+        "GoronCity"
+      ]
+    },
+    {
+      "candidate_id": "chest:3870071239709713434",
+      "actor_hash_u64": "3870071239709713434",
+      "category": "chest",
+      "areas": [
+        "GoronCity"
+      ]
+    },
+    {
+      "candidate_id": "chest:4402942101476009858",
+      "actor_hash_u64": "4402942101476009858",
+      "category": "chest",
+      "areas": [
+        "GoronCity"
+      ]
+    },
+    {
+      "candidate_id": "chest:9159710900681116662",
+      "actor_hash_u64": "9159710900681116662",
+      "category": "chest",
+      "areas": [
+        "GoronCity"
+      ]
+    },
+    {
+      "candidate_id": "chest:10944569637726152230",
+      "actor_hash_u64": "10944569637726152230",
+      "category": "chest",
+      "areas": [
+        "GoronCity"
+      ]
+    },
+    {
+      "candidate_id": "chest:14647422914070455120",
+      "actor_hash_u64": "14647422914070455120",
+      "category": "chest",
+      "areas": [
+        "GoronCity"
+      ]
+    },
+    {
+      "candidate_id": "chest:234006393181394602",
+      "actor_hash_u64": "234006393181394602",
+      "category": "chest",
+      "areas": [
+        "Graveyard"
+      ]
+    },
+    {
+      "candidate_id": "chest:4322670163630771947",
+      "actor_hash_u64": "4322670163630771947",
+      "category": "chest",
+      "areas": [
+        "Graveyard"
+      ]
+    },
+    {
+      "candidate_id": "chest:5534919361313859554",
+      "actor_hash_u64": "5534919361313859554",
+      "category": "chest",
+      "areas": [
+        "Graveyard"
+      ]
+    },
+    {
+      "candidate_id": "chest:9622128545943056087",
+      "actor_hash_u64": "9622128545943056087",
+      "category": "chest",
+      "areas": [
+        "Graveyard"
+      ]
+    },
+    {
+      "candidate_id": "chest:16041366920820397198",
+      "actor_hash_u64": "16041366920820397198",
+      "category": "chest",
+      "areas": [
+        "Graveyard"
+      ]
+    },
+    {
+      "candidate_id": "chest:16912540161937823130",
+      "actor_hash_u64": "16912540161937823130",
+      "category": "chest",
+      "areas": [
+        "Graveyard"
+      ]
+    },
+    {
+      "candidate_id": "chest:8825521833684392638",
+      "actor_hash_u64": "8825521833684392638",
+      "category": "chest",
+      "areas": [
+        "HountedWasteland"
+      ]
+    },
+    {
+      "candidate_id": "chest:1163740567397714729",
+      "actor_hash_u64": "1163740567397714729",
+      "category": "chest",
+      "areas": [
+        "HyruleField"
+      ]
+    },
+    {
+      "candidate_id": "chest:2967378296224661060",
+      "actor_hash_u64": "2967378296224661060",
+      "category": "chest",
+      "areas": [
+        "HyruleField"
+      ]
+    },
+    {
+      "candidate_id": "chest:5755485285664292988",
+      "actor_hash_u64": "5755485285664292988",
+      "category": "chest",
+      "areas": [
+        "HyruleField"
+      ]
+    },
+    {
+      "candidate_id": "chest:6900843020594897860",
+      "actor_hash_u64": "6900843020594897860",
+      "category": "chest",
+      "areas": [
+        "HyruleField"
+      ]
+    },
+    {
+      "candidate_id": "chest:9891111455604007674",
+      "actor_hash_u64": "9891111455604007674",
+      "category": "chest",
+      "areas": [
+        "HyruleField"
+      ]
+    },
+    {
+      "candidate_id": "chest:17023457248274633121",
+      "actor_hash_u64": "17023457248274633121",
+      "category": "chest",
+      "areas": [
+        "HyruleField"
+      ]
+    },
+    {
+      "candidate_id": "chest:17445672702269453589",
+      "actor_hash_u64": "17445672702269453589",
+      "category": "chest",
+      "areas": [
+        "HyruleField"
+      ]
+    },
+    {
+      "candidate_id": "chest:4128092231168513176",
+      "actor_hash_u64": "4128092231168513176",
+      "category": "chest",
+      "areas": [
+        "IceCavern"
+      ]
+    },
+    {
+      "candidate_id": "chest:6859289214373847284",
+      "actor_hash_u64": "6859289214373847284",
+      "category": "chest",
+      "areas": [
+        "IceCavern"
+      ]
+    },
+    {
+      "candidate_id": "chest:11498802739257120175",
+      "actor_hash_u64": "11498802739257120175",
+      "category": "chest",
+      "areas": [
+        "IceCavern"
+      ]
+    },
+    {
+      "candidate_id": "chest:13542013937093159888",
+      "actor_hash_u64": "13542013937093159888",
+      "category": "chest",
+      "areas": [
+        "IceCavern"
+      ]
+    },
+    {
+      "candidate_id": "chest:1029712040059298120",
+      "actor_hash_u64": "1029712040059298120",
+      "category": "chest",
+      "areas": [
+        "InsideGanonCastle"
+      ]
+    },
+    {
+      "candidate_id": "chest:3253191540272036329",
+      "actor_hash_u64": "3253191540272036329",
+      "category": "chest",
+      "areas": [
+        "InsideGanonCastle"
+      ]
+    },
+    {
+      "candidate_id": "chest:4733634471038136588",
+      "actor_hash_u64": "4733634471038136588",
+      "category": "chest",
+      "areas": [
+        "InsideGanonCastle"
+      ]
+    },
+    {
+      "candidate_id": "chest:5732331492537302993",
+      "actor_hash_u64": "5732331492537302993",
+      "category": "chest",
+      "areas": [
+        "InsideGanonCastle"
+      ]
+    },
+    {
+      "candidate_id": "chest:7461796063704896255",
+      "actor_hash_u64": "7461796063704896255",
+      "category": "chest",
+      "areas": [
+        "InsideGanonCastle"
+      ]
+    },
+    {
+      "candidate_id": "chest:7899179288432849355",
+      "actor_hash_u64": "7899179288432849355",
+      "category": "chest",
+      "areas": [
+        "InsideGanonCastle"
+      ]
+    },
+    {
+      "candidate_id": "chest:11406545451127340703",
+      "actor_hash_u64": "11406545451127340703",
+      "category": "chest",
+      "areas": [
+        "InsideGanonCastle"
+      ]
+    },
+    {
+      "candidate_id": "chest:14046623154429024571",
+      "actor_hash_u64": "14046623154429024571",
+      "category": "chest",
+      "areas": [
+        "InsideGanonCastle"
+      ]
+    },
+    {
+      "candidate_id": "chest:14404733996390762670",
+      "actor_hash_u64": "14404733996390762670",
+      "category": "chest",
+      "areas": [
+        "InsideGanonCastle"
+      ]
+    },
+    {
+      "candidate_id": "chest:14962432460641118089",
+      "actor_hash_u64": "14962432460641118089",
+      "category": "chest",
+      "areas": [
+        "InsideGanonCastle"
+      ]
+    },
+    {
+      "candidate_id": "chest:15320975652699461295",
+      "actor_hash_u64": "15320975652699461295",
+      "category": "chest",
+      "areas": [
+        "InsideGanonCastle"
+      ]
+    },
+    {
+      "candidate_id": "chest:16913531450403950487",
+      "actor_hash_u64": "16913531450403950487",
+      "category": "chest",
+      "areas": [
+        "InsideGanonCastle"
+      ]
+    },
+    {
+      "candidate_id": "chest:17092385671602176550",
+      "actor_hash_u64": "17092385671602176550",
+      "category": "chest",
+      "areas": [
+        "InsideGanonCastle"
+      ]
+    },
+    {
+      "candidate_id": "chest:17657623307936361670",
+      "actor_hash_u64": "17657623307936361670",
+      "category": "chest",
+      "areas": [
+        "InsideGanonCastle"
+      ]
+    },
+    {
+      "candidate_id": "chest:17726220643880970879",
+      "actor_hash_u64": "17726220643880970879",
+      "category": "chest",
+      "areas": [
+        "InsideGanonCastle"
+      ]
+    },
+    {
+      "candidate_id": "chest:18277713685010400796",
+      "actor_hash_u64": "18277713685010400796",
+      "category": "chest",
+      "areas": [
+        "InsideGanonCastle"
+      ]
+    },
+    {
+      "candidate_id": "chest:3510516276638146208",
+      "actor_hash_u64": "3510516276638146208",
+      "category": "chest",
+      "areas": [
+        "InsideJabuJabuBelly"
+      ]
+    },
+    {
+      "candidate_id": "chest:3609242017501283521",
+      "actor_hash_u64": "3609242017501283521",
+      "category": "chest",
+      "areas": [
+        "InsideJabuJabuBelly"
+      ]
+    },
+    {
+      "candidate_id": "chest:5527401621172639818",
+      "actor_hash_u64": "5527401621172639818",
+      "category": "chest",
+      "areas": [
+        "InsideJabuJabuBelly"
+      ]
+    },
+    {
+      "candidate_id": "chest:14933854942830098290",
+      "actor_hash_u64": "14933854942830098290",
+      "category": "chest",
+      "areas": [
+        "InsideJabuJabuBelly"
+      ]
+    },
+    {
+      "candidate_id": "chest:821372075822700622",
+      "actor_hash_u64": "821372075822700622",
+      "category": "chest",
+      "areas": [
+        "InsideTheDekuTree"
+      ]
+    },
+    {
+      "candidate_id": "chest:8579518566955184384",
+      "actor_hash_u64": "8579518566955184384",
+      "category": "chest",
+      "areas": [
+        "InsideTheDekuTree"
+      ]
+    },
+    {
+      "candidate_id": "chest:9284193025315608699",
+      "actor_hash_u64": "9284193025315608699",
+      "category": "chest",
+      "areas": [
+        "InsideTheDekuTree"
+      ]
+    },
+    {
+      "candidate_id": "chest:11368028582977069031",
+      "actor_hash_u64": "11368028582977069031",
+      "category": "chest",
+      "areas": [
+        "InsideTheDekuTree"
+      ]
+    },
+    {
+      "candidate_id": "chest:12889104996486369065",
+      "actor_hash_u64": "12889104996486369065",
+      "category": "chest",
+      "areas": [
+        "InsideTheDekuTree"
+      ]
+    },
+    {
+      "candidate_id": "chest:13027331340815880287",
+      "actor_hash_u64": "13027331340815880287",
+      "category": "chest",
+      "areas": [
+        "InsideTheDekuTree"
+      ]
+    },
+    {
+      "candidate_id": "chest:11929552275106311978",
+      "actor_hash_u64": "11929552275106311978",
+      "category": "chest",
+      "areas": [
+        "KakarikoVillage"
+      ]
+    },
+    {
+      "candidate_id": "chest:12902291359202819102",
+      "actor_hash_u64": "12902291359202819102",
+      "category": "chest",
+      "areas": [
+        "KakarikoVillage"
+      ]
+    },
+    {
+      "candidate_id": "chest:13080955777249750889",
+      "actor_hash_u64": "13080955777249750889",
+      "category": "chest",
+      "areas": [
+        "KakarikoVillage"
+      ]
+    },
+    {
+      "candidate_id": "chest:4349272251343787229",
+      "actor_hash_u64": "4349272251343787229",
+      "category": "chest",
+      "areas": [
+        "KokiriForest"
+      ]
+    },
+    {
+      "candidate_id": "chest:4555665598794293658",
+      "actor_hash_u64": "4555665598794293658",
+      "category": "chest",
+      "areas": [
+        "KokiriForest"
+      ]
+    },
+    {
+      "candidate_id": "chest:9725242744547055868",
+      "actor_hash_u64": "9725242744547055868",
+      "category": "chest",
+      "areas": [
+        "KokiriForest"
+      ]
+    },
+    {
+      "candidate_id": "chest:10831981390482426294",
+      "actor_hash_u64": "10831981390482426294",
+      "category": "chest",
+      "areas": [
+        "KokiriForest"
+      ]
+    },
+    {
+      "candidate_id": "chest:12786193094758345086",
+      "actor_hash_u64": "12786193094758345086",
+      "category": "chest",
+      "areas": [
+        "KokiriForest"
+      ]
+    },
+    {
+      "candidate_id": "chest:14818888396401495482",
+      "actor_hash_u64": "14818888396401495482",
+      "category": "chest",
+      "areas": [
+        "KokiriForest"
+      ]
+    },
+    {
+      "candidate_id": "chest:16757992849254467386",
+      "actor_hash_u64": "16757992849254467386",
+      "category": "chest",
+      "areas": [
+        "KokiriForest"
+      ]
+    },
+    {
+      "candidate_id": "chest:17479747339356189279",
+      "actor_hash_u64": "17479747339356189279",
+      "category": "chest",
+      "areas": [
+        "LostWood"
+      ]
+    },
+    {
+      "candidate_id": "chest:1764383515296652106",
+      "actor_hash_u64": "1764383515296652106",
+      "category": "chest",
+      "areas": [
+        "SacredForestMeadow"
+      ]
+    },
+    {
+      "candidate_id": "chest:7995233962349162969",
+      "actor_hash_u64": "7995233962349162969",
+      "category": "chest",
+      "areas": [
+        "SacredForestMeadow"
+      ]
+    },
+    {
+      "candidate_id": "chest:169081039115821925",
+      "actor_hash_u64": "169081039115821925",
+      "category": "chest",
+      "areas": [
+        "ShadowTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:1111717451118505545",
+      "actor_hash_u64": "1111717451118505545",
+      "category": "chest",
+      "areas": [
+        "ShadowTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:1733372171176975157",
+      "actor_hash_u64": "1733372171176975157",
+      "category": "chest",
+      "areas": [
+        "ShadowTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:3718790579351798247",
+      "actor_hash_u64": "3718790579351798247",
+      "category": "chest",
+      "areas": [
+        "ShadowTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:5681107746948738726",
+      "actor_hash_u64": "5681107746948738726",
+      "category": "chest",
+      "areas": [
+        "ShadowTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:5781953901224064730",
+      "actor_hash_u64": "5781953901224064730",
+      "category": "chest",
+      "areas": [
+        "ShadowTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:8858270325665149688",
+      "actor_hash_u64": "8858270325665149688",
+      "category": "chest",
+      "areas": [
+        "ShadowTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:9221365632831348137",
+      "actor_hash_u64": "9221365632831348137",
+      "category": "chest",
+      "areas": [
+        "ShadowTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:9852624243105848451",
+      "actor_hash_u64": "9852624243105848451",
+      "category": "chest",
+      "areas": [
+        "ShadowTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:10344372963276519235",
+      "actor_hash_u64": "10344372963276519235",
+      "category": "chest",
+      "areas": [
+        "ShadowTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:12345747231768877602",
+      "actor_hash_u64": "12345747231768877602",
+      "category": "chest",
+      "areas": [
+        "ShadowTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:13528903653876646082",
+      "actor_hash_u64": "13528903653876646082",
+      "category": "chest",
+      "areas": [
+        "ShadowTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:14535080241831873137",
+      "actor_hash_u64": "14535080241831873137",
+      "category": "chest",
+      "areas": [
+        "ShadowTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:17902550525792072472",
+      "actor_hash_u64": "17902550525792072472",
+      "category": "chest",
+      "areas": [
+        "ShadowTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:876108895472176682",
+      "actor_hash_u64": "876108895472176682",
+      "category": "chest",
+      "areas": [
+        "SpiritTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:1501288453962537671",
+      "actor_hash_u64": "1501288453962537671",
+      "category": "chest",
+      "areas": [
+        "SpiritTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:2203243501006528435",
+      "actor_hash_u64": "2203243501006528435",
+      "category": "chest",
+      "areas": [
+        "SpiritTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:4277978357934400600",
+      "actor_hash_u64": "4277978357934400600",
+      "category": "chest",
+      "areas": [
+        "SpiritTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:5309180490719879013",
+      "actor_hash_u64": "5309180490719879013",
+      "category": "chest",
+      "areas": [
+        "SpiritTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:5703423643219134246",
+      "actor_hash_u64": "5703423643219134246",
+      "category": "chest",
+      "areas": [
+        "SpiritTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:9143177002861777924",
+      "actor_hash_u64": "9143177002861777924",
+      "category": "chest",
+      "areas": [
+        "SpiritTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:12042193296697281461",
+      "actor_hash_u64": "12042193296697281461",
+      "category": "chest",
+      "areas": [
+        "SpiritTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:12909857529499414969",
+      "actor_hash_u64": "12909857529499414969",
+      "category": "chest",
+      "areas": [
+        "SpiritTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:13828480906010430010",
+      "actor_hash_u64": "13828480906010430010",
+      "category": "chest",
+      "areas": [
+        "SpiritTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:13852283723126411131",
+      "actor_hash_u64": "13852283723126411131",
+      "category": "chest",
+      "areas": [
+        "SpiritTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:14040210993541550542",
+      "actor_hash_u64": "14040210993541550542",
+      "category": "chest",
+      "areas": [
+        "SpiritTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:15633505270333176438",
+      "actor_hash_u64": "15633505270333176438",
+      "category": "chest",
+      "areas": [
+        "SpiritTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:16272168033146555902",
+      "actor_hash_u64": "16272168033146555902",
+      "category": "chest",
+      "areas": [
+        "SpiritTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:17407066694905911064",
+      "actor_hash_u64": "17407066694905911064",
+      "category": "chest",
+      "areas": [
+        "SpiritTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:2503861086004941173",
+      "actor_hash_u64": "2503861086004941173",
+      "category": "chest",
+      "areas": [
+        "WaterTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:3693930347660122883",
+      "actor_hash_u64": "3693930347660122883",
+      "category": "chest",
+      "areas": [
+        "WaterTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:10378828369334876242",
+      "actor_hash_u64": "10378828369334876242",
+      "category": "chest",
+      "areas": [
+        "WaterTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:11682974908842171598",
+      "actor_hash_u64": "11682974908842171598",
+      "category": "chest",
+      "areas": [
+        "WaterTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:16384925224245172970",
+      "actor_hash_u64": "16384925224245172970",
+      "category": "chest",
+      "areas": [
+        "WaterTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:16424266294822218796",
+      "actor_hash_u64": "16424266294822218796",
+      "category": "chest",
+      "areas": [
+        "WaterTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:16490222392193949581",
+      "actor_hash_u64": "16490222392193949581",
+      "category": "chest",
+      "areas": [
+        "WaterTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:18059711820131847165",
+      "actor_hash_u64": "18059711820131847165",
+      "category": "chest",
+      "areas": [
+        "WaterTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:18099019250896853049",
+      "actor_hash_u64": "18099019250896853049",
+      "category": "chest",
+      "areas": [
+        "WaterTemple"
+      ]
+    },
+    {
+      "candidate_id": "chest:3130048366421939233",
+      "actor_hash_u64": "3130048366421939233",
+      "category": "chest",
+      "areas": [
+        "ZoraDomain"
+      ]
+    },
+    {
+      "candidate_id": "chest:15055117029957340138",
+      "actor_hash_u64": "15055117029957340138",
+      "category": "chest",
+      "areas": [
+        "ZoraFountain"
+      ]
+    },
+    {
+      "candidate_id": "chest:8838426083116998768",
+      "actor_hash_u64": "8838426083116998768",
+      "category": "chest",
+      "areas": [
+        "ZoraRiver"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:3889761319471426870",
+      "actor_hash_u64": "3889761319471426870",
+      "category": "gold_skulltula",
+      "areas": [
+        "BottomOfTheWell"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:7460556442932201772",
+      "actor_hash_u64": "7460556442932201772",
+      "category": "gold_skulltula",
+      "areas": [
+        "BottomOfTheWell"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:12165938013608963606",
+      "actor_hash_u64": "12165938013608963606",
+      "category": "gold_skulltula",
+      "areas": [
+        "BottomOfTheWell"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:6397182598322965076",
+      "actor_hash_u64": "6397182598322965076",
+      "category": "gold_skulltula",
+      "areas": [
+        "DeathMountainCrater"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:18219295034534354574",
+      "actor_hash_u64": "18219295034534354574",
+      "category": "gold_skulltula",
+      "areas": [
+        "DeathMountainCrater"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:351345377871782696",
+      "actor_hash_u64": "351345377871782696",
+      "category": "gold_skulltula",
+      "areas": [
+        "DeathMountainTrail"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:832677387023638406",
+      "actor_hash_u64": "832677387023638406",
+      "category": "gold_skulltula",
+      "areas": [
+        "DeathMountainTrail"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:17425319789138387506",
+      "actor_hash_u64": "17425319789138387506",
+      "category": "gold_skulltula",
+      "areas": [
+        "DeathMountainTrail"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:17669199296215821346",
+      "actor_hash_u64": "17669199296215821346",
+      "category": "gold_skulltula",
+      "areas": [
+        "DeathMountainTrail"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:234735562946824289",
+      "actor_hash_u64": "234735562946824289",
+      "category": "gold_skulltula",
+      "areas": [
+        "DesertColossus"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:11160993739666517210",
+      "actor_hash_u64": "11160993739666517210",
+      "category": "gold_skulltula",
+      "areas": [
+        "DesertColossus"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:15057756765324812936",
+      "actor_hash_u64": "15057756765324812936",
+      "category": "gold_skulltula",
+      "areas": [
+        "DesertColossus"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:960362013021648957",
+      "actor_hash_u64": "960362013021648957",
+      "category": "gold_skulltula",
+      "areas": [
+        "DodongoCavern"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:1171854281537584829",
+      "actor_hash_u64": "1171854281537584829",
+      "category": "gold_skulltula",
+      "areas": [
+        "DodongoCavern"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:4565265801822094851",
+      "actor_hash_u64": "4565265801822094851",
+      "category": "gold_skulltula",
+      "areas": [
+        "DodongoCavern"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:8470399761714006011",
+      "actor_hash_u64": "8470399761714006011",
+      "category": "gold_skulltula",
+      "areas": [
+        "DodongoCavern"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:13690401647626643497",
+      "actor_hash_u64": "13690401647626643497",
+      "category": "gold_skulltula",
+      "areas": [
+        "DodongoCavern"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:5556173334779815044",
+      "actor_hash_u64": "5556173334779815044",
+      "category": "gold_skulltula",
+      "areas": [
+        "FireTemple"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:6789992996625105554",
+      "actor_hash_u64": "6789992996625105554",
+      "category": "gold_skulltula",
+      "areas": [
+        "FireTemple"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:9172014785497046138",
+      "actor_hash_u64": "9172014785497046138",
+      "category": "gold_skulltula",
+      "areas": [
+        "FireTemple"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:12751796212121957464",
+      "actor_hash_u64": "12751796212121957464",
+      "category": "gold_skulltula",
+      "areas": [
+        "FireTemple"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:14706322686481615109",
+      "actor_hash_u64": "14706322686481615109",
+      "category": "gold_skulltula",
+      "areas": [
+        "FireTemple"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:2014780391754316762",
+      "actor_hash_u64": "2014780391754316762",
+      "category": "gold_skulltula",
+      "areas": [
+        "ForestTemple"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:3072474196008424241",
+      "actor_hash_u64": "3072474196008424241",
+      "category": "gold_skulltula",
+      "areas": [
+        "ForestTemple"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:10970805784153267902",
+      "actor_hash_u64": "10970805784153267902",
+      "category": "gold_skulltula",
+      "areas": [
+        "ForestTemple"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:11081821111317815057",
+      "actor_hash_u64": "11081821111317815057",
+      "category": "gold_skulltula",
+      "areas": [
+        "ForestTemple"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:17612196129225973969",
+      "actor_hash_u64": "17612196129225973969",
+      "category": "gold_skulltula",
+      "areas": [
+        "ForestTemple"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:5626064870824758772",
+      "actor_hash_u64": "5626064870824758772",
+      "category": "gold_skulltula",
+      "areas": [
+        "GanonCastle"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:9362225887419425752",
+      "actor_hash_u64": "9362225887419425752",
+      "category": "gold_skulltula",
+      "areas": [
+        "GerudoFortress"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:13037049463363052038",
+      "actor_hash_u64": "13037049463363052038",
+      "category": "gold_skulltula",
+      "areas": [
+        "GerudoFortress"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:8326970197618554626",
+      "actor_hash_u64": "8326970197618554626",
+      "category": "gold_skulltula",
+      "areas": [
+        "GerudoValley"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:11535915511003753934",
+      "actor_hash_u64": "11535915511003753934",
+      "category": "gold_skulltula",
+      "areas": [
+        "GerudoValley"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:13584527502619061465",
+      "actor_hash_u64": "13584527502619061465",
+      "category": "gold_skulltula",
+      "areas": [
+        "GerudoValley"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:15265071047503310220",
+      "actor_hash_u64": "15265071047503310220",
+      "category": "gold_skulltula",
+      "areas": [
+        "GerudoValley"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:569390966671955163",
+      "actor_hash_u64": "569390966671955163",
+      "category": "gold_skulltula",
+      "areas": [
+        "GoronCity"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:18139423190738716302",
+      "actor_hash_u64": "18139423190738716302",
+      "category": "gold_skulltula",
+      "areas": [
+        "GoronCity"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:229475726653285413",
+      "actor_hash_u64": "229475726653285413",
+      "category": "gold_skulltula",
+      "areas": [
+        "Graveyard"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:16798263777516949500",
+      "actor_hash_u64": "16798263777516949500",
+      "category": "gold_skulltula",
+      "areas": [
+        "Graveyard"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:14910672274965350769",
+      "actor_hash_u64": "14910672274965350769",
+      "category": "gold_skulltula",
+      "areas": [
+        "HountedWasteland"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:2504273934093629549",
+      "actor_hash_u64": "2504273934093629549",
+      "category": "gold_skulltula",
+      "areas": [
+        "HyruleCastle"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:9162653017526462607",
+      "actor_hash_u64": "9162653017526462607",
+      "category": "gold_skulltula",
+      "areas": [
+        "HyruleCastle"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:341792603838029977",
+      "actor_hash_u64": "341792603838029977",
+      "category": "gold_skulltula",
+      "areas": [
+        "HyruleField"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:789492162651991711",
+      "actor_hash_u64": "789492162651991711",
+      "category": "gold_skulltula",
+      "areas": [
+        "HyruleField"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:2177746409373494991",
+      "actor_hash_u64": "2177746409373494991",
+      "category": "gold_skulltula",
+      "areas": [
+        "HyruleField"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:2730878115209290675",
+      "actor_hash_u64": "2730878115209290675",
+      "category": "gold_skulltula",
+      "areas": [
+        "HyruleField"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:7014193622407727514",
+      "actor_hash_u64": "7014193622407727514",
+      "category": "gold_skulltula",
+      "areas": [
+        "HyruleField"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:7388645484070660331",
+      "actor_hash_u64": "7388645484070660331",
+      "category": "gold_skulltula",
+      "areas": [
+        "HyruleField"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:8655370827943125875",
+      "actor_hash_u64": "8655370827943125875",
+      "category": "gold_skulltula",
+      "areas": [
+        "HyruleField"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:9047381233010434881",
+      "actor_hash_u64": "9047381233010434881",
+      "category": "gold_skulltula",
+      "areas": [
+        "HyruleField"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:12007978132755687032",
+      "actor_hash_u64": "12007978132755687032",
+      "category": "gold_skulltula",
+      "areas": [
+        "HyruleField"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:13944703896577680014",
+      "actor_hash_u64": "13944703896577680014",
+      "category": "gold_skulltula",
+      "areas": [
+        "HyruleField"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:15889002414176907668",
+      "actor_hash_u64": "15889002414176907668",
+      "category": "gold_skulltula",
+      "areas": [
+        "HyruleField"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:1612219105489330028",
+      "actor_hash_u64": "1612219105489330028",
+      "category": "gold_skulltula",
+      "areas": [
+        "IceCavern"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:7165255787572043804",
+      "actor_hash_u64": "7165255787572043804",
+      "category": "gold_skulltula",
+      "areas": [
+        "IceCavern"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:14822647495538506998",
+      "actor_hash_u64": "14822647495538506998",
+      "category": "gold_skulltula",
+      "areas": [
+        "IceCavern"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:11283202900158580106",
+      "actor_hash_u64": "11283202900158580106",
+      "category": "gold_skulltula",
+      "areas": [
+        "InsideJabuJabuBelly"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:11513774157335944149",
+      "actor_hash_u64": "11513774157335944149",
+      "category": "gold_skulltula",
+      "areas": [
+        "InsideJabuJabuBelly"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:13852835165271311030",
+      "actor_hash_u64": "13852835165271311030",
+      "category": "gold_skulltula",
+      "areas": [
+        "InsideJabuJabuBelly"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:15983944335296207002",
+      "actor_hash_u64": "15983944335296207002",
+      "category": "gold_skulltula",
+      "areas": [
+        "InsideJabuJabuBelly"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:13609975487234437568",
+      "actor_hash_u64": "13609975487234437568",
+      "category": "gold_skulltula",
+      "areas": [
+        "InsideTheDekuTree"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:16101480770659370603",
+      "actor_hash_u64": "16101480770659370603",
+      "category": "gold_skulltula",
+      "areas": [
+        "InsideTheDekuTree"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:17501688996789643983",
+      "actor_hash_u64": "17501688996789643983",
+      "category": "gold_skulltula",
+      "areas": [
+        "InsideTheDekuTree"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:18075358844331090388",
+      "actor_hash_u64": "18075358844331090388",
+      "category": "gold_skulltula",
+      "areas": [
+        "InsideTheDekuTree"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:3310819903461047792",
+      "actor_hash_u64": "3310819903461047792",
+      "category": "gold_skulltula",
+      "areas": [
+        "KakarikoVillage"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:7677963516305772491",
+      "actor_hash_u64": "7677963516305772491",
+      "category": "gold_skulltula",
+      "areas": [
+        "KakarikoVillage"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:11629189455828560791",
+      "actor_hash_u64": "11629189455828560791",
+      "category": "gold_skulltula",
+      "areas": [
+        "KakarikoVillage"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:14107117960174262321",
+      "actor_hash_u64": "14107117960174262321",
+      "category": "gold_skulltula",
+      "areas": [
+        "KakarikoVillage"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:15118290503807073158",
+      "actor_hash_u64": "15118290503807073158",
+      "category": "gold_skulltula",
+      "areas": [
+        "KakarikoVillage"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:15314554401574296838",
+      "actor_hash_u64": "15314554401574296838",
+      "category": "gold_skulltula",
+      "areas": [
+        "KakarikoVillage"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:7116603238806634901",
+      "actor_hash_u64": "7116603238806634901",
+      "category": "gold_skulltula",
+      "areas": [
+        "KokiriForest"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:9623998892552467148",
+      "actor_hash_u64": "9623998892552467148",
+      "category": "gold_skulltula",
+      "areas": [
+        "KokiriForest"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:17067594426901953848",
+      "actor_hash_u64": "17067594426901953848",
+      "category": "gold_skulltula",
+      "areas": [
+        "KokiriForest"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:4335656213162247230",
+      "actor_hash_u64": "4335656213162247230",
+      "category": "gold_skulltula",
+      "areas": [
+        "LostWood"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:9333354743976439033",
+      "actor_hash_u64": "9333354743976439033",
+      "category": "gold_skulltula",
+      "areas": [
+        "LostWood"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:17796658857969527112",
+      "actor_hash_u64": "17796658857969527112",
+      "category": "gold_skulltula",
+      "areas": [
+        "LostWood"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:8942465719711548237",
+      "actor_hash_u64": "8942465719711548237",
+      "category": "gold_skulltula",
+      "areas": [
+        "Market"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:14473218207379268379",
+      "actor_hash_u64": "14473218207379268379",
+      "category": "gold_skulltula",
+      "areas": [
+        "SacredForestMeadow"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:8823884712433934372",
+      "actor_hash_u64": "8823884712433934372",
+      "category": "gold_skulltula",
+      "areas": [
+        "ShadowTemple"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:10270336409167849808",
+      "actor_hash_u64": "10270336409167849808",
+      "category": "gold_skulltula",
+      "areas": [
+        "ShadowTemple"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:15148554628675590606",
+      "actor_hash_u64": "15148554628675590606",
+      "category": "gold_skulltula",
+      "areas": [
+        "ShadowTemple"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:15564367841356014861",
+      "actor_hash_u64": "15564367841356014861",
+      "category": "gold_skulltula",
+      "areas": [
+        "ShadowTemple"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:16933078188088206331",
+      "actor_hash_u64": "16933078188088206331",
+      "category": "gold_skulltula",
+      "areas": [
+        "ShadowTemple"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:5086449036385341804",
+      "actor_hash_u64": "5086449036385341804",
+      "category": "gold_skulltula",
+      "areas": [
+        "SpiritTemple"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:8120267919866495114",
+      "actor_hash_u64": "8120267919866495114",
+      "category": "gold_skulltula",
+      "areas": [
+        "SpiritTemple"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:10127391959410674946",
+      "actor_hash_u64": "10127391959410674946",
+      "category": "gold_skulltula",
+      "areas": [
+        "SpiritTemple"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:10530233152473742636",
+      "actor_hash_u64": "10530233152473742636",
+      "category": "gold_skulltula",
+      "areas": [
+        "SpiritTemple"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:12959656942046734931",
+      "actor_hash_u64": "12959656942046734931",
+      "category": "gold_skulltula",
+      "areas": [
+        "SpiritTemple"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:186694424287048567",
+      "actor_hash_u64": "186694424287048567",
+      "category": "gold_skulltula",
+      "areas": [
+        "WaterTemple"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:4399424945134189769",
+      "actor_hash_u64": "4399424945134189769",
+      "category": "gold_skulltula",
+      "areas": [
+        "WaterTemple"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:11571778270592589517",
+      "actor_hash_u64": "11571778270592589517",
+      "category": "gold_skulltula",
+      "areas": [
+        "WaterTemple"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:15506432733081566465",
+      "actor_hash_u64": "15506432733081566465",
+      "category": "gold_skulltula",
+      "areas": [
+        "WaterTemple"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:16157272130665282352",
+      "actor_hash_u64": "16157272130665282352",
+      "category": "gold_skulltula",
+      "areas": [
+        "WaterTemple"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:9600417828645642589",
+      "actor_hash_u64": "9600417828645642589",
+      "category": "gold_skulltula",
+      "areas": [
+        "ZoraDomain"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:7152962033963346563",
+      "actor_hash_u64": "7152962033963346563",
+      "category": "gold_skulltula",
+      "areas": [
+        "ZoraFountain"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:9537398183107003742",
+      "actor_hash_u64": "9537398183107003742",
+      "category": "gold_skulltula",
+      "areas": [
+        "ZoraFountain"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:17355397719442343054",
+      "actor_hash_u64": "17355397719442343054",
+      "category": "gold_skulltula",
+      "areas": [
+        "ZoraFountain"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:8695975724114049706",
+      "actor_hash_u64": "8695975724114049706",
+      "category": "gold_skulltula",
+      "areas": [
+        "ZoraRiver"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:9450239379321634455",
+      "actor_hash_u64": "9450239379321634455",
+      "category": "gold_skulltula",
+      "areas": [
+        "ZoraRiver"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:10917372215719266172",
+      "actor_hash_u64": "10917372215719266172",
+      "category": "gold_skulltula",
+      "areas": [
+        "ZoraRiver"
+      ]
+    },
+    {
+      "candidate_id": "gold_skulltula:12370559827741970774",
+      "actor_hash_u64": "12370559827741970774",
+      "category": "gold_skulltula",
+      "areas": [
+        "ZoraRiver"
+      ]
+    },
+    {
+      "candidate_id": "beehive:6233273780664277824",
+      "actor_hash_u64": "6233273780664277824",
+      "category": "beehive",
+      "areas": [
+        "KakarikoVillage"
+      ],
+      "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Alternative_Dynamic.bcett.byml.zs",
+      "position": [
+        -4.469282627105713,
+        87.92031860351562,
+        70.67789459228516
+      ],
+      "native_flag_definition": {
+        "ExtraByte": 19,
+        "Hash": 6233273780664277824,
+        "ResetTypeValue": 88,
+        "SaveFileIndex": 0
+      },
+      "runtime_status": "unverified_resettable_candidate"
+    },
+    {
+      "candidate_id": "beehive:11170096559973302143",
+      "actor_hash_u64": "11170096559973302143",
+      "category": "beehive",
+      "areas": [
+        "KakarikoVillage"
+      ],
+      "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Alternative_Dynamic.bcett.byml.zs",
+      "position": [
+        -3.139667272567749,
+        87.50993347167969,
+        69.60994720458984
+      ],
+      "native_flag_definition": {
+        "ExtraByte": 19,
+        "Hash": 11170096559973302143,
+        "ResetTypeValue": 88,
+        "SaveFileIndex": 0
+      },
+      "runtime_status": "unverified_resettable_candidate"
+    },
+    {
+      "candidate_id": "beehive:1202776697094645489",
+      "actor_hash_u64": "1202776697094645489",
+      "category": "beehive",
+      "areas": [
+        "KakarikoVillage"
+      ],
+      "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Alternative_Dynamic.bcett.byml.zs",
+      "position": [
+        -4.401238918304443,
+        87.9969482421875,
+        66.10436248779297
+      ],
+      "native_flag_definition": {
+        "ExtraByte": 19,
+        "Hash": 1202776697094645489,
+        "ResetTypeValue": 88,
+        "SaveFileIndex": 0
+      },
+      "runtime_status": "unverified_resettable_candidate"
+    },
+    {
+      "candidate_id": "beehive:13581472975735926379",
+      "actor_hash_u64": "13581472975735926379",
+      "category": "beehive",
+      "areas": [
+        "KakarikoVillage"
+      ],
+      "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Alternative_Dynamic.bcett.byml.zs",
+      "position": [
+        -5.760411262512207,
+        88.90811157226562,
+        69.35493469238281
+      ],
+      "native_flag_definition": {
+        "ExtraByte": 19,
+        "Hash": 13581472975735926379,
+        "ResetTypeValue": 88,
+        "SaveFileIndex": 0
+      },
+      "runtime_status": "unverified_resettable_candidate"
+    },
+    {
+      "candidate_id": "beehive:18024025553142632322",
+      "actor_hash_u64": "18024025553142632322",
+      "category": "beehive",
+      "areas": [
+        "KakarikoVillage"
+      ],
+      "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Alternative_Dynamic.bcett.byml.zs",
+      "position": [
+        -5.063003063201904,
+        88.95299530029297,
+        67.03727722167969
+      ],
+      "native_flag_definition": {
+        "ExtraByte": 19,
+        "Hash": 18024025553142632322,
+        "ResetTypeValue": 88,
+        "SaveFileIndex": 0
+      },
+      "runtime_status": "unverified_resettable_candidate"
+    },
+    {
+      "candidate_id": "beehive:4974669760799564503",
+      "actor_hash_u64": "4974669760799564503",
+      "category": "beehive",
+      "areas": [
+        "KakarikoVillage"
+      ],
+      "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Alternative_Dynamic.bcett.byml.zs",
+      "position": [
+        -2.022832155227661,
+        87.6949691772461,
+        67.5927963256836
+      ],
+      "native_flag_definition": {
+        "ExtraByte": 19,
+        "Hash": 4974669760799564503,
+        "ResetTypeValue": 88,
+        "SaveFileIndex": 0
+      },
+      "runtime_status": "unverified_resettable_candidate"
+    },
+    {
+      "candidate_id": "beehive:17138417389390636986",
+      "actor_hash_u64": "17138417389390636986",
+      "category": "beehive",
+      "areas": [
+        "KakarikoVillage"
+      ],
+      "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Alternative_Dynamic.bcett.byml.zs",
+      "position": [
+        -3.941206693649292,
+        88.28656005859375,
+        68.4084243774414
+      ],
+      "native_flag_definition": {
+        "ExtraByte": 19,
+        "Hash": 17138417389390636986,
+        "ResetTypeValue": 88,
+        "SaveFileIndex": 0
+      },
+      "runtime_status": "unverified_resettable_candidate"
+    },
+    {
+      "candidate_id": "beehive:313487388078450371",
+      "actor_hash_u64": "313487388078450371",
+      "category": "beehive",
+      "areas": [
+        "KakarikoVillage"
+      ],
+      "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Dynamic.bcett.byml.zs",
+      "position": [
+        -4.469286918640137,
+        87.92031860351562,
+        70.67789459228516
+      ],
+      "native_flag_definition": {
+        "ExtraByte": 19,
+        "Hash": 313487388078450371,
+        "ResetTypeValue": 88,
+        "SaveFileIndex": 0
+      },
+      "runtime_status": "unverified_resettable_candidate"
+    },
+    {
+      "candidate_id": "beehive:16799768758395032082",
+      "actor_hash_u64": "16799768758395032082",
+      "category": "beehive",
+      "areas": [
+        "KakarikoVillage"
+      ],
+      "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Dynamic.bcett.byml.zs",
+      "position": [
+        -3.139671564102173,
+        87.50993347167969,
+        69.60994720458984
+      ],
+      "native_flag_definition": {
+        "ExtraByte": 19,
+        "Hash": 16799768758395032082,
+        "ResetTypeValue": 88,
+        "SaveFileIndex": 0
+      },
+      "runtime_status": "unverified_resettable_candidate"
+    },
+    {
+      "candidate_id": "beehive:7122842226382586963",
+      "actor_hash_u64": "7122842226382586963",
+      "category": "beehive",
+      "areas": [
+        "KakarikoVillage"
+      ],
+      "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Dynamic.bcett.byml.zs",
+      "position": [
+        -4.3988189697265625,
+        88.1467514038086,
+        66.08062744140625
+      ],
+      "native_flag_definition": {
+        "ExtraByte": 19,
+        "Hash": 7122842226382586963,
+        "ResetTypeValue": 88,
+        "SaveFileIndex": 0
+      },
+      "runtime_status": "unverified_resettable_candidate"
+    },
+    {
+      "candidate_id": "beehive:15194145214241428457",
+      "actor_hash_u64": "15194145214241428457",
+      "category": "beehive",
+      "areas": [
+        "KakarikoVillage"
+      ],
+      "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Dynamic.bcett.byml.zs",
+      "position": [
+        -5.760412216186523,
+        88.81996154785156,
+        69.35493469238281
+      ],
+      "native_flag_definition": {
+        "ExtraByte": 19,
+        "Hash": 15194145214241428457,
+        "ResetTypeValue": 88,
+        "SaveFileIndex": 0
+      },
+      "runtime_status": "unverified_resettable_candidate"
+    },
+    {
+      "candidate_id": "beehive:10145298046756223872",
+      "actor_hash_u64": "10145298046756223872",
+      "category": "beehive",
+      "areas": [
+        "KakarikoVillage"
+      ],
+      "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Dynamic.bcett.byml.zs",
+      "position": [
+        -5.063015937805176,
+        88.880859375,
+        67.03726959228516
+      ],
+      "native_flag_definition": {
+        "ExtraByte": 19,
+        "Hash": 10145298046756223872,
+        "ResetTypeValue": 88,
+        "SaveFileIndex": 0
+      },
+      "runtime_status": "unverified_resettable_candidate"
+    },
+    {
+      "candidate_id": "beehive:1653162402693744760",
+      "actor_hash_u64": "1653162402693744760",
+      "category": "beehive",
+      "areas": [
+        "KakarikoVillage"
+      ],
+      "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Dynamic.bcett.byml.zs",
+      "position": [
+        -2.2606630325317383,
+        87.52157592773438,
+        67.56854248046875
+      ],
+      "native_flag_definition": {
+        "ExtraByte": 19,
+        "Hash": 1653162402693744760,
+        "ResetTypeValue": 88,
+        "SaveFileIndex": 0
+      },
+      "runtime_status": "unverified_resettable_candidate"
+    },
+    {
+      "candidate_id": "beehive:11490165347466345300",
+      "actor_hash_u64": "11490165347466345300",
+      "category": "beehive",
+      "areas": [
+        "KakarikoVillage"
+      ],
+      "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Dynamic.bcett.byml.zs",
+      "position": [
+        -3.94120717048645,
+        88.2418212890625,
+        68.4084243774414
+      ],
+      "native_flag_definition": {
+        "ExtraByte": 19,
+        "Hash": 11490165347466345300,
+        "ResetTypeValue": 88,
+        "SaveFileIndex": 0
+      },
+      "runtime_status": "unverified_resettable_candidate"
+    },
+    {
+      "candidate_id": "beehive:14822820938445509245",
+      "actor_hash_u64": "14822820938445509245",
+      "category": "beehive",
+      "areas": [
+        "KakarikoVillage"
+      ],
+      "map": "Banc/KakarikoVillage/KakarikoVillage_Child_Dynamic.bcett.byml.zs",
+      "position": [
+        -4.469286918640137,
+        87.92031860351562,
+        70.67789459228516
+      ],
+      "native_flag_definition": {
+        "ExtraByte": 19,
+        "Hash": 14822820938445509245,
+        "ResetTypeValue": 88,
+        "SaveFileIndex": 0
+      },
+      "runtime_status": "unverified_resettable_candidate"
+    },
+    {
+      "candidate_id": "beehive:16372087067032602965",
+      "actor_hash_u64": "16372087067032602965",
+      "category": "beehive",
+      "areas": [
+        "KakarikoVillage"
+      ],
+      "map": "Banc/KakarikoVillage/KakarikoVillage_Child_Dynamic.bcett.byml.zs",
+      "position": [
+        -3.139671564102173,
+        87.50993347167969,
+        69.60994720458984
+      ],
+      "native_flag_definition": {
+        "ExtraByte": 19,
+        "Hash": 16372087067032602965,
+        "ResetTypeValue": 88,
+        "SaveFileIndex": 0
+      },
+      "runtime_status": "unverified_resettable_candidate"
+    },
+    {
+      "candidate_id": "beehive:6909031777249284340",
+      "actor_hash_u64": "6909031777249284340",
+      "category": "beehive",
+      "areas": [
+        "KakarikoVillage"
+      ],
+      "map": "Banc/KakarikoVillage/KakarikoVillage_Child_Dynamic.bcett.byml.zs",
+      "position": [
+        -4.3988189697265625,
+        88.1467514038086,
+        66.08062744140625
+      ],
+      "native_flag_definition": {
+        "ExtraByte": 19,
+        "Hash": 6909031777249284340,
+        "ResetTypeValue": 88,
+        "SaveFileIndex": 0
+      },
+      "runtime_status": "unverified_resettable_candidate"
+    },
+    {
+      "candidate_id": "beehive:630435123241072803",
+      "actor_hash_u64": "630435123241072803",
+      "category": "beehive",
+      "areas": [
+        "KakarikoVillage"
+      ],
+      "map": "Banc/KakarikoVillage/KakarikoVillage_Child_Dynamic.bcett.byml.zs",
+      "position": [
+        -5.760412216186523,
+        88.81996154785156,
+        69.35493469238281
+      ],
+      "native_flag_definition": {
+        "ExtraByte": 19,
+        "Hash": 630435123241072803,
+        "ResetTypeValue": 88,
+        "SaveFileIndex": 0
+      },
+      "runtime_status": "unverified_resettable_candidate"
+    },
+    {
+      "candidate_id": "beehive:13688624943009703242",
+      "actor_hash_u64": "13688624943009703242",
+      "category": "beehive",
+      "areas": [
+        "KakarikoVillage"
+      ],
+      "map": "Banc/KakarikoVillage/KakarikoVillage_Child_Dynamic.bcett.byml.zs",
+      "position": [
+        -5.063015937805176,
+        88.880859375,
+        67.03726959228516
+      ],
+      "native_flag_definition": {
+        "ExtraByte": 19,
+        "Hash": 13688624943009703242,
+        "ResetTypeValue": 88,
+        "SaveFileIndex": 0
+      },
+      "runtime_status": "unverified_resettable_candidate"
+    },
+    {
+      "candidate_id": "beehive:15621232994617920561",
+      "actor_hash_u64": "15621232994617920561",
+      "category": "beehive",
+      "areas": [
+        "KakarikoVillage"
+      ],
+      "map": "Banc/KakarikoVillage/KakarikoVillage_Child_Dynamic.bcett.byml.zs",
+      "position": [
+        -2.2606630325317383,
+        87.52157592773438,
+        67.56854248046875
+      ],
+      "native_flag_definition": {
+        "ExtraByte": 19,
+        "Hash": 15621232994617920561,
+        "ResetTypeValue": 88,
+        "SaveFileIndex": 0
+      },
+      "runtime_status": "unverified_resettable_candidate"
+    },
+    {
+      "candidate_id": "beehive:15036633555144416666",
+      "actor_hash_u64": "15036633555144416666",
+      "category": "beehive",
+      "areas": [
+        "KakarikoVillage"
+      ],
+      "map": "Banc/KakarikoVillage/KakarikoVillage_Child_Dynamic.bcett.byml.zs",
+      "position": [
+        -3.94120717048645,
+        88.2418212890625,
+        68.4084243774414
+      ],
+      "native_flag_definition": {
+        "ExtraByte": 19,
+        "Hash": 15036633555144416666,
+        "ResetTypeValue": 88,
+        "SaveFileIndex": 0
+      },
+      "runtime_status": "unverified_resettable_candidate"
+    }
+  ],
+  "note": "Candidates, not AP check IDs. Beehive age variants may represent the same physical location."
+}

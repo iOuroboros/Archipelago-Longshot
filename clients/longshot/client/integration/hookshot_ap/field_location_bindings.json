@@ -1,0 +1,3288 @@
+{
+  "Graveyard Freestanding PoH": {
+    "map": "Banc/Graveyard/Graveyard_Adult_Static.bcett.byml.zs",
+    "map_sha256": "89a0aa82936a046aabdf4143ea4d78368cf46926328cf09dcc3fd98c02cf87a7",
+    "position": [
+      -16.614957809448242,
+      108.01932525634766,
+      -8.912455558776855
+    ],
+    "evidence": "Graveyard ledge above bean soil.",
+    "actor_hash": "2157466067026784951",
+    "category": "freestanding",
+    "actor_type": "Obj_Heart_Piece",
+    "presence": null,
+    "variants": [
+      {
+        "map": "Banc/Graveyard/Graveyard_Child_Static.bcett.byml.zs",
+        "map_sha256": "a6365425c7b0888103034f41666cdabcd8f23502f751cbe5a42ed1947f69c0e3",
+        "presence": null
+      }
+    ]
+  },
+  "DMT Freestanding PoH": {
+    "map": "Banc/DeathMountainTrail/DeathMountainTrail_Adult_Static.bcett.byml.zs",
+    "map_sha256": "9275af0ec65a6cfb3379d36ec469d7558e97fd7d08715245bade47c1d236b9de",
+    "position": [
+      -39.66063690185547,
+      122.2122802734375,
+      -26.000682830810547
+    ],
+    "evidence": "Trail ledge above Dodongo's Cavern.",
+    "actor_hash": "715147239509454487",
+    "category": "freestanding",
+    "actor_type": "Obj_Heart_Piece",
+    "presence": null,
+    "variants": [
+      {
+        "map": "Banc/DeathMountainTrail/DeathMountainTrail_Child_Static.bcett.byml.zs",
+        "map_sha256": "146d8f182c48c7de95053ecb810e63843c634070794a38d05e2c61e5b32c7cc2",
+        "presence": null
+      }
+    ]
+  },
+  "LLR Freestanding PoH": {
+    "map": "Banc/HyruleField/HyruleField_Child_Static.bcett.byml.zs",
+    "map_sha256": "2d558121dae8ca748be32878bbcbbd116248e3b6da2cee21f975c37f99499233",
+    "position": [
+      -157.15353393554688,
+      150.9308319091797,
+      266.4433288574219
+    ],
+    "evidence": "Ranch tower ruins by crawl hole.",
+    "actor_hash": "9814903750835309225",
+    "category": "freestanding",
+    "actor_type": "Obj_Heart_Piece",
+    "presence": null
+  },
+  "LH Freestanding PoH": {
+    "map": "Banc/HyruleField/HyruleField_Adult_Static.bcett.byml.zs",
+    "map_sha256": "8d11861fa97a0b8eecfc79b9e55de8c8659391815cc8bc8fbcc6d30a1dda14e9",
+    "position": [
+      -180.58221435546875,
+      163.0877227783203,
+      424.9727478027344
+    ],
+    "evidence": "Lakeside laboratory roof by hookshot wall.",
+    "actor_hash": "13469300937852836203",
+    "category": "freestanding",
+    "actor_type": "Obj_Heart_Piece",
+    "presence": null
+  },
+  "Kak Windmill Freestanding PoH": {
+    "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Alternative_Static.bcett.byml.zs",
+    "map_sha256": "fa795175225a876156d6abf173eb3d2da6c8706491157a3324efa17b2a81b066",
+    "position": [
+      1.4819145202636719,
+      108.9048080444336,
+      37.5221061706543
+    ],
+    "evidence": "Kakariko windmill interior ledge.",
+    "actor_hash": "13389209437182306002",
+    "category": "freestanding",
+    "actor_type": "Obj_Heart_Piece",
+    "presence": null,
+    "variants": [
+      {
+        "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Static.bcett.byml.zs",
+        "map_sha256": "bc07d9804069fd6b915b3365d66353ef28ac0e6a2a5148a72db0e570c8db132e",
+        "presence": null
+      },
+      {
+        "map": "Banc/KakarikoVillage/KakarikoVillage_Child_Static.bcett.byml.zs",
+        "map_sha256": "12449c277d161ff7eefc91cbcb3af360cc1b052e9498ac10b3b8d1c902b0dd1d",
+        "presence": null
+      }
+    ]
+  },
+  "Kak Impas House Freestanding PoH": {
+    "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Alternative_Static.bcett.byml.zs",
+    "map_sha256": "fa795175225a876156d6abf173eb3d2da6c8706491157a3324efa17b2a81b066",
+    "position": [
+      -44.06813430786133,
+      107.9712142944336,
+      112.00200653076172
+    ],
+    "evidence": "Elevated southern Kakariko house interior.",
+    "actor_hash": "17926402522258180222",
+    "category": "freestanding",
+    "actor_type": "Obj_Heart_Piece",
+    "presence": null,
+    "variants": [
+      {
+        "map": "Banc/KakarikoVillage/KakarikoVillage_Adult_Static.bcett.byml.zs",
+        "map_sha256": "bc07d9804069fd6b915b3365d66353ef28ac0e6a2a5148a72db0e570c8db132e",
+        "presence": null
+      },
+      {
+        "map": "Banc/KakarikoVillage/KakarikoVillage_Child_Static.bcett.byml.zs",
+        "map_sha256": "12449c277d161ff7eefc91cbcb3af360cc1b052e9498ac10b3b8d1c902b0dd1d",
+        "presence": null
+      }
+    ]
+  },
+  "ZF Bottom Freestanding PoH": {
+    "map": "Banc/ZoraFountain/ZoraFountain_Adult_Static.bcett.byml.zs",
+    "map_sha256": "18582cd62431e96d4b484e061be9bbf430d0057e62ae9ab44b42741a710f364d",
+    "position": [
+      56.85418701171875,
+      70.92938995361328,
+      -27.409893035888672
+    ],
+    "evidence": "Submerged fountain floor, beneath the adult ice field.",
+    "actor_hash": "8030885465575590602",
+    "category": "freestanding",
+    "actor_type": "Obj_Heart_Piece",
+    "presence": null
+  },
+  "ZF Iceberg Freestanding PoH": {
+    "map": "Banc/ZoraFountain/ZoraFountain_Adult_Static.bcett.byml.zs",
+    "map_sha256": "18582cd62431e96d4b484e061be9bbf430d0057e62ae9ab44b42741a710f364d",
+    "position": [
+      84.96427154541016,
+      103.14527130126953,
+      -34.7976188659668
+    ],
+    "evidence": "Ice field surface above the submerged pickup.",
+    "actor_hash": "12406896586250888098",
+    "category": "freestanding",
+    "actor_type": "Obj_Heart_Piece",
+    "presence": null
+  },
+  "ZR Near Domain Freestanding PoH": {
+    "map": "Banc/ZoraRiver/ZoraRiver_Adult_Static.bcett.byml.zs",
+    "map_sha256": "d23b82c4c8d96e013e819ead48aa6e2b8c1b6b68ab3271dec7b4d023e89b910f",
+    "position": [
+      99.4913101196289,
+      120.10099792480469,
+      -61.73397445678711
+    ],
+    "evidence": "Eastern river ledge at the Domain waterfall.",
+    "actor_hash": "4189391771527808272",
+    "category": "freestanding",
+    "actor_type": "Obj_Heart_Piece",
+    "presence": null,
+    "variants": [
+      {
+        "map": "Banc/ZoraRiver/ZoraRiver_Child_Static.bcett.byml.zs",
+        "map_sha256": "24bdf351f32df8218f62d317b3889d091c5e665973e18105703f86b14e663251",
+        "presence": null
+      }
+    ]
+  },
+  "ZR Near Open Grotto Freestanding PoH": {
+    "map": "Banc/ZoraRiver/ZoraRiver_Adult_Static.bcett.byml.zs",
+    "map_sha256": "d23b82c4c8d96e013e819ead48aa6e2b8c1b6b68ab3271dec7b4d023e89b910f",
+    "position": [
+      -3.9942941665649414,
+      111.42150115966797,
+      -34.297489166259766
+    ],
+    "evidence": "Western river ledge near the open grotto.",
+    "actor_hash": "11455676800795329345",
+    "category": "freestanding",
+    "actor_type": "Obj_Heart_Piece",
+    "presence": null,
+    "variants": [
+      {
+        "map": "Banc/ZoraRiver/ZoraRiver_Child_Static.bcett.byml.zs",
+        "map_sha256": "24bdf351f32df8218f62d317b3889d091c5e665973e18105703f86b14e663251",
+        "presence": null
+      }
+    ]
+  },
+  "Colossus Freestanding PoH": {
+    "map": "Banc/DesertColossus/DesertColossus_Adult_Static.bcett.byml.zs",
+    "map_sha256": "09dd060ad27d80c2bb4de69ececb17d1dac3637a2fdfdddc66d76ca34c0e93fe",
+    "position": [
+      -137.13226318359375,
+      103.49292755126953,
+      10.506491661071777
+    ],
+    "evidence": "Desert temple gate arch pickup.",
+    "actor_hash": "10592092054086534681",
+    "category": "freestanding",
+    "actor_type": "Obj_Heart_Piece",
+    "presence": null,
+    "variants": [
+      {
+        "map": "Banc/DesertColossus/DesertColossus_Child_Static.bcett.byml.zs",
+        "map_sha256": "1f6b77867f32796cda9cb2864075fc4d740b73ceb108d12d4966efb3aab3cb04",
+        "presence": null
+      }
+    ]
+  },
+  "Forest Temple GS First Room": {
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "position": [
+      11.277002334594727,
+      119.84398651123047,
+      64.0
+    ],
+    "evidence": "Room 0, entrance Wolfos clearing.",
+    "actor_hash": "11081821111317815057",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Forest Temple GS Lobby": {
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "position": [
+      8.81517505645752,
+      109.55828857421875,
+      -23.5566463470459
+    ],
+    "evidence": "Room 2, four Poe torches and main elevator.",
+    "actor_hash": "17612196129225973969",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Forest Temple GS Basement": {
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "position": [
+      -3.429262399673462,
+      65.60299682617188,
+      17.167165756225586
+    ],
+    "evidence": "Room 27, rotating basement walls.",
+    "actor_hash": "3072474196008424241",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "GF GS Top Floor": {
+    "map": "Banc/GerudoFortress/GerudoFortress_Adult_Static.bcett.byml.zs",
+    "map_sha256": "b530d1707f1100b51f2f167e985de8e376776c0ded0e6dea5afe593050eafd81",
+    "position": [
+      55.2983512878418,
+      131.8716583251953,
+      -70.22035217285156
+    ],
+    "evidence": "Fortress roof beside Pierre's marker.",
+    "actor_hash": "9362225887419425752",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "GF GS Archery Range": {
+    "map": "Banc/GerudoFortress/GerudoFortress_Adult_Static.bcett.byml.zs",
+    "map_sha256": "b530d1707f1100b51f2f167e985de8e376776c0ded0e6dea5afe593050eafd81",
+    "position": [
+      181.69467163085938,
+      125.55743408203125,
+      -88.60527801513672
+    ],
+    "evidence": "Archery first-target post.",
+    "actor_hash": "13037049463363052038",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "LH GS Lab Crate": {
+    "map": "Banc/HyruleField/HyruleField_Adult_Static.bcett.byml.zs",
+    "map_sha256": "8d11861fa97a0b8eecfc79b9e55de8c8659391815cc8bc8fbcc6d30a1dda14e9",
+    "position": [
+      -175.11459350585938,
+      128.46214294433594,
+      415.5933837890625
+    ],
+    "evidence": "Lab diving tank, submerged pop-out actor.",
+    "actor_hash": "7388645484070660331",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "LH GS Lab Wall": {
+    "map": "Banc/HyruleField/HyruleField_Child_Static.bcett.byml.zs",
+    "map_sha256": "2d558121dae8ca748be32878bbcbbd116248e3b6da2cee21f975c37f99499233",
+    "position": [
+      -178.2529296875,
+      141.95822143554688,
+      426.4041442871094
+    ],
+    "evidence": "Nocturnal skull affixed to laboratory exterior.",
+    "actor_hash": "13944703896577680014",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "LLR GS Tree": {
+    "map": "Banc/HyruleField/HyruleField_Adult_Static.bcett.byml.zs",
+    "map_sha256": "8d11861fa97a0b8eecfc79b9e55de8c8659391815cc8bc8fbcc6d30a1dda14e9",
+    "position": [
+      -39.55157470703125,
+      158.24966430664062,
+      200.6729736328125
+    ],
+    "evidence": "Pop-out skull in the ranch entrance tree.",
+    "actor_hash": "341792603838029977",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null,
+    "variants": [
+      {
+        "map": "Banc/HyruleField/HyruleField_Child_Static.bcett.byml.zs",
+        "map_sha256": "2d558121dae8ca748be32878bbcbbd116248e3b6da2cee21f975c37f99499233",
+        "presence": null
+      }
+    ]
+  },
+  "LLR GS House Window": {
+    "map": "Banc/HyruleField/HyruleField_Child_Static.bcett.byml.zs",
+    "map_sha256": "2d558121dae8ca748be32878bbcbbd116248e3b6da2cee21f975c37f99499233",
+    "position": [
+      -63.216087341308594,
+      156.38766479492188,
+      212.38632202148438
+    ],
+    "evidence": "Nocturnal skull at ranch house window.",
+    "actor_hash": "15889002414176907668",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "LW GS Bean Patch Near Theater": {
+    "map": "Banc/LostWood/LostWood_Child_Static.bcett.byml.zs",
+    "map_sha256": "ca00303215ccaa1572778fb81954d352191693357c752612a14e7c62e6ced4d2",
+    "position": [
+      10.871164321899414,
+      99.77523803710938,
+      -52.065940856933594
+    ],
+    "evidence": "Child bean patch beside theater.",
+    "actor_hash": "17796658857969527112",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": {
+      "FlagName": "Gimmick_MagicBeanSoil_LostWood01",
+      "IsCheckLazy": false,
+      "IsNegation": false
+    }
+  },
+  "LW GS Bean Patch Near Bridge": {
+    "map": "Banc/LostWood/LostWood_Child_Static.bcett.byml.zs",
+    "map_sha256": "ca00303215ccaa1572778fb81954d352191693357c752612a14e7c62e6ced4d2",
+    "position": [
+      -33.187705993652344,
+      100.16835021972656,
+      31.416748046875
+    ],
+    "evidence": "Other child forest bean patch, by bridge.",
+    "actor_hash": "9333354743976439033",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": {
+      "FlagName": "Gimmick_MagicBeanSoil_LostWood02",
+      "IsCheckLazy": false,
+      "IsNegation": false
+    }
+  },
+  "LW GS Above Theater": {
+    "map": "Banc/LostWood/LostWood_Adult_Static.bcett.byml.zs",
+    "map_sha256": "bbccba7ddb9b7fe6fb7fa83f016f9dd206eaf5e72ddd7bfabcffcaf28bcb369d",
+    "position": [
+      14.450913429260254,
+      105.85079956054688,
+      -56.41813278198242
+    ],
+    "evidence": "Adult skull atop the theater patch.",
+    "actor_hash": "4335656213162247230",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null,
+    "variants": [
+      {
+        "map": "Banc/LostWood/LostWood_Child_Static.bcett.byml.zs",
+        "map_sha256": "ca00303215ccaa1572778fb81954d352191693357c752612a14e7c62e6ced4d2",
+        "presence": null
+      }
+    ]
+  },
+  "ZF GS Hidden Cave": {
+    "map": "Banc/ZoraFountain/ZoraFountain_Adult_Static.bcett.byml.zs",
+    "map_sha256": "18582cd62431e96d4b484e061be9bbf430d0057e62ae9ab44b42741a710f364d",
+    "position": [
+      79.96245574951172,
+      133.3588409423828,
+      12.896195411682129
+    ],
+    "evidence": "Skull inside upper fountain cave.",
+    "actor_hash": "9537398183107003742",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null,
+    "variants": [
+      {
+        "map": "Banc/ZoraFountain/ZoraFountain_Child_Static.bcett.byml.zs",
+        "map_sha256": "deba368a4ae326ee2658b41259644bd6c77c9a4f91ef16bcd9b875f6df689e20",
+        "presence": null
+      }
+    ]
+  },
+  "ZF GS Tree": {
+    "map": "Banc/ZoraFountain/ZoraFountain_Child_Static.bcett.byml.zs",
+    "map_sha256": "deba368a4ae326ee2658b41259644bd6c77c9a4f91ef16bcd9b875f6df689e20",
+    "position": [
+      49.30533981323242,
+      110.36543273925781,
+      32.040775299072266
+    ],
+    "evidence": "Child fountain pop-out tree actor.",
+    "actor_hash": "17355397719442343054",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "ZF GS Above The Log": {
+    "map": "Banc/ZoraFountain/ZoraFountain_Child_Static.bcett.byml.zs",
+    "map_sha256": "deba368a4ae326ee2658b41259644bd6c77c9a4f91ef16bcd9b875f6df689e20",
+    "position": [
+      14.036932945251465,
+      107.78923797607422,
+      22.81756019592285
+    ],
+    "evidence": "Remaining child nocturnal skull at the log.",
+    "actor_hash": "7152962033963346563",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "HC GS in Tree": {
+    "map": "Banc/HyruleCastle/HyruleCastle_Static.bcett.byml.zs",
+    "map_sha256": "1b84a6979ac89c71860a6078a6d06b62f116fdca3f134911b358ba3f7a055006",
+    "position": [
+      -12.364601135253906,
+      121.77613830566406,
+      -94.94949340820312
+    ],
+    "evidence": "Castle grounds pop-out tree skull.",
+    "actor_hash": "2504273934093629549",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "HC GS Storms Grotto": {
+    "map": "Banc/HyruleCastle/HyruleCastle_Static.bcett.byml.zs",
+    "map_sha256": "1b84a6979ac89c71860a6078a6d06b62f116fdca3f134911b358ba3f7a055006",
+    "position": [
+      39.049591064453125,
+      101.05016326904297,
+      -116.12972259521484
+    ],
+    "evidence": "Underground cave with a web-fixing point.",
+    "actor_hash": "9162653017526462607",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Dodongos Cavern GS Side Room Near Lower Lizalfos": {
+    "map": "Banc/DodongoCavern/DodongoCavern_Static.bcett.byml.zs",
+    "map_sha256": "065236f83e80f9b1a761a467df377c2e2e059a0ac5976229aa4206cb5dc4968d",
+    "position": [
+      64.0,
+      98.54999542236328,
+      15.853925704956055
+    ],
+    "evidence": "Room 3 adjoining lower Lizalfos route.",
+    "actor_hash": "1171854281537584829",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Dodongos Cavern GS Scarecrow": {
+    "map": "Banc/DodongoCavern/DodongoCavern_Static.bcett.byml.zs",
+    "map_sha256": "065236f83e80f9b1a761a467df377c2e2e059a0ac5976229aa4206cb5dc4968d",
+    "position": [
+      58.177188873291016,
+      104.5,
+      -19.87388801574707
+    ],
+    "evidence": "Scarecrow-marked platform in room 2.",
+    "actor_hash": "960362013021648957",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Dodongos Cavern GS Back Room": {
+    "map": "Banc/DodongoCavern/DodongoCavern_Static.bcett.byml.zs",
+    "map_sha256": "065236f83e80f9b1a761a467df377c2e2e059a0ac5976229aa4206cb5dc4968d",
+    "position": [
+      -48.83503341674805,
+      96.5999984741211,
+      -104.25
+    ],
+    "evidence": "Room 20 beyond rear movable-block route.",
+    "actor_hash": "13690401647626643497",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Ice Cavern GS Spinning Scythe Room": {
+    "map": "Banc/IceCavern/IceCavern_Static.bcett.byml.zs",
+    "map_sha256": "8a851c5e70b2243e7a8aa47e6cfcc0817371939cad8d048f745c0563fbfde78d",
+    "position": [
+      -1.4165087938308716,
+      107.22708129882812,
+      -6.200536727905273
+    ],
+    "evidence": "Room 3 with rotating blade.",
+    "actor_hash": "7165255787572043804",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Ice Cavern GS Push Block Room": {
+    "map": "Banc/IceCavern/IceCavern_Static.bcett.byml.zs",
+    "map_sha256": "8a851c5e70b2243e7a8aa47e6cfcc0817371939cad8d048f745c0563fbfde78d",
+    "position": [
+      -18.1279239654541,
+      108.6768569946289,
+      -16.56170654296875
+    ],
+    "evidence": "Room 8 with slider block and silver rupees.",
+    "actor_hash": "14822647495538506998",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Ice Cavern GS Heart Piece Room": {
+    "map": "Banc/IceCavern/IceCavern_Static.bcett.byml.zs",
+    "map_sha256": "8a851c5e70b2243e7a8aa47e6cfcc0817371939cad8d048f745c0563fbfde78d",
+    "position": [
+      83.67357635498047,
+      108.25199890136719,
+      -0.4505326747894287
+    ],
+    "evidence": "Room 6, red ice heart-piece alcove.",
+    "actor_hash": "1612219105489330028",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "DMT GS Near Kak": {
+    "map": "Banc/DeathMountainTrail/DeathMountainTrail_Adult_Static.bcett.byml.zs",
+    "map_sha256": "9275af0ec65a6cfb3379d36ec469d7558e97fd7d08715245bade47c1d236b9de",
+    "position": [
+      -51.194190979003906,
+      102.79547882080078,
+      27.209787368774414
+    ],
+    "evidence": "Southern trail immediately above village entrance.",
+    "actor_hash": "351345377871782696",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null,
+    "variants": [
+      {
+        "map": "Banc/DeathMountainTrail/DeathMountainTrail_Child_Static.bcett.byml.zs",
+        "map_sha256": "146d8f182c48c7de95053ecb810e63843c634070794a38d05e2c61e5b32c7cc2",
+        "presence": null
+      }
+    ]
+  },
+  "DMT GS Above Dodongos Cavern": {
+    "map": "Banc/DeathMountainTrail/DeathMountainTrail_Adult_Static.bcett.byml.zs",
+    "map_sha256": "9275af0ec65a6cfb3379d36ec469d7558e97fd7d08715245bade47c1d236b9de",
+    "position": [
+      -30.967592239379883,
+      125.08125305175781,
+      -17.964969635009766
+    ],
+    "evidence": "Mid-trail wall above cavern, below summit.",
+    "actor_hash": "17669199296215821346",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "DMT GS Falling Rocks Path": {
+    "map": "Banc/DeathMountainTrail/DeathMountainTrail_Adult_Static.bcett.byml.zs",
+    "map_sha256": "9275af0ec65a6cfb3379d36ec469d7558e97fd7d08715245bade47c1d236b9de",
+    "position": [
+      3.1727843284606934,
+      187.2981719970703,
+      -111.29439544677734
+    ],
+    "evidence": "High trail wall on falling-rock ascent.",
+    "actor_hash": "832677387023638406",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "ZR GS Tree": {
+    "map": "Banc/ZoraRiver/ZoraRiver_Child_Static.bcett.byml.zs",
+    "map_sha256": "24bdf351f32df8218f62d317b3889d091c5e665973e18105703f86b14e663251",
+    "position": [
+      -54.55933380126953,
+      100.6044692993164,
+      -11.857033729553223
+    ],
+    "evidence": "River entrance pop-out tree.",
+    "actor_hash": "12370559827741970774",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": {
+      "FlagName": "Gimmick_MagicBeanSoil_ZoraRiver02",
+      "IsCheckLazy": false,
+      "IsNegation": false
+    }
+  },
+  "Shadow Temple GS Falling Spikes Room": {
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "position": [
+      33.3664665222168,
+      73.76506805419922,
+      86.19779968261719
+    ],
+    "evidence": "Room 11 alongside falling-spikes chests.",
+    "actor_hash": "15148554628675590606",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Shadow Temple GS Like Like Room": {
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "position": [
+      179.78692626953125,
+      62.47434616088867,
+      96.86360168457031
+    ],
+    "evidence": "Room 31 inside invisible blades side chamber.",
+    "actor_hash": "16933078188088206331",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Shadow Temple GS Near Ship": {
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "position": [
+      104.61121368408203,
+      52.01121520996094,
+      -39.78573989868164
+    ],
+    "evidence": "Room 17 by scarecrow marker at ship.",
+    "actor_hash": "8823884712433934372",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Water Temple GS River": {
+    "map": "Banc/WaterTemple/WaterTemple_Static.bcett.byml.zs",
+    "map_sha256": "5a7717cb6658ce61a89888f1bb2d69880bfef2d455c86b57a14ba5314de18d53",
+    "position": [
+      -54.54180145263672,
+      114.00733947753906,
+      -59.25239944458008
+    ],
+    "evidence": "Whirlpool and river channel in room 21.",
+    "actor_hash": "15506432733081566465",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Market Guard House Child Pot 1": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      11.023983001708984,
+      102.10102844238281,
+      53.62997817993164
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "17061969935310382029",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 2": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      13.229972839355469,
+      102.09561157226562,
+      53.67184066772461
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "17272623210701397911",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 3": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      12.096304893493652,
+      102.10102844238281,
+      53.741912841796875
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "6305438045388642560",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 4": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      14.326619148254395,
+      102.10102844238281,
+      53.874671936035156
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "6294925652555242451",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 5": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      11.3821439743042,
+      102.10102844238281,
+      54.53874588012695
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "4262167623178799478",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 6": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      12.507325172424316,
+      102.10102844238281,
+      54.59043502807617
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "13260935631141400078",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 7": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      13.591546058654785,
+      102.10102844238281,
+      54.8923454284668
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "9161085961847838380",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 8": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      12.106549263000488,
+      102.10102844238281,
+      57.5951042175293
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "16216886893185262461",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 9": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      14.039899826049805,
+      102.09561157226562,
+      57.645572662353516
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "355724575355865248",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 10": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      11.17293643951416,
+      102.10102844238281,
+      57.712764739990234
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "10233336340851937748",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 11": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      15.2120361328125,
+      102.10102844238281,
+      57.782711029052734
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "8921752458646988665",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 12": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      13.204188346862793,
+      102.10102844238281,
+      57.84368896484375
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "12239117590972833691",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 13": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      14.5232515335083,
+      102.10102844238281,
+      58.34442901611328
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "17337660928398648347",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 14": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      12.52661418914795,
+      102.10102844238281,
+      58.38307571411133
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "4541346301504764442",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 15": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      9.74199390411377,
+      102.10102844238281,
+      58.436378479003906
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "2503132981930328096",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 16": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      10.752480506896973,
+      102.10102844238281,
+      58.52866744995117
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "3102293137454811300",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 17": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      8.711278915405273,
+      102.10102844238281,
+      58.60484313964844
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "13975641145686964401",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 18": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      15.275647163391113,
+      102.09561157226562,
+      58.634368896484375
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "12582583935041109669",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 19": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      13.77116870880127,
+      102.10102844238281,
+      58.8185920715332
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "6159178651520699084",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 20": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      11.587430953979492,
+      102.10102844238281,
+      58.99981689453125
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "14307285627541295517",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 21": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      14.637131690979004,
+      102.10102844238281,
+      59.198204040527344
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "3844892122736768995",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 22": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      12.645185470581055,
+      102.10102844238281,
+      59.227577209472656
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "16832099878838036087",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 23": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      10.180228233337402,
+      102.10102844238281,
+      59.29072952270508
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "16805024386575467769",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 24": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      8.061247825622559,
+      102.10102844238281,
+      59.32097625732422
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "15640208633097747924",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 25": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      15.837613105773926,
+      102.09561157226562,
+      59.362403869628906
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "9625992517764898163",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 26": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      9.136940956115723,
+      102.10102844238281,
+      59.424861907958984
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "14513580006326949285",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 27": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      8.031818389892578,
+      102.61771392822266,
+      60.78099822998047
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "15645888800487826584",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 28": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      8.834717750549316,
+      102.61772155761719,
+      60.78099822998047
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "1546412329969349153",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 29": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      9.726844787597656,
+      102.61772155761719,
+      60.78099822998047
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "5831980957101408041",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 30": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      13.22468090057373,
+      102.6176986694336,
+      60.78099822998047
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "209505766503989880",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 31": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      12.235204696655273,
+      102.61770629882812,
+      60.781490325927734
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "13550170368761162591",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 32": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      11.88626480102539,
+      102.8719711303711,
+      61.4902458190918
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "2026157113981043805",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 33": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      12.654492378234863,
+      102.87196350097656,
+      61.4902458190918
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "4349592517917306866",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 34": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      13.411398887634277,
+      102.87195587158203,
+      61.4902458190918
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "1966095333205719145",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 35": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      15.652547836303711,
+      102.8719253540039,
+      61.82807540893555
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "7228035372353946866",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 36": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      16.442703247070312,
+      102.87191772460938,
+      61.82807540893555
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "160045946964554702",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 37": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      17.232860565185547,
+      102.87190246582031,
+      61.82807540893555
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "2165030477346767192",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 38": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      9.574009895324707,
+      102.87197875976562,
+      61.998538970947266
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "2912260394483772772",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 39": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      8.19133186340332,
+      102.87198638916016,
+      61.999000549316406
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "7250344944862033169",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 40": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      8.876710891723633,
+      102.87198638916016,
+      61.999000549316406
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "12533087173674017391",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 41": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      12.320418357849121,
+      102.87195587158203,
+      62.26475143432617
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "13196856183265505423",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 42": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      13.194611549377441,
+      102.87194061279297,
+      62.26475143432617
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "17261237591139782514",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 43": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      14.483643531799316,
+      104.99407958984375,
+      62.39249801635742
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "9431172931320301236",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Child Pot 44": {
+    "map": "Banc/Market/Market_Child_Static.bcett.byml.zs",
+    "map_sha256": "f65ae5a2baf3cb4f09f831d8b9131ea592f81aaf00cc88247e75057e7dd4c681",
+    "position": [
+      10.984240531921387,
+      104.99407958984375,
+      62.392730712890625
+    ],
+    "evidence": "Market, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "15903102006731147891",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Wasteland Near GS Pot 1": {
+    "map": "Banc/HountedWasteland/HountedWasteland_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "5bfc542c44a344750bd0a69466db4a68fd45c02e5ef2e1e08e3c3623e70245ad",
+    "position": [
+      11.431952476501465,
+      86.87168884277344,
+      -99.08240509033203
+    ],
+    "evidence": "HountedWasteland, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "2709540841225524749",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_05",
+    "presence": null,
+    "source_pack_sha256": "cc11fd7b9c6cc934f9bdcd94ee3890a92e0020d7ed3f66952ed6a5d6a11d6c45",
+    "variants": [
+      {
+        "map": "Banc/HountedWasteland/HountedWasteland_Child_Dynamic.bcett.byml.zs",
+        "map_sha256": "4d111e16eb08ccfd3f11470cecbd4f2fbbbb50199f5cb2180bbf1350b159efe9",
+        "actor_hash": "7610536230682784975",
+        "presence": null
+      }
+    ]
+  },
+  "Wasteland Near GS Pot 2": {
+    "map": "Banc/HountedWasteland/HountedWasteland_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "5bfc542c44a344750bd0a69466db4a68fd45c02e5ef2e1e08e3c3623e70245ad",
+    "position": [
+      20.573841094970703,
+      86.87168884277344,
+      -98.92819213867188
+    ],
+    "evidence": "HountedWasteland, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "5947730631239458151",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_05",
+    "presence": null,
+    "source_pack_sha256": "cc11fd7b9c6cc934f9bdcd94ee3890a92e0020d7ed3f66952ed6a5d6a11d6c45",
+    "variants": [
+      {
+        "map": "Banc/HountedWasteland/HountedWasteland_Child_Dynamic.bcett.byml.zs",
+        "map_sha256": "4d111e16eb08ccfd3f11470cecbd4f2fbbbb50199f5cb2180bbf1350b159efe9",
+        "actor_hash": "2769366735314972197",
+        "presence": null
+      }
+    ]
+  },
+  "Wasteland Near GS Pot 3": {
+    "map": "Banc/HountedWasteland/HountedWasteland_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "5bfc542c44a344750bd0a69466db4a68fd45c02e5ef2e1e08e3c3623e70245ad",
+    "position": [
+      11.491164207458496,
+      86.87168884277344,
+      -97.82896423339844
+    ],
+    "evidence": "HountedWasteland, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "5411720365708262050",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_05",
+    "presence": null,
+    "source_pack_sha256": "cc11fd7b9c6cc934f9bdcd94ee3890a92e0020d7ed3f66952ed6a5d6a11d6c45",
+    "variants": [
+      {
+        "map": "Banc/HountedWasteland/HountedWasteland_Child_Dynamic.bcett.byml.zs",
+        "map_sha256": "4d111e16eb08ccfd3f11470cecbd4f2fbbbb50199f5cb2180bbf1350b159efe9",
+        "actor_hash": "4476280516446896621",
+        "presence": null
+      }
+    ]
+  },
+  "Wasteland Near GS Pot 4": {
+    "map": "Banc/HountedWasteland/HountedWasteland_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "5bfc542c44a344750bd0a69466db4a68fd45c02e5ef2e1e08e3c3623e70245ad",
+    "position": [
+      20.643356323242188,
+      86.87168884277344,
+      -97.82896423339844
+    ],
+    "evidence": "HountedWasteland, room(s) [None]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "14313291033423603590",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_05",
+    "presence": null,
+    "source_pack_sha256": "cc11fd7b9c6cc934f9bdcd94ee3890a92e0020d7ed3f66952ed6a5d6a11d6c45",
+    "variants": [
+      {
+        "map": "Banc/HountedWasteland/HountedWasteland_Child_Dynamic.bcett.byml.zs",
+        "map_sha256": "4d111e16eb08ccfd3f11470cecbd4f2fbbbb50199f5cb2180bbf1350b159efe9",
+        "actor_hash": "15199213860662802000",
+        "presence": null
+      }
+    ]
+  },
+  "Forest Temple Lobby Pot 1": {
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "position": [
+      -16.418304443359375,
+      101.75001525878906,
+      13.193658828735352
+    ],
+    "evidence": "ForestTemple, room(s) [2]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "139743615625578751",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_02",
+    "presence": null,
+    "source_pack_sha256": "6901257979856cce45c6b57d6ee082876add6af05c8fda0ecc1357112687f371"
+  },
+  "Forest Temple Lobby Pot 2": {
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "position": [
+      16.377273559570312,
+      101.75031280517578,
+      13.358048439025879
+    ],
+    "evidence": "ForestTemple, room(s) [2]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "16258156194217221025",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_02",
+    "presence": null,
+    "source_pack_sha256": "6901257979856cce45c6b57d6ee082876add6af05c8fda0ecc1357112687f371"
+  },
+  "Forest Temple Lobby Pot 3": {
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "position": [
+      -14.918246269226074,
+      101.75001525878906,
+      14.693658828735352
+    ],
+    "evidence": "ForestTemple, room(s) [2]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "9600596241209359414",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_02",
+    "presence": null,
+    "source_pack_sha256": "6901257979856cce45c6b57d6ee082876add6af05c8fda0ecc1357112687f371"
+  },
+  "Forest Temple Lobby Pot 4": {
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "position": [
+      14.877510070800781,
+      101.75001525878906,
+      14.86152458190918
+    ],
+    "evidence": "ForestTemple, room(s) [2]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "12190827011300834192",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_02",
+    "presence": null,
+    "source_pack_sha256": "6901257979856cce45c6b57d6ee082876add6af05c8fda0ecc1357112687f371"
+  },
+  "Forest Temple Lobby Pot 5": {
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "position": [
+      -13.418304443359375,
+      101.75001525878906,
+      16.193681716918945
+    ],
+    "evidence": "ForestTemple, room(s) [2]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "8229370832781285891",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_02",
+    "presence": null,
+    "source_pack_sha256": "6901257979856cce45c6b57d6ee082876add6af05c8fda0ecc1357112687f371"
+  },
+  "Forest Temple Lobby Pot 6": {
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "position": [
+      13.377510070800781,
+      101.75001525878906,
+      16.36152458190918
+    ],
+    "evidence": "ForestTemple, room(s) [2]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "16714728970292620430",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_02",
+    "presence": null,
+    "source_pack_sha256": "6901257979856cce45c6b57d6ee082876add6af05c8fda0ecc1357112687f371"
+  },
+  "Forest Temple Lower Stalfos Pot 1": {
+    "map": "Banc/ForestTemple/ForestTemple_Dynamic.bcett.byml.zs",
+    "map_sha256": "3aff3a9d7900cba51cd2a1778340afe947b1c00f1743922e688caede6d34a4f6",
+    "position": [
+      2.524533271789551,
+      105.50001525878906,
+      -63.49732208251953
+    ],
+    "evidence": "ForestTemple, room(s) [4]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "2723241463527082223",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_02",
+    "presence": null,
+    "source_pack_sha256": "6901257979856cce45c6b57d6ee082876add6af05c8fda0ecc1357112687f371"
+  },
+  "Forest Temple Lower Stalfos Pot 2": {
+    "map": "Banc/ForestTemple/ForestTemple_Dynamic.bcett.byml.zs",
+    "map_sha256": "3aff3a9d7900cba51cd2a1778340afe947b1c00f1743922e688caede6d34a4f6",
+    "position": [
+      -2.4828102588653564,
+      105.50001525878906,
+      -63.489402770996094
+    ],
+    "evidence": "ForestTemple, room(s) [4]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "8740962919121236974",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_02",
+    "presence": null,
+    "source_pack_sha256": "6901257979856cce45c6b57d6ee082876add6af05c8fda0ecc1357112687f371"
+  },
+  "Forest Temple Blue Poe Pot 1": {
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "position": [
+      20.189346313476562,
+      114.52931213378906,
+      -67.6994857788086
+    ],
+    "evidence": "ForestTemple, room(s) [18]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "14344239269960841819",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_02",
+    "presence": null,
+    "source_pack_sha256": "6901257979856cce45c6b57d6ee082876add6af05c8fda0ecc1357112687f371"
+  },
+  "Forest Temple Blue Poe Pot 2": {
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "position": [
+      22.189346313476562,
+      114.52931213378906,
+      -67.6994857788086
+    ],
+    "evidence": "ForestTemple, room(s) [18]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "12084337161955511012",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_02",
+    "presence": null,
+    "source_pack_sha256": "6901257979856cce45c6b57d6ee082876add6af05c8fda0ecc1357112687f371"
+  },
+  "Forest Temple Blue Poe Pot 3": {
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "position": [
+      24.121265411376953,
+      114.52931213378906,
+      -67.6994857788086
+    ],
+    "evidence": "ForestTemple, room(s) [18]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "4243968346728704417",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_02",
+    "presence": null,
+    "source_pack_sha256": "6901257979856cce45c6b57d6ee082876add6af05c8fda0ecc1357112687f371"
+  },
+  "Forest Temple Frozen Eye Pot 1": {
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "position": [
+      57.51213073730469,
+      123.59962463378906,
+      14.912457466125488
+    ],
+    "evidence": "ForestTemple, room(s) [23]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "14386060266040640728",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_02",
+    "presence": null,
+    "source_pack_sha256": "6901257979856cce45c6b57d6ee082876add6af05c8fda0ecc1357112687f371"
+  },
+  "Forest Temple Frozen Eye Pot 2": {
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "position": [
+      55.49132537841797,
+      123.59962463378906,
+      14.966967582702637
+    ],
+    "evidence": "ForestTemple, room(s) [23]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "10045766070541814618",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_02",
+    "presence": null,
+    "source_pack_sha256": "6901257979856cce45c6b57d6ee082876add6af05c8fda0ecc1357112687f371"
+  },
+  "Forest Temple Green Poe Pot 1": {
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "position": [
+      45.75047302246094,
+      104.90040588378906,
+      -3.5994832515716553
+    ],
+    "evidence": "ForestTemple, room(s) [25]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "16313270500968203353",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_02",
+    "presence": null,
+    "source_pack_sha256": "6901257979856cce45c6b57d6ee082876add6af05c8fda0ecc1357112687f371"
+  },
+  "Forest Temple Green Poe Pot 2": {
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "position": [
+      45.75047302246094,
+      104.90040588378906,
+      -2.0994832515716553
+    ],
+    "evidence": "ForestTemple, room(s) [25]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "204034068196251074",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_02",
+    "presence": null,
+    "source_pack_sha256": "6901257979856cce45c6b57d6ee082876add6af05c8fda0ecc1357112687f371"
+  },
+  "Fire Temple Near Boss Pot 1": {
+    "map": "Banc/FireTemple/FireTemple_Static.bcett.byml.zs",
+    "map_sha256": "8f5597d740e41551105e0ff9a22f405ce0f74268d170aa6acec4dee46d533983",
+    "position": [
+      -28.065156936645508,
+      110.0,
+      -19.292659759521484
+    ],
+    "evidence": "FireTemple, room(s) [2]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "15304985273997957319",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_03",
+    "presence": null,
+    "source_pack_sha256": "f9273a16d3b2cad4898ae6b2283237c79c73dd0c217217f76dabc9e7e6ff589e"
+  },
+  "Fire Temple Near Boss Pot 2": {
+    "map": "Banc/FireTemple/FireTemple_Static.bcett.byml.zs",
+    "map_sha256": "8f5597d740e41551105e0ff9a22f405ce0f74268d170aa6acec4dee46d533983",
+    "position": [
+      -26.870899200439453,
+      110.0,
+      -19.292438507080078
+    ],
+    "evidence": "FireTemple, room(s) [2]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "4888253376140319316",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_03",
+    "presence": null,
+    "source_pack_sha256": "f9273a16d3b2cad4898ae6b2283237c79c73dd0c217217f76dabc9e7e6ff589e"
+  },
+  "Fire Temple Near Boss Pot 3": {
+    "map": "Banc/FireTemple/FireTemple_Static.bcett.byml.zs",
+    "map_sha256": "8f5597d740e41551105e0ff9a22f405ce0f74268d170aa6acec4dee46d533983",
+    "position": [
+      -28.065156936645508,
+      110.0,
+      -18.085721969604492
+    ],
+    "evidence": "FireTemple, room(s) [2]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "5818975214008540983",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_03",
+    "presence": null,
+    "source_pack_sha256": "f9273a16d3b2cad4898ae6b2283237c79c73dd0c217217f76dabc9e7e6ff589e"
+  },
+  "Fire Temple Near Boss Pot 4": {
+    "map": "Banc/FireTemple/FireTemple_Static.bcett.byml.zs",
+    "map_sha256": "8f5597d740e41551105e0ff9a22f405ce0f74268d170aa6acec4dee46d533983",
+    "position": [
+      -26.870899200439453,
+      110.0,
+      -18.085721969604492
+    ],
+    "evidence": "FireTemple, room(s) [2]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "15267562180962122590",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_03",
+    "presence": null,
+    "source_pack_sha256": "f9273a16d3b2cad4898ae6b2283237c79c73dd0c217217f76dabc9e7e6ff589e"
+  },
+  "Shadow Temple After Wind Pot 1": {
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "position": [
+      107.4402847290039,
+      52.04104995727539,
+      -9.519576072692871
+    ],
+    "evidence": "ShadowTemple, room(s) [16]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "9711710493526840537",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_07",
+    "presence": null,
+    "source_pack_sha256": "2834e4861ae149a2811010ba544cec159052a390eaec59e16a7c7e8251d50be0"
+  },
+  "Shadow Temple After Wind Pot 2": {
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "position": [
+      111.97566986083984,
+      52.04104232788086,
+      -9.499143600463867
+    ],
+    "evidence": "ShadowTemple, room(s) [16]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "5186468140174045596",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_07",
+    "presence": null,
+    "source_pack_sha256": "2834e4861ae149a2811010ba544cec159052a390eaec59e16a7c7e8251d50be0"
+  },
+  "Shadow Temple Falling Spikes Pot 1": {
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "position": [
+      18.477758407592773,
+      56.40001678466797,
+      84.13585662841797
+    ],
+    "evidence": "ShadowTemple, room(s) [11]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "10246279987220488515",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_07",
+    "presence": null,
+    "source_pack_sha256": "2834e4861ae149a2811010ba544cec159052a390eaec59e16a7c7e8251d50be0"
+  },
+  "Shadow Temple Falling Spikes Pot 2": {
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "position": [
+      22.837379455566406,
+      56.40001678466797,
+      84.13585662841797
+    ],
+    "evidence": "ShadowTemple, room(s) [11]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "599553213768790720",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_07",
+    "presence": null,
+    "source_pack_sha256": "2834e4861ae149a2811010ba544cec159052a390eaec59e16a7c7e8251d50be0"
+  },
+  "Shadow Temple Falling Spikes Pot 3": {
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "position": [
+      -1.8101794719696045,
+      62.90001678466797,
+      96.91071319580078
+    ],
+    "evidence": "ShadowTemple, room(s) [11]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "15223760367968746914",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_07",
+    "presence": null,
+    "source_pack_sha256": "2834e4861ae149a2811010ba544cec159052a390eaec59e16a7c7e8251d50be0"
+  },
+  "Shadow Temple Falling Spikes Pot 4": {
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "position": [
+      -1.7993457317352295,
+      62.90001678466797,
+      100.40071868896484
+    ],
+    "evidence": "ShadowTemple, room(s) [11]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "15785610174252975907",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_07",
+    "presence": null,
+    "source_pack_sha256": "2834e4861ae149a2811010ba544cec159052a390eaec59e16a7c7e8251d50be0"
+  },
+  "Jabu Jabus Belly Barinade Pot 1": {
+    "map": "Banc/InsideJabuJabuBelly/InsideJabuJabuBelly_Static.bcett.byml.zs",
+    "map_sha256": "928ceebe15ce54014ce52600fc809b9e16ee0ad61922723542d5dee62879165a",
+    "position": [
+      49.0333366394043,
+      102.00025177001953,
+      -127.37450408935547
+    ],
+    "evidence": "InsideJabuJabuBelly, room(s) [15]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "4451366174329825617",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_04",
+    "presence": null,
+    "source_pack_sha256": "bbd646122a3592f33514b7573c20cae2e321033df8dc287e578ffcaba32ba7e0"
+  },
+  "Jabu Jabus Belly Barinade Pot 2": {
+    "map": "Banc/InsideJabuJabuBelly/InsideJabuJabuBelly_Static.bcett.byml.zs",
+    "map_sha256": "928ceebe15ce54014ce52600fc809b9e16ee0ad61922723542d5dee62879165a",
+    "position": [
+      33.43033981323242,
+      102.00025177001953,
+      -126.44729614257812
+    ],
+    "evidence": "InsideJabuJabuBelly, room(s) [15]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "13226303525664955816",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_04",
+    "presence": null,
+    "source_pack_sha256": "bbd646122a3592f33514b7573c20cae2e321033df8dc287e578ffcaba32ba7e0"
+  },
+  "Jabu Jabus Belly Barinade Pot 3": {
+    "map": "Banc/InsideJabuJabuBelly/InsideJabuJabuBelly_Static.bcett.byml.zs",
+    "map_sha256": "928ceebe15ce54014ce52600fc809b9e16ee0ad61922723542d5dee62879165a",
+    "position": [
+      58.369781494140625,
+      102.00105285644531,
+      -118.90864562988281
+    ],
+    "evidence": "InsideJabuJabuBelly, room(s) [15]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "8321479553829035058",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_04",
+    "presence": null,
+    "source_pack_sha256": "bbd646122a3592f33514b7573c20cae2e321033df8dc287e578ffcaba32ba7e0"
+  },
+  "Jabu Jabus Belly Barinade Pot 4": {
+    "map": "Banc/InsideJabuJabuBelly/InsideJabuJabuBelly_Static.bcett.byml.zs",
+    "map_sha256": "928ceebe15ce54014ce52600fc809b9e16ee0ad61922723542d5dee62879165a",
+    "position": [
+      26.94680404663086,
+      102.00025177001953,
+      -115.50289154052734
+    ],
+    "evidence": "InsideJabuJabuBelly, room(s) [15]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "7236701055993128778",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_04",
+    "presence": null,
+    "source_pack_sha256": "bbd646122a3592f33514b7573c20cae2e321033df8dc287e578ffcaba32ba7e0"
+  },
+  "Jabu Jabus Belly Barinade Pot 5": {
+    "map": "Banc/InsideJabuJabuBelly/InsideJabuJabuBelly_Static.bcett.byml.zs",
+    "map_sha256": "928ceebe15ce54014ce52600fc809b9e16ee0ad61922723542d5dee62879165a",
+    "position": [
+      25.966941833496094,
+      102.00025177001953,
+      -105.477783203125
+    ],
+    "evidence": "InsideJabuJabuBelly, room(s) [15]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "17008314122241535243",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_04",
+    "presence": null,
+    "source_pack_sha256": "bbd646122a3592f33514b7573c20cae2e321033df8dc287e578ffcaba32ba7e0"
+  },
+  "Jabu Jabus Belly Barinade Pot 6": {
+    "map": "Banc/InsideJabuJabuBelly/InsideJabuJabuBelly_Static.bcett.byml.zs",
+    "map_sha256": "928ceebe15ce54014ce52600fc809b9e16ee0ad61922723542d5dee62879165a",
+    "position": [
+      58.115478515625,
+      102.00025177001953,
+      -103.98945617675781
+    ],
+    "evidence": "InsideJabuJabuBelly, room(s) [15]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "5637390904733861408",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_04",
+    "presence": null,
+    "source_pack_sha256": "bbd646122a3592f33514b7573c20cae2e321033df8dc287e578ffcaba32ba7e0"
+  },
+  "Bottom of the Well Fire Keese Pot 1": {
+    "map": "Banc/BottomOfTheWell/BottomOfTheWell_Static.bcett.byml.zs",
+    "map_sha256": "2e3637b84615460acfcaaabc4be2639e3e0eabc239c81894ec964e3122269670",
+    "position": [
+      22.831727981567383,
+      100.0,
+      -33.530757904052734
+    ],
+    "evidence": "BottomOfTheWell, room(s) [6]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "7569958918344529585",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_08",
+    "presence": null,
+    "source_pack_sha256": "84e3f4462254b28350f77b35a53431105ced3d31f270851f980bea3b75038683"
+  },
+  "Ganon's Castle Forest Trial Pot 1": {
+    "map": "Banc/InsideGanonCastle/InsideGanonCastle_Static.bcett.byml.zs",
+    "map_sha256": "632468a2edcd973a5ac758a98b196bc24b8e1b8e623222e66a204f4e245cf649",
+    "position": [
+      53.50310516357422,
+      102.9000015258789,
+      61.90533447265625
+    ],
+    "evidence": "InsideGanonCastle, room(s) [4]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "16197187735932467308",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Ganon's Castle Forest Trial Pot 2": {
+    "map": "Banc/InsideGanonCastle/InsideGanonCastle_Static.bcett.byml.zs",
+    "map_sha256": "632468a2edcd973a5ac758a98b196bc24b8e1b8e623222e66a204f4e245cf649",
+    "position": [
+      44.25297546386719,
+      102.9000015258789,
+      67.21676635742188
+    ],
+    "evidence": "InsideGanonCastle, room(s) [4]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "14131308900302015809",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Ganon's Castle Spirit Trial Pot 1": {
+    "map": "Banc/InsideGanonCastle/InsideGanonCastle_Static.bcett.byml.zs",
+    "map_sha256": "632468a2edcd973a5ac758a98b196bc24b8e1b8e623222e66a204f4e245cf649",
+    "position": [
+      -42.991539001464844,
+      105.01000213623047,
+      49.15544128417969
+    ],
+    "evidence": "InsideGanonCastle, room(s) [18]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "13127045022912948619",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Ganon's Castle Spirit Trial Pot 2": {
+    "map": "Banc/InsideGanonCastle/InsideGanonCastle_Static.bcett.byml.zs",
+    "map_sha256": "632468a2edcd973a5ac758a98b196bc24b8e1b8e623222e66a204f4e245cf649",
+    "position": [
+      -33.70638656616211,
+      105.01000213623047,
+      54.497066497802734
+    ],
+    "evidence": "InsideGanonCastle, room(s) [18]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "6946222676302551361",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Ganon's Castle Fire Trial Pot 1": {
+    "map": "Banc/InsideGanonCastle/InsideGanonCastle_Static.bcett.byml.zs",
+    "map_sha256": "632468a2edcd973a5ac758a98b196bc24b8e1b8e623222e66a204f4e245cf649",
+    "position": [
+      -48.538700103759766,
+      103.97999572753906,
+      -107.74525451660156
+    ],
+    "evidence": "InsideGanonCastle, room(s) [11]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "12505442962093959743",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Ganon's Castle Fire Trial Pot 2": {
+    "map": "Banc/InsideGanonCastle/InsideGanonCastle_Static.bcett.byml.zs",
+    "map_sha256": "632468a2edcd973a5ac758a98b196bc24b8e1b8e623222e66a204f4e245cf649",
+    "position": [
+      -57.825557708740234,
+      103.97999572753906,
+      -102.3986587524414
+    ],
+    "evidence": "InsideGanonCastle, room(s) [11]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "17654863825837636295",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Ganon's Castle Light Trial Boulder Pot 1": {
+    "map": "Banc/InsideGanonCastle/InsideGanonCastle_Static.bcett.byml.zs",
+    "map_sha256": "632468a2edcd973a5ac758a98b196bc24b8e1b8e623222e66a204f4e245cf649",
+    "position": [
+      -65.61691284179688,
+      99.74534606933594,
+      -21.031864166259766
+    ],
+    "evidence": "InsideGanonCastle, room(s) [14]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "5049143857891510188",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Dodongos Cavern Staircase Pot 1": {
+    "map": "Banc/DodongoCavern/DodongoCavern_Static.bcett.byml.zs",
+    "map_sha256": "065236f83e80f9b1a761a467df377c2e2e059a0ac5976229aa4206cb5dc4968d",
+    "position": [
+      -40.30351257324219,
+      110.59390258789062,
+      -57.6039924621582
+    ],
+    "evidence": "DodongoCavern, room(s) [10]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "1786052373103713076",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_03",
+    "presence": null,
+    "source_pack_sha256": "f9273a16d3b2cad4898ae6b2283237c79c73dd0c217217f76dabc9e7e6ff589e"
+  },
+  "Dodongos Cavern Staircase Pot 2": {
+    "map": "Banc/DodongoCavern/DodongoCavern_Static.bcett.byml.zs",
+    "map_sha256": "065236f83e80f9b1a761a467df377c2e2e059a0ac5976229aa4206cb5dc4968d",
+    "position": [
+      -41.80351257324219,
+      110.4930419921875,
+      -57.60398864746094
+    ],
+    "evidence": "DodongoCavern, room(s) [10]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "9597464827066038162",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_03",
+    "presence": null,
+    "source_pack_sha256": "f9273a16d3b2cad4898ae6b2283237c79c73dd0c217217f76dabc9e7e6ff589e"
+  },
+  "Dodongos Cavern Staircase Pot 3": {
+    "map": "Banc/DodongoCavern/DodongoCavern_Static.bcett.byml.zs",
+    "map_sha256": "065236f83e80f9b1a761a467df377c2e2e059a0ac5976229aa4206cb5dc4968d",
+    "position": [
+      -57.954002380371094,
+      110.49163818359375,
+      -57.3849983215332
+    ],
+    "evidence": "DodongoCavern, room(s) [10]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "1095569754766380995",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_03",
+    "presence": null,
+    "source_pack_sha256": "f9273a16d3b2cad4898ae6b2283237c79c73dd0c217217f76dabc9e7e6ff589e"
+  },
+  "Dodongos Cavern Staircase Pot 4": {
+    "map": "Banc/DodongoCavern/DodongoCavern_Static.bcett.byml.zs",
+    "map_sha256": "065236f83e80f9b1a761a467df377c2e2e059a0ac5976229aa4206cb5dc4968d",
+    "position": [
+      -56.454002380371094,
+      110.51979064941406,
+      -57.3849983215332
+    ],
+    "evidence": "DodongoCavern, room(s) [10]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "12200381569168299500",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_03",
+    "presence": null,
+    "source_pack_sha256": "f9273a16d3b2cad4898ae6b2283237c79c73dd0c217217f76dabc9e7e6ff589e"
+  },
+  "Dodongos Cavern Double Eye Pot 1": {
+    "map": "Banc/DodongoCavern/DodongoCavern_Dynamic.bcett.byml.zs",
+    "map_sha256": "ee20f93a2627632d20253c1374c1450ade81520175dee914acd8de772b2f0462",
+    "position": [
+      81.38367462158203,
+      115.27278900146484,
+      -26.06326675415039
+    ],
+    "evidence": "DodongoCavern, room(s) [17]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "3215221221211819661",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_03",
+    "presence": null,
+    "source_pack_sha256": "f9273a16d3b2cad4898ae6b2283237c79c73dd0c217217f76dabc9e7e6ff589e"
+  },
+  "Dodongos Cavern Double Eye Pot 2": {
+    "map": "Banc/DodongoCavern/DodongoCavern_Dynamic.bcett.byml.zs",
+    "map_sha256": "ee20f93a2627632d20253c1374c1450ade81520175dee914acd8de772b2f0462",
+    "position": [
+      78.2959976196289,
+      113.7750015258789,
+      -19.385005950927734
+    ],
+    "evidence": "DodongoCavern, room(s) [17]; numbered within this access group by native Z, X, Y coordinates.",
+    "actor_hash": "8997212367184665421",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_03",
+    "presence": null,
+    "source_pack_sha256": "f9273a16d3b2cad4898ae6b2283237c79c73dd0c217217f76dabc9e7e6ff589e"
+  },
+  "Jabu Jabus Belly GS Water Switch Room": {
+    "map": "Banc/InsideJabuJabuBelly/InsideJabuJabuBelly_Static.bcett.byml.zs",
+    "map_sha256": "928ceebe15ce54014ce52600fc809b9e16ee0ad61922723542d5dee62879165a",
+    "position": [
+      38.288944244384766,
+      106.12387084960938,
+      -49.08511734008789
+    ],
+    "evidence": "SwitchHit and ivy in water puzzle room 5.",
+    "actor_hash": "15983944335296207002",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Jabu Jabus Belly GS Lobby Basement Lower": {
+    "map": "Banc/InsideJabuJabuBelly/InsideJabuJabuBelly_Static.bcett.byml.zs",
+    "map_sha256": "928ceebe15ce54014ce52600fc809b9e16ee0ad61922723542d5dee62879165a",
+    "position": [
+      -2.2131662368774414,
+      88.40897369384766,
+      -94.95555114746094
+    ],
+    "evidence": "Lower of the two wall skulls in the lobby shaft, y=87.7.",
+    "actor_hash": "13852835165271311030",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Jabu Jabus Belly GS Lobby Basement Upper": {
+    "map": "Banc/InsideJabuJabuBelly/InsideJabuJabuBelly_Static.bcett.byml.zs",
+    "map_sha256": "928ceebe15ce54014ce52600fc809b9e16ee0ad61922723542d5dee62879165a",
+    "position": [
+      -15.361268043518066,
+      90.3413314819336,
+      -82.93287658691406
+    ],
+    "evidence": "Upper of the two wall skulls in the lobby shaft, y=90.",
+    "actor_hash": "11283202900158580106",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Jabu Jabus Belly GS Near Boss": {
+    "map": "Banc/InsideJabuJabuBelly/InsideJabuJabuBelly_Static.bcett.byml.zs",
+    "map_sha256": "928ceebe15ce54014ce52600fc809b9e16ee0ad61922723542d5dee62879165a",
+    "position": [
+      17.372461318969727,
+      81.71894836425781,
+      -59.27528762817383
+    ],
+    "evidence": "Last room before Barinade, room 14.",
+    "actor_hash": "11513774157335944149",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "ZR GS Near Raised Grottos": {
+    "map": "Banc/ZoraRiver/ZoraRiver_Adult_Static.bcett.byml.zs",
+    "map_sha256": "d23b82c4c8d96e013e819ead48aa6e2b8c1b6b68ab3271dec7b4d023e89b910f",
+    "position": [
+      -35.0,
+      118.75,
+      12.50000286102295
+    ],
+    "evidence": "Adult high western plateau by the raised grotto area.",
+    "actor_hash": "10917372215719266172",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "ZR GS Above Bridge": {
+    "map": "Banc/ZoraRiver/ZoraRiver_Adult_Static.bcett.byml.zs",
+    "map_sha256": "d23b82c4c8d96e013e819ead48aa6e2b8c1b6b68ab3271dec7b4d023e89b910f",
+    "position": [
+      76.28485107421875,
+      126.80093383789062,
+      -46.406898498535156
+    ],
+    "evidence": "Adult skull above the eastern bridge leading to the waterfall.",
+    "actor_hash": "9450239379321634455",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "ZR GS Ladder": {
+    "map": "Banc/ZoraRiver/ZoraRiver_Child_Static.bcett.byml.zs",
+    "map_sha256": "24bdf351f32df8218f62d317b3889d091c5e665973e18105703f86b14e663251",
+    "position": [
+      112.59999084472656,
+      111.80000305175781,
+      -48.800010681152344
+    ],
+    "evidence": "Child climb below the waterfall, at water level east of the adult bridge.",
+    "actor_hash": "8695975724114049706",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Water Temple GS Behind Gate": {
+    "map": "Banc/WaterTemple/WaterTemple_Static.bcett.byml.zs",
+    "map_sha256": "5a7717cb6658ce61a89888f1bb2d69880bfef2d455c86b57a14ba5314de18d53",
+    "position": [
+      1.3956254720687866,
+      95.15240478515625,
+      0.5450186729431152
+    ],
+    "evidence": "Southern lower route enclosed by metal lattice.",
+    "actor_hash": "16157272130665282352",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Water Temple GS Central Pillar": {
+    "map": "Banc/WaterTemple/WaterTemple_Static.bcett.byml.zs",
+    "map_sha256": "5a7717cb6658ce61a89888f1bb2d69880bfef2d455c86b57a14ba5314de18d53",
+    "position": [
+      -1.1885554790496826,
+      125.95437622070312,
+      -7.896000385284424
+    ],
+    "evidence": "Top of the central tower, by tall water platform on upper storey.",
+    "actor_hash": "11571778270592589517",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Water Temple GS Near Boss Key Chest": {
+    "map": "Banc/WaterTemple/WaterTemple_Static.bcett.byml.zs",
+    "map_sha256": "5a7717cb6658ce61a89888f1bb2d69880bfef2d455c86b57a14ba5314de18d53",
+    "position": [
+      18.645626068115234,
+      107.5,
+      -65.66000366210938
+    ],
+    "evidence": "Rolling boulder and waterfall on the route to the boss key.",
+    "actor_hash": "186694424287048567",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "DMC Volcano Freestanding PoH": {
+    "map": "Banc/DeathMountainCrater/DeathMountainCrater_Adult_Static.bcett.byml.zs",
+    "map_sha256": "310437b395bc28eb8dc4254b308a2bfcde4543c7d7d42e67be18fcb4d4532627",
+    "position": [
+      -17.500003814697266,
+      127.15058135986328,
+      3.9499969482421875
+    ],
+    "evidence": "HeartPieceAnchor on the summit of the inner crater spire.",
+    "actor_hash": "744856631664786545",
+    "category": "freestanding",
+    "actor_type": "Obj_Heart_Piece",
+    "presence": null,
+    "variants": [
+      {
+        "map": "Banc/DeathMountainCrater/DeathMountainCrater_Child_Static.bcett.byml.zs",
+        "map_sha256": "ca2887720260eaed0cda91debfd415c3ce47f6ad0450f138999ef06d71716a94",
+        "presence": null
+      }
+    ]
+  },
+  "DMC Wall Freestanding PoH": {
+    "map": "Banc/DeathMountainCrater/DeathMountainCrater_Adult_Static.bcett.byml.zs",
+    "map_sha256": "310437b395bc28eb8dc4254b308a2bfcde4543c7d7d42e67be18fcb4d4532627",
+    "position": [
+      -0.5,
+      116.77326965332031,
+      32.34000015258789
+    ],
+    "evidence": "HeartPieceAnchor in the cliff below the Mountain Trail entrance, independent of the upper spire.",
+    "actor_hash": "10331043360028932045",
+    "category": "freestanding",
+    "actor_type": "Obj_Heart_Piece",
+    "presence": null,
+    "variants": [
+      {
+        "map": "Banc/DeathMountainCrater/DeathMountainCrater_Child_Static.bcett.byml.zs",
+        "map_sha256": "ca2887720260eaed0cda91debfd415c3ce47f6ad0450f138999ef06d71716a94",
+        "presence": null
+      }
+    ]
+  },
+  "GV Waterfall Freestanding PoH": {
+    "map": "Banc/GerudoValley/GerudoValley_Adult_Static.bcett.byml.zs",
+    "map_sha256": "3047d59421c110c67c3eaf231849b0f1611722e5415e0bda60dde04817dc01c3",
+    "position": [
+      4.853181838989258,
+      59.16404342651367,
+      -78.1605224609375
+    ],
+    "evidence": "HeartPieceAnchor references the valley-specific pickup below the north falls.",
+    "actor_hash": "16129198288828948135",
+    "category": "freestanding",
+    "actor_type": "Obj_GerudoValley_Heart_Piece",
+    "presence": null,
+    "variants": [
+      {
+        "map": "Banc/GerudoValley/GerudoValley_Child_Static.bcett.byml.zs",
+        "map_sha256": "53fc67daf666fe67876c06ec3b2f54a3f28d4319b87400b6092fd3b42a07a7e4",
+        "presence": null
+      }
+    ]
+  },
+  "LH Underwater Item": {
+    "map": "Banc/HyruleField/HyruleField_Child_Static.bcett.byml.zs",
+    "map_sha256": "2d558121dae8ca748be32878bbcbbd116248e3b6da2cee21f975c37f99499233",
+    "position": [
+      -151.62200927734375,
+      124.96830749511719,
+      461.03857421875
+    ],
+    "evidence": "Only child underwater bottle-letter actor, in the Lake Hylia part of HyruleField.",
+    "actor_hash": "474136620438465634",
+    "category": "freestanding",
+    "actor_type": "Obj_Bottle_Letter",
+    "presence": null
+  },
+  "Bottom of the Well Freestanding Key": {
+    "map": "Banc/BottomOfTheWell/BottomOfTheWell_Static.bcett.byml.zs",
+    "map_sha256": "2e3637b84615460acfcaaabc4be2639e3e0eabc239c81894ec964e3122269670",
+    "position": [
+      -62.33296203613281,
+      100.88990020751953,
+      -18.492664337158203
+    ],
+    "evidence": "Loose generic dungeon key in well room 3.",
+    "actor_hash": "17649154319341333603",
+    "category": "freestanding",
+    "actor_type": "Obj_Dungeon_SmallKey",
+    "presence": null
+  },
+  "Shadow Temple Freestanding Key": {
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "position": [
+      28.1456298828125,
+      52.867855072021484,
+      33.069305419921875
+    ],
+    "evidence": "Loose dungeon key in room 13.",
+    "actor_hash": "12562389953863361839",
+    "category": "freestanding",
+    "actor_type": "Obj_Dungeon_SmallKey",
+    "presence": null
+  },
+  "Forest Temple GS Raised Island Courtyard": {
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "position": [
+      44.2745246887207,
+      112.06562042236328,
+      -38.244903564453125
+    ],
+    "evidence": "East courtyard room 14, Pierre and island above well.",
+    "actor_hash": "2014780391754316762",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Forest Temple GS Level Island Courtyard": {
+    "map": "Banc/ForestTemple/ForestTemple_Static.bcett.byml.zs",
+    "map_sha256": "1e06d53ecbc9739b2ce93fe4bb37256a2faf3fddb126233805e099e780e552ef",
+    "position": [
+      -38.06084442138672,
+      112.85747528076172,
+      -4.375627517700195
+    ],
+    "evidence": "West courtyard room 12 opposite the raised eastern island.",
+    "actor_hash": "10970805784153267902",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Bottom of the Well GS Like Like Cage": {
+    "map": "Banc/BottomOfTheWell/BottomOfTheWell_Static.bcett.byml.zs",
+    "map_sha256": "2e3637b84615460acfcaaabc4be2639e3e0eabc239c81894ec964e3122269670",
+    "position": [
+      31.99060821533203,
+      104.80044555664062,
+      -14.920162200927734
+    ],
+    "evidence": "Room 7 with the native Like Like inside the cage.",
+    "actor_hash": "3889761319471426870",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Bottom of the Well GS West Inner Room": {
+    "map": "Banc/BottomOfTheWell/BottomOfTheWell_Static.bcett.byml.zs",
+    "map_sha256": "2e3637b84615460acfcaaabc4be2639e3e0eabc239c81894ec964e3122269670",
+    "position": [
+      -8.221013069152832,
+      103.80000305175781,
+      -31.854373931884766
+    ],
+    "evidence": "Western of the two inner chambers, X -8.",
+    "actor_hash": "7460556442932201772",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Bottom of the Well GS East Inner Room": {
+    "map": "Banc/BottomOfTheWell/BottomOfTheWell_Static.bcett.byml.zs",
+    "map_sha256": "2e3637b84615460acfcaaabc4be2639e3e0eabc239c81894ec964e3122269670",
+    "position": [
+      2.6456260681152344,
+      103.80000305175781,
+      -30.5
+    ],
+    "evidence": "Eastern inner chamber, X +3.",
+    "actor_hash": "12165938013608963606",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Fire Temple GS Boulder Maze": {
+    "map": "Banc/FireTemple/FireTemple_Static.bcett.byml.zs",
+    "map_sha256": "8f5597d740e41551105e0ff9a22f405ce0f74268d170aa6acec4dee46d533983",
+    "position": [
+      59.04434585571289,
+      148.39515686035156,
+      -29.981725692749023
+    ],
+    "evidence": "Room 5 with rolling boulder actors, above the lower maze.",
+    "actor_hash": "12751796212121957464",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Fire Temple GS Scarecrow Climb": {
+    "map": "Banc/FireTemple/FireTemple_Static.bcett.byml.zs",
+    "map_sha256": "8f5597d740e41551105e0ff9a22f405ce0f74268d170aa6acec4dee46d533983",
+    "position": [
+      40.04562759399414,
+      189.10000610351562,
+      -19.75
+    ],
+    "evidence": "Room 7 at the climb between the scarecrow shaft and upper room.",
+    "actor_hash": "5556173334779815044",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Fire Temple GS Scarecrow Top": {
+    "map": "Banc/FireTemple/FireTemple_Static.bcett.byml.zs",
+    "map_sha256": "8f5597d740e41551105e0ff9a22f405ce0f74268d170aa6acec4dee46d533983",
+    "position": [
+      36.57268142700195,
+      187.70001220703125,
+      -5.178072452545166
+    ],
+    "evidence": "Room 8 atop the scarecrow climb.",
+    "actor_hash": "9172014785497046138",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Shadow Temple GS Triple Giant Pot": {
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "position": [
+      -212.26614379882812,
+      41.30322265625,
+      -37.39935302734375
+    ],
+    "evidence": "Beyond-boat room 20 containing the rotating skull pots.",
+    "actor_hash": "10270336409167849808",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "GV GS Behind Tent": {
+    "map": "Banc/GerudoValley/GerudoValley_Adult_Static.bcett.byml.zs",
+    "map_sha256": "3047d59421c110c67c3eaf231849b0f1611722e5415e0bda60dde04817dc01c3",
+    "position": [
+      -34.53456115722656,
+      109.96247863769531,
+      10.28170394897461
+    ],
+    "evidence": "Adult wall skull at the carpenter tent camp.",
+    "actor_hash": "11535915511003753934",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "GV GS Pillar": {
+    "map": "Banc/GerudoValley/GerudoValley_Adult_Static.bcett.byml.zs",
+    "map_sha256": "3047d59421c110c67c3eaf231849b0f1611722e5415e0bda60dde04817dc01c3",
+    "position": [
+      -45.68217849731445,
+      106.23309326171875,
+      -35.5576057434082
+    ],
+    "evidence": "Adult ruin pillar away from the tent.",
+    "actor_hash": "13584527502619061465",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "GV GS Small Bridge": {
+    "map": "Banc/GerudoValley/GerudoValley_Child_Static.bcett.byml.zs",
+    "map_sha256": "53fc67daf666fe67876c06ec3b2f54a3f28d4319b87400b6092fd3b42a07a7e4",
+    "position": [
+      50.80552673339844,
+      97.40318298339844,
+      5.090764045715332
+    ],
+    "evidence": "Child skull at the small bridge on eastern approach.",
+    "actor_hash": "15265071047503310220",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Market Guard House Adult Pot 1": {
+    "map": "Banc/Market/Market_Adult_Static.bcett.byml.zs",
+    "map_sha256": "58c731622a53cec17a47e4f56f943b79e2b0200f181747cd8bfff411f00de15a",
+    "position": [
+      16.43305206298828,
+      102.09562683105469,
+      57.77585983276367
+    ],
+    "evidence": "Inside the adult guard house; ordered by Z then X. Four extant pots.",
+    "actor_hash": "630840502432038415",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Adult Pot 2": {
+    "map": "Banc/Market/Market_Adult_Static.bcett.byml.zs",
+    "map_sha256": "58c731622a53cec17a47e4f56f943b79e2b0200f181747cd8bfff411f00de15a",
+    "position": [
+      13.399177551269531,
+      102.09562683105469,
+      58.81663131713867
+    ],
+    "evidence": "Inside the adult guard house; ordered by Z then X. Four extant pots.",
+    "actor_hash": "1661231129625843374",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Adult Pot 3": {
+    "map": "Banc/Market/Market_Adult_Static.bcett.byml.zs",
+    "map_sha256": "58c731622a53cec17a47e4f56f943b79e2b0200f181747cd8bfff411f00de15a",
+    "position": [
+      15.869964599609375,
+      102.09562683105469,
+      58.81700134277344
+    ],
+    "evidence": "Inside the adult guard house; ordered by Z then X. Four extant pots.",
+    "actor_hash": "7521824399864207059",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Market Guard House Adult Pot 4": {
+    "map": "Banc/Market/Market_Adult_Static.bcett.byml.zs",
+    "map_sha256": "58c731622a53cec17a47e4f56f943b79e2b0200f181747cd8bfff411f00de15a",
+    "position": [
+      17.09759521484375,
+      102.09562683105469,
+      58.81700134277344
+    ],
+    "evidence": "Inside the adult guard house; ordered by Z then X. Four extant pots.",
+    "actor_hash": "3527237855955722340",
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "presence": null,
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Spirit Temple GS Metal Fence": {
+    "map": "Banc/SpiritTemple/SpiritTemple_Static.bcett.byml.zs",
+    "map_sha256": "54d405e241c291bb424a2a780ee5cba0db00a9a6ca1fb162b8d3cb88c17b9277",
+    "position": [
+      -9.585224151611328,
+      107.42214965820312,
+      -55.99749755859375
+    ],
+    "evidence": "Room 4 has the native falling metal net, Keese and the silver-rupee mechanism.",
+    "actor_hash": "10530233152473742636",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Spirit Temple GS Boulder Room": {
+    "map": "Banc/SpiritTemple/SpiritTemple_Static.bcett.byml.zs",
+    "map_sha256": "54d405e241c291bb424a2a780ee5cba0db00a9a6ca1fb162b8d3cb88c17b9277",
+    "position": [
+      38.95558547973633,
+      104.17094421386719,
+      -62.89006042480469
+    ],
+    "evidence": "Room 15 contains the rolling boulder, silver-rupee counter and Song of Time block.",
+    "actor_hash": "8120267919866495114",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "Kak GS Skulltula House": {
+    "map": "Banc/KakarikoVillage/KakarikoVillage_Child_Static.bcett.byml.zs",
+    "map_sha256": "12449c277d161ff7eefc91cbcb3af360cc1b052e9498ac10b3b8d1c902b0dd1d",
+    "position": [
+      -29.075544357299805,
+      103.08731079101562,
+      60.51190185546875
+    ],
+    "evidence": "Child nighttime skull attached to the spider-web-covered house beside its candles.",
+    "actor_hash": "15314554401574296838",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "LH GS Small Island": {
+    "map": "Banc/HyruleField/HyruleField_Adult_Static.bcett.byml.zs",
+    "map_sha256": "8d11861fa97a0b8eecfc79b9e55de8c8659391815cc8bc8fbcc6d30a1dda14e9",
+    "position": [
+      -196.95042419433594,
+      150.27999877929688,
+      517.3847045898438
+    ],
+    "evidence": "Adult-only nocturnal skull at the lake island containing the Serenade landmark.",
+    "actor_hash": "789492162651991711",
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "presence": null
+  },
+  "GF 1 Torch Carpenter": {
+    "category": "freestanding",
+    "map": "Banc/GerudoFortress/GerudoFortress_Adult_Static.bcett.byml.zs",
+    "map_sha256": "b530d1707f1100b51f2f167e985de8e376776c0ded0e6dea5afe593050eafd81",
+    "actor_type": "Obj_Dungeon_SmallKey_GerudoFortress_04",
+    "actor_hash": "10731814783987785199",
+    "position": [
+      15.820283889770508,
+      110.0,
+      -77.99966430664062
+    ],
+    "presence": null,
+    "variants": [
+      {
+        "map": "Banc/GerudoFortress/GerudoFortress_Adult_Static.bcett.byml.zs",
+        "map_sha256": "b530d1707f1100b51f2f167e985de8e376776c0ded0e6dea5afe593050eafd81",
+        "actor_hash": "18396961731144479654",
+        "presence": {
+          "FlagName": "GerudoFortress_DestroyGerudoThief_Npc_Hylia_016_Adult",
+          "IsCheckLazy": false,
+          "IsNegation": false
+        },
+        "position": [
+          16.940000534057617,
+          106.20999908447266,
+          -84.01000213623047
+        ]
+      }
+    ],
+    "controller": "Logic/GerudoFortress_Common_Level_CarpenterSet_04_1b17.logic.module.ainb",
+    "controller_sha256": "acdbc3de06c62f7919a3aea6b8d20ef633a9d087ca8f7733ea86f2bf2aef82ad",
+    "source_pack_sha256": "a8bf1e47bf9168ad787aab942628d40c36fbdd443e432ba607b2ba30556fd6f5",
+    "native_completion": "IsGet_SmallKey_GerudoFortress.SmallKey04",
+    "evidence": "Both placements are owned by CarpenterSet_04_1b17. The defeated-guard fallback uses the NPC016 defeat flag. Uses the same retained rescue as the Fast layout. Original route identity requires a native playthrough."
+  },
+  "Spirit Temple Anubis Pot 1": {
+    "map": "Banc/SpiritTemple/SpiritTemple_Static.bcett.byml.zs",
+    "map_sha256": "54d405e241c291bb424a2a780ee5cba0db00a9a6ca1fb162b8d3cb88c17b9277",
+    "actor_hash": "10768155177622331490",
+    "position": [
+      -40.79610061645508,
+      104.75001525878906,
+      -79.6918716430664
+    ],
+    "presence": null,
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_05",
+    "evidence": "SpiritTemple [3]; numbered within the same access group by native Z, X, Y.",
+    "source_pack_sha256": "cc11fd7b9c6cc934f9bdcd94ee3890a92e0020d7ed3f66952ed6a5d6a11d6c45"
+  },
+  "Spirit Temple Anubis Pot 2": {
+    "map": "Banc/SpiritTemple/SpiritTemple_Static.bcett.byml.zs",
+    "map_sha256": "54d405e241c291bb424a2a780ee5cba0db00a9a6ca1fb162b8d3cb88c17b9277",
+    "actor_hash": "4515702891486979263",
+    "position": [
+      -29.577495574951172,
+      104.75978088378906,
+      -79.70531463623047
+    ],
+    "presence": null,
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_05",
+    "evidence": "SpiritTemple [3]; numbered within the same access group by native Z, X, Y.",
+    "source_pack_sha256": "cc11fd7b9c6cc934f9bdcd94ee3890a92e0020d7ed3f66952ed6a5d6a11d6c45"
+  },
+  "Spirit Temple Anubis Pot 3": {
+    "map": "Banc/SpiritTemple/SpiritTemple_Static.bcett.byml.zs",
+    "map_sha256": "54d405e241c291bb424a2a780ee5cba0db00a9a6ca1fb162b8d3cb88c17b9277",
+    "actor_hash": "5889917625901158911",
+    "position": [
+      -38.519989013671875,
+      104.76580810546875,
+      -78.1143569946289
+    ],
+    "presence": null,
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_05",
+    "evidence": "SpiritTemple [3]; numbered within the same access group by native Z, X, Y.",
+    "source_pack_sha256": "cc11fd7b9c6cc934f9bdcd94ee3890a92e0020d7ed3f66952ed6a5d6a11d6c45"
+  },
+  "Spirit Temple Anubis Pot 4": {
+    "map": "Banc/SpiritTemple/SpiritTemple_Static.bcett.byml.zs",
+    "map_sha256": "54d405e241c291bb424a2a780ee5cba0db00a9a6ca1fb162b8d3cb88c17b9277",
+    "actor_hash": "17832064472493387916",
+    "position": [
+      -27.133928298950195,
+      104.76791381835938,
+      -78.09765625
+    ],
+    "presence": null,
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_05",
+    "evidence": "SpiritTemple [3]; numbered within the same access group by native Z, X, Y.",
+    "source_pack_sha256": "cc11fd7b9c6cc934f9bdcd94ee3890a92e0020d7ed3f66952ed6a5d6a11d6c45"
+  },
+  "Jabu Jabus Belly Above Big Octo Pot 1": {
+    "map": "Banc/InsideJabuJabuBelly/InsideJabuJabuBelly_Static.bcett.byml.zs",
+    "map_sha256": "928ceebe15ce54014ce52600fc809b9e16ee0ad61922723542d5dee62879165a",
+    "actor_hash": "6807599735094224635",
+    "position": [
+      -35.26723861694336,
+      101.86283874511719,
+      -100.08891296386719
+    ],
+    "presence": null,
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_04",
+    "evidence": "InsideJabuJabuBelly [6]; numbered within the same access group by native Z, X, Y.",
+    "source_pack_sha256": "bbd646122a3592f33514b7573c20cae2e321033df8dc287e578ffcaba32ba7e0"
+  },
+  "Jabu Jabus Belly Above Big Octo Pot 2": {
+    "map": "Banc/InsideJabuJabuBelly/InsideJabuJabuBelly_Static.bcett.byml.zs",
+    "map_sha256": "928ceebe15ce54014ce52600fc809b9e16ee0ad61922723542d5dee62879165a",
+    "actor_hash": "3604029748172586256",
+    "position": [
+      -36.02909851074219,
+      101.86224365234375,
+      -98.73810577392578
+    ],
+    "presence": null,
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_04",
+    "evidence": "InsideJabuJabuBelly [6]; numbered within the same access group by native Z, X, Y.",
+    "source_pack_sha256": "bbd646122a3592f33514b7573c20cae2e321033df8dc287e578ffcaba32ba7e0"
+  },
+  "Jabu Jabus Belly Above Big Octo Pot 3": {
+    "map": "Banc/InsideJabuJabuBelly/InsideJabuJabuBelly_Static.bcett.byml.zs",
+    "map_sha256": "928ceebe15ce54014ce52600fc809b9e16ee0ad61922723542d5dee62879165a",
+    "actor_hash": "6978589088482176618",
+    "position": [
+      -37.43497848510742,
+      101.86272430419922,
+      -98.51538848876953
+    ],
+    "presence": null,
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_04",
+    "evidence": "InsideJabuJabuBelly [6]; numbered within the same access group by native Z, X, Y.",
+    "source_pack_sha256": "bbd646122a3592f33514b7573c20cae2e321033df8dc287e578ffcaba32ba7e0"
+  },
+  "Shadow Temple Map Chest Pot 1": {
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "actor_hash": "17042617359037842076",
+    "position": [
+      -0.4153393805027008,
+      90.40040588378906,
+      -18.258459091186523
+    ],
+    "presence": null,
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_07",
+    "evidence": "ShadowTemple [3]; numbered within the same access group by native Z, X, Y.",
+    "source_pack_sha256": "2834e4861ae149a2811010ba544cec159052a390eaec59e16a7c7e8251d50be0"
+  },
+  "Shadow Temple Map Chest Pot 2": {
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "actor_hash": "6776181446576910895",
+    "position": [
+      5.876327037811279,
+      90.40040588378906,
+      -18.258459091186523
+    ],
+    "presence": null,
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_07",
+    "evidence": "ShadowTemple [3]; numbered within the same access group by native Z, X, Y.",
+    "source_pack_sha256": "2834e4861ae149a2811010ba544cec159052a390eaec59e16a7c7e8251d50be0"
+  },
+  "Shadow Temple Floormaster Pot 1": {
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "actor_hash": "14320599047535591653",
+    "position": [
+      -188.52642822265625,
+      41.315406799316406,
+      -24.28272247314453
+    ],
+    "presence": null,
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_07",
+    "evidence": "ShadowTemple [21]; numbered within the same access group by native Z, X, Y.",
+    "source_pack_sha256": "2834e4861ae149a2811010ba544cec159052a390eaec59e16a7c7e8251d50be0"
+  },
+  "Shadow Temple Floormaster Pot 2": {
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "actor_hash": "10622992497710988818",
+    "position": [
+      -175.27496337890625,
+      41.27901077270508,
+      -24.269742965698242
+    ],
+    "presence": null,
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_07",
+    "evidence": "ShadowTemple [21]; numbered within the same access group by native Z, X, Y.",
+    "source_pack_sha256": "2834e4861ae149a2811010ba544cec159052a390eaec59e16a7c7e8251d50be0"
+  },
+  "ZF Near Jabu Pot 1": {
+    "map": "Banc/ZoraFountain/ZoraFountain_Child_Dynamic.bcett.byml.zs",
+    "map_sha256": "5c12d0e6251a60288d52d518b744449e4d3b9c1debf4c3e3a285e332e658c8ce",
+    "actor_hash": "10835121848480419248",
+    "position": [
+      10.640624046325684,
+      102.98504638671875,
+      -28.220266342163086
+    ],
+    "presence": null,
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_04",
+    "evidence": "ZoraFountain [None]; numbered within the same access group by native Z, X, Y.",
+    "source_pack_sha256": "bbd646122a3592f33514b7573c20cae2e321033df8dc287e578ffcaba32ba7e0"
+  },
+  "ZF Near Jabu Pot 2": {
+    "map": "Banc/ZoraFountain/ZoraFountain_Child_Dynamic.bcett.byml.zs",
+    "map_sha256": "5c12d0e6251a60288d52d518b744449e4d3b9c1debf4c3e3a285e332e658c8ce",
+    "actor_hash": "697465442349235192",
+    "position": [
+      13.1530179977417,
+      102.98504638671875,
+      -28.19611167907715
+    ],
+    "presence": null,
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_04",
+    "evidence": "ZoraFountain [None]; numbered within the same access group by native Z, X, Y.",
+    "source_pack_sha256": "bbd646122a3592f33514b7573c20cae2e321033df8dc287e578ffcaba32ba7e0"
+  },
+  "ZF Near Jabu Pot 3": {
+    "map": "Banc/ZoraFountain/ZoraFountain_Child_Dynamic.bcett.byml.zs",
+    "map_sha256": "5c12d0e6251a60288d52d518b744449e4d3b9c1debf4c3e3a285e332e658c8ce",
+    "actor_hash": "11382955502959013110",
+    "position": [
+      10.689403533935547,
+      102.98504638671875,
+      -20.7312068939209
+    ],
+    "presence": null,
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_04",
+    "evidence": "ZoraFountain [None]; numbered within the same access group by native Z, X, Y.",
+    "source_pack_sha256": "bbd646122a3592f33514b7573c20cae2e321033df8dc287e578ffcaba32ba7e0"
+  },
+  "ZF Near Jabu Pot 4": {
+    "map": "Banc/ZoraFountain/ZoraFountain_Child_Dynamic.bcett.byml.zs",
+    "map_sha256": "5c12d0e6251a60288d52d518b744449e4d3b9c1debf4c3e3a285e332e658c8ce",
+    "actor_hash": "7692213673625838330",
+    "position": [
+      13.013429641723633,
+      102.9853744506836,
+      -20.731185913085938
+    ],
+    "presence": null,
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_04",
+    "evidence": "ZoraFountain [None]; numbered within the same access group by native Z, X, Y.",
+    "source_pack_sha256": "bbd646122a3592f33514b7573c20cae2e321033df8dc287e578ffcaba32ba7e0"
+  },
+  "HF Cow Grotto Pot 1": {
+    "map": "Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "df9363cfb0345563a93eaf4d655d5f4d4616eebc40396e09259117b15f31c54e",
+    "actor_hash": "17838365680427384562",
+    "position": [
+      -250.81637573242188,
+      120.60437774658203,
+      144.90199279785156
+    ],
+    "presence": null,
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "evidence": "HyruleField [None]; numbered within the same access group by native Z, X, Y.",
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342",
+    "variants": [
+      {
+        "map": "Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs",
+        "map_sha256": "3a09adf6e35a94d8abbeed353c05d5a7b4082d91712203bc8ab3df5514829886",
+        "actor_hash": "8132480728943356272",
+        "position": [
+          -250.81637573242188,
+          120.60437774658203,
+          144.90199279785156
+        ],
+        "presence": null
+      }
+    ]
+  },
+  "HF Cow Grotto Pot 2": {
+    "map": "Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "df9363cfb0345563a93eaf4d655d5f4d4616eebc40396e09259117b15f31c54e",
+    "actor_hash": "12433346503492556092",
+    "position": [
+      -251.30389404296875,
+      120.61954498291016,
+      145.5581512451172
+    ],
+    "presence": null,
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "evidence": "HyruleField [None]; numbered within the same access group by native Z, X, Y.",
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342",
+    "variants": [
+      {
+        "map": "Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs",
+        "map_sha256": "3a09adf6e35a94d8abbeed353c05d5a7b4082d91712203bc8ab3df5514829886",
+        "actor_hash": "1439274781043171114",
+        "position": [
+          -251.30389404296875,
+          120.61954498291016,
+          145.5581512451172
+        ],
+        "presence": null
+      }
+    ]
+  },
+  "Ganon's Castle Water Trial Pot 1": {
+    "map": "Banc/InsideGanonCastle/InsideGanonCastle_Static.bcett.byml.zs",
+    "map_sha256": "632468a2edcd973a5ac758a98b196bc24b8e1b8e623222e66a204f4e245cf649",
+    "actor_hash": "14558485053640356159",
+    "position": [
+      100.71762084960938,
+      99.73999786376953,
+      -26.335538864135742
+    ],
+    "presence": null,
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "evidence": "Water Trial core pair in room 7 and the intermediate pot in room 6.",
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Ganon's Castle Water Trial Pot 2": {
+    "map": "Banc/InsideGanonCastle/InsideGanonCastle_Static.bcett.byml.zs",
+    "map_sha256": "632468a2edcd973a5ac758a98b196bc24b8e1b8e623222e66a204f4e245cf649",
+    "actor_hash": "14427616187459203223",
+    "position": [
+      100.70437622070312,
+      99.73999786376953,
+      -15.643868446350098
+    ],
+    "presence": null,
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_01",
+    "evidence": "Water Trial core pair in room 7 and the intermediate pot in room 6.",
+    "source_pack_sha256": "2801830ce5ae87c387119e805fe162a345765fc87b0448500e53e225793d4342"
+  },
+  "Ganon's Castle Water Trial Pot 3": {
+    "map": "Banc/InsideGanonCastle/InsideGanonCastle_Static.bcett.byml.zs",
+    "map_sha256": "632468a2edcd973a5ac758a98b196bc24b8e1b8e623222e66a204f4e245cf649",
+    "actor_hash": "9187095075410950305",
+    "position": [
+      75.21388244628906,
+      97.81410217285156,
+      -12.90616226196289
+    ],
+    "presence": null,
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_04",
+    "evidence": "Water Trial core pair in room 7 and the intermediate pot in room 6.",
+    "source_pack_sha256": "bbd646122a3592f33514b7573c20cae2e321033df8dc287e578ffcaba32ba7e0"
+  },
+  "Fire Temple GS Song of Time Room": {
+    "map": "Banc/FireTemple/FireTemple_Static.bcett.byml.zs",
+    "map_sha256": "8f5597d740e41551105e0ff9a22f405ce0f74268d170aa6acec4dee46d533983",
+    "actor_hash": "6789992996625105554",
+    "position": [
+      67.72834014892578,
+      115.30000305175781,
+      -47.0
+    ],
+    "presence": null,
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "evidence": "Time-block side chamber opposite northern lava-room prisoner."
+  },
+  "Fire Temple GS Boss Key Loop": {
+    "map": "Banc/FireTemple/FireTemple_Static.bcett.byml.zs",
+    "map_sha256": "8f5597d740e41551105e0ff9a22f405ce0f74268d170aa6acec4dee46d533983",
+    "actor_hash": "14706322686481615109",
+    "position": [
+      11.249996185302734,
+      101.5,
+      -43.23644256591797
+    ],
+    "presence": null,
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "evidence": "Adjacent to the flare dancer and boss-key prisoner loop."
+  },
+  "Spirit Temple GS Lobby": {
+    "map": "Banc/SpiritTemple/SpiritTemple_Static.bcett.byml.zs",
+    "map_sha256": "54d405e241c291bb424a2a780ee5cba0db00a9a6ca1fb162b8d3cb88c17b9277",
+    "actor_hash": "5086449036385341804",
+    "position": [
+      -23.085262298583984,
+      129.6679229736328,
+      -66.67888641357422
+    ],
+    "presence": null,
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "evidence": "High statue chamber platform directly beside the scarecrow marker."
+  },
+  "Dodongos Cavern Lizalfos Pot 1": {
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_03",
+    "source_pack_sha256": "f9273a16d3b2cad4898ae6b2283237c79c73dd0c217217f76dabc9e7e6ff589e",
+    "map": "Banc/DodongoCavern/DodongoCavern_Static.bcett.byml.zs",
+    "map_sha256": "065236f83e80f9b1a761a467df377c2e2e059a0ac5976229aa4206cb5dc4968d",
+    "actor_hash": "9712419871941282477",
+    "position": [
+      90.87315368652344,
+      100.50196838378906,
+      -65.0376968383789
+    ],
+    "variants": [],
+    "evidence": "Native DodongoCavern room 5; numbered by Z, X, Y within this access group."
+  },
+  "Dodongos Cavern Lizalfos Pot 2": {
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_03",
+    "source_pack_sha256": "f9273a16d3b2cad4898ae6b2283237c79c73dd0c217217f76dabc9e7e6ff589e",
+    "map": "Banc/DodongoCavern/DodongoCavern_Static.bcett.byml.zs",
+    "map_sha256": "065236f83e80f9b1a761a467df377c2e2e059a0ac5976229aa4206cb5dc4968d",
+    "actor_hash": "10150009467744191252",
+    "position": [
+      90.12332153320312,
+      100.5019760131836,
+      -64.53753662109375
+    ],
+    "variants": [],
+    "evidence": "Native DodongoCavern room 5; numbered by Z, X, Y within this access group."
+  },
+  "Dodongos Cavern Lizalfos Pot 3": {
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_03",
+    "source_pack_sha256": "f9273a16d3b2cad4898ae6b2283237c79c73dd0c217217f76dabc9e7e6ff589e",
+    "map": "Banc/DodongoCavern/DodongoCavern_Static.bcett.byml.zs",
+    "map_sha256": "065236f83e80f9b1a761a467df377c2e2e059a0ac5976229aa4206cb5dc4968d",
+    "actor_hash": "1382943444627893523",
+    "position": [
+      69.87953186035156,
+      100.70196533203125,
+      -51.21570587158203
+    ],
+    "variants": [],
+    "evidence": "Native DodongoCavern room 5; numbered by Z, X, Y within this access group."
+  },
+  "Dodongos Cavern Lizalfos Pot 4": {
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_03",
+    "source_pack_sha256": "f9273a16d3b2cad4898ae6b2283237c79c73dd0c217217f76dabc9e7e6ff589e",
+    "map": "Banc/DodongoCavern/DodongoCavern_Static.bcett.byml.zs",
+    "map_sha256": "065236f83e80f9b1a761a467df377c2e2e059a0ac5976229aa4206cb5dc4968d",
+    "actor_hash": "6325371574169243820",
+    "position": [
+      69.64666748046875,
+      100.70198822021484,
+      -50.49447250366211
+    ],
+    "variants": [],
+    "evidence": "Native DodongoCavern room 5; numbered by Z, X, Y within this access group."
+  },
+  "Dodongos Cavern Torch Room Pot 1": {
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_03",
+    "source_pack_sha256": "f9273a16d3b2cad4898ae6b2283237c79c73dd0c217217f76dabc9e7e6ff589e",
+    "map": "Banc/DodongoCavern/DodongoCavern_Static.bcett.byml.zs",
+    "map_sha256": "065236f83e80f9b1a761a467df377c2e2e059a0ac5976229aa4206cb5dc4968d",
+    "actor_hash": "15912316170670317256",
+    "position": [
+      43.29500961303711,
+      100.07474517822266,
+      -60.38574981689453
+    ],
+    "variants": [],
+    "evidence": "Native DodongoCavern room 8; numbered by Z, X, Y within this access group."
+  },
+  "Dodongos Cavern Torch Room Pot 2": {
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_03",
+    "source_pack_sha256": "f9273a16d3b2cad4898ae6b2283237c79c73dd0c217217f76dabc9e7e6ff589e",
+    "map": "Banc/DodongoCavern/DodongoCavern_Static.bcett.byml.zs",
+    "map_sha256": "065236f83e80f9b1a761a467df377c2e2e059a0ac5976229aa4206cb5dc4968d",
+    "actor_hash": "3975080901614021966",
+    "position": [
+      32.045997619628906,
+      100.0,
+      -50.635005950927734
+    ],
+    "variants": [],
+    "evidence": "Native DodongoCavern room 8; numbered by Z, X, Y within this access group."
+  },
+  "Dodongos Cavern Torch Room Pot 3": {
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_03",
+    "source_pack_sha256": "f9273a16d3b2cad4898ae6b2283237c79c73dd0c217217f76dabc9e7e6ff589e",
+    "map": "Banc/DodongoCavern/DodongoCavern_Static.bcett.byml.zs",
+    "map_sha256": "065236f83e80f9b1a761a467df377c2e2e059a0ac5976229aa4206cb5dc4968d",
+    "actor_hash": "1997644872224400101",
+    "position": [
+      39.545997619628906,
+      100.0,
+      -38.385005950927734
+    ],
+    "variants": [],
+    "evidence": "Native DodongoCavern room 8; numbered by Z, X, Y within this access group."
+  },
+  "Dodongos Cavern Single Eye Pot 1": {
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_03",
+    "source_pack_sha256": "f9273a16d3b2cad4898ae6b2283237c79c73dd0c217217f76dabc9e7e6ff589e",
+    "map": "Banc/DodongoCavern/DodongoCavern_Dynamic.bcett.byml.zs",
+    "map_sha256": "ee20f93a2627632d20253c1374c1450ade81520175dee914acd8de772b2f0462",
+    "actor_hash": "558580124832874594",
+    "position": [
+      66.60360717773438,
+      114.77499389648438,
+      -10.560887336730957
+    ],
+    "variants": [],
+    "evidence": "Native DodongoCavern room 14; numbered by Z, X, Y within this access group."
+  },
+  "Dodongos Cavern Single Eye Pot 2": {
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_03",
+    "source_pack_sha256": "f9273a16d3b2cad4898ae6b2283237c79c73dd0c217217f76dabc9e7e6ff589e",
+    "map": "Banc/DodongoCavern/DodongoCavern_Dynamic.bcett.byml.zs",
+    "map_sha256": "ee20f93a2627632d20253c1374c1450ade81520175dee914acd8de772b2f0462",
+    "actor_hash": "2530082567273905838",
+    "position": [
+      70.56977081298828,
+      113.27499389648438,
+      -1.240934133529663
+    ],
+    "variants": [],
+    "evidence": "Native DodongoCavern room 14; numbered by Z, X, Y within this access group."
+  },
+  "Forest Temple Upper Stalfos Pot 1": {
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_02",
+    "source_pack_sha256": "6901257979856cce45c6b57d6ee082876add6af05c8fda0ecc1357112687f371",
+    "map": "Banc/ForestTemple/ForestTemple_Dynamic.bcett.byml.zs",
+    "map_sha256": "3aff3a9d7900cba51cd2a1778340afe947b1c00f1743922e688caede6d34a4f6",
+    "actor_hash": "6298504646306157744",
+    "position": [
+      2.730518102645874,
+      114.50001525878906,
+      -68.89942932128906
+    ],
+    "variants": [],
+    "evidence": "Native ForestTemple room 17; numbered by Z, X, Y within this access group."
+  },
+  "Forest Temple Upper Stalfos Pot 2": {
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_02",
+    "source_pack_sha256": "6901257979856cce45c6b57d6ee082876add6af05c8fda0ecc1357112687f371",
+    "map": "Banc/ForestTemple/ForestTemple_Dynamic.bcett.byml.zs",
+    "map_sha256": "3aff3a9d7900cba51cd2a1778340afe947b1c00f1743922e688caede6d34a4f6",
+    "actor_hash": "11701653450964348630",
+    "position": [
+      -2.1694815158843994,
+      114.50001525878906,
+      -49.8995246887207
+    ],
+    "variants": [],
+    "evidence": "Native ForestTemple room 17; numbered by Z, X, Y within this access group."
+  },
+  "Forest Temple Upper Stalfos Pot 3": {
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_02",
+    "source_pack_sha256": "6901257979856cce45c6b57d6ee082876add6af05c8fda0ecc1357112687f371",
+    "map": "Banc/ForestTemple/ForestTemple_Dynamic.bcett.byml.zs",
+    "map_sha256": "3aff3a9d7900cba51cd2a1778340afe947b1c00f1743922e688caede6d34a4f6",
+    "actor_hash": "2110020506516121812",
+    "position": [
+      2.730518102645874,
+      114.50001525878906,
+      -49.8995246887207
+    ],
+    "variants": [],
+    "evidence": "Native ForestTemple room 17; numbered by Z, X, Y within this access group."
+  },
+  "Ice Cavern Near End Pot 1": {
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_04",
+    "source_pack_sha256": "bbd646122a3592f33514b7573c20cae2e321033df8dc287e578ffcaba32ba7e0",
+    "map": "Banc/IceCavern/IceCavern_Dynamic.bcett.byml.zs",
+    "map_sha256": "957620e3f7ba839f9e47d62bef1bbd4b8a7e64367c87b0b7654ef57bcb1cb43b",
+    "actor_hash": "7652943025384915608",
+    "position": [
+      -49.02799987792969,
+      109.26954650878906,
+      21.44971466064453
+    ],
+    "variants": [],
+    "evidence": "Native IceCavern room 9; numbered by Z, X, Y within this access group."
+  },
+  "Ice Cavern Near End Pot 2": {
+    "category": "pot",
+    "actor_type": "Obj_Pot_A_04",
+    "source_pack_sha256": "bbd646122a3592f33514b7573c20cae2e321033df8dc287e578ffcaba32ba7e0",
+    "map": "Banc/IceCavern/IceCavern_Dynamic.bcett.byml.zs",
+    "map_sha256": "957620e3f7ba839f9e47d62bef1bbd4b8a7e64367c87b0b7654ef57bcb1cb43b",
+    "actor_hash": "363703302462445921",
+    "position": [
+      -45.19355773925781,
+      109.22003936767578,
+      21.598241806030273
+    ],
+    "variants": [],
+    "evidence": "Native IceCavern room 9; numbered by Z, X, Y within this access group."
+  },
+  "Kak GS Watchtower": {
+    "map": "Banc/KakarikoVillage/KakarikoVillage_Child_Static.bcett.byml.zs",
+    "map_sha256": "12449c277d161ff7eefc91cbcb3af360cc1b052e9498ac10b3b8d1c902b0dd1d",
+    "actor_hash": "15118290503807073158",
+    "position": [
+      -48.10788345336914,
+      110.90959167480469,
+      18.399999618530273
+    ],
+    "presence": null,
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "variants": [],
+    "evidence": "Child night watchtower ladder."
+  },
+  "Spirit Temple GS Hall After Sun Block Room": {
+    "map": "Banc/SpiritTemple/SpiritTemple_Static.bcett.byml.zs",
+    "map_sha256": "54d405e241c291bb424a2a780ee5cba0db00a9a6ca1fb162b8d3cb88c17b9277",
+    "actor_hash": "10127391959410674946",
+    "position": [
+      -55.689632415771484,
+      136.62864685058594,
+      -7.304373741149902
+    ],
+    "presence": null,
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "variants": [],
+    "evidence": "Native room 10, beyond the sun-block room in room 9."
+  }
+}

@@ -1,0 +1,676 @@
+{
+  "Dm_DeathMtCrater_0000": {
+    "chains": [
+      [
+        11
+      ],
+      [
+        27,
+        19,
+        3
+      ],
+      [
+        28,
+        20,
+        15
+      ],
+      [
+        25,
+        18,
+        7
+      ]
+    ],
+    "entries": {
+      "EnterDeathMountainTrail": 11,
+      "EnterFromGoronCity": 25
+    },
+    "cases": {
+      "11": {
+        "0": 27,
+        "1": 28
+      }
+    },
+    "sha256": "0ad5919cff3f368c1a5069a3d72051d44c52778963074e8c168e78ce8e1c29f7"
+  },
+  "Dm_DeathMtTrail_0000": {
+    "chains": [
+      [
+        7,
+        5
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 7
+    },
+    "cases": {},
+    "sha256": "d710bba32d9c0b357db2d2908346d28c13511fd258de5dff58cd4f72000788e4"
+  },
+  "Dm_Deku_0000": {
+    "chains": [
+      [
+        6,
+        4,
+        0,
+        5
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 6
+    },
+    "cases": {},
+    "sha256": "0e9ed8b8b3dda0171fa75f230ac2ab452d97fe493883be4aad98f56a2995ade6"
+  },
+  "Dm_DesertColossus_0000": {
+    "chains": [
+      [
+        7,
+        9
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 7
+    },
+    "cases": {},
+    "sha256": "f4eacb643c14db820445d3f21ad20f434882c64b9c6bc8ac947a9b052baef8fe"
+  },
+  "Dm_DodongoCave_0000": {
+    "chains": [
+      [
+        13,
+        14,
+        15,
+        11,
+        2
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 13
+    },
+    "cases": {},
+    "sha256": "f1469f7ec5a1feb796a1b5c27b08b857cb4af4420d83f77dc7bb15e096339e1f"
+  },
+  "Dm_ForestTemple_0000": {
+    "chains": [
+      [
+        8,
+        1,
+        18,
+        2
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 8
+    },
+    "cases": {},
+    "sha256": "6d10c042342fcd8458722b924a32b65ca2e29b9eba0eddcc7df3a5b9cdc28705"
+  },
+  "Dm_GanonCastle_0000": {
+    "chains": [
+      [
+        64,
+        43,
+        42,
+        12
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 64
+    },
+    "cases": {},
+    "sha256": "4f9f5ffb630a7a8b4df33bfecf766bbe6643d0663c461709c5d93fbe509bb5dd",
+    "prior_qol": [
+      "0f7c24c5d7840b4762f1d4d610d3b79b25a39954f4da96627e51a7a746d32908"
+    ],
+    "composed_sha256": [
+      "6cc1a570a4adf09bf98ee5aecb900a16ff6b1ba853308c59bb86dc7ba4491120"
+    ]
+  },
+  "Dm_GerudoValley_0000": {
+    "chains": [
+      [
+        21,
+        22,
+        30,
+        33,
+        5
+      ],
+      [
+        14
+      ],
+      [
+        23,
+        0,
+        27
+      ],
+      [
+        6,
+        28
+      ],
+      [
+        16,
+        10
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 21
+    },
+    "cases": {
+      "5": {
+        "0": 23,
+        "1": 14
+      },
+      "14": {
+        "0": 6,
+        "1": 16
+      }
+    },
+    "sha256": "0e7691e657174a8051b2f4861f212ed362d4a9db09641959bac37297ec021ae1"
+  },
+  "Dm_Gerudo_0000": {
+    "chains": [
+      [
+        7
+      ],
+      [
+        17,
+        0,
+        9
+      ],
+      [
+        26,
+        18,
+        8,
+        9
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 7
+    },
+    "cases": {
+      "7": {
+        "0": 17,
+        "1": 26
+      }
+    },
+    "sha256": "60f6b09b84674ad16d2f199d0a3792a2db1c67bc8edd2b0e72362e20d0d57f04"
+  },
+  "Dm_Goron_0000": {
+    "chains": [
+      [
+        7,
+        6,
+        1
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 7
+    },
+    "cases": {},
+    "sha256": "a7bba0d05468ec425e4222b70fa9a575144fff1921ed60e58376eabd7c5b0922"
+  },
+  "Dm_Graveyard_0000": {
+    "chains": [
+      [
+        6
+      ],
+      [
+        32,
+        19,
+        2,
+        5
+      ],
+      [
+        33,
+        20,
+        10,
+        12
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 6
+    },
+    "cases": {
+      "6": {
+        "0": 32,
+        "1": 33
+      }
+    },
+    "sha256": "30f6780ab7ead7f48f078a0c84cda2cdb351960faf32261ecf151c97c736331a"
+  },
+  "Dm_HrlCastle_0000": {
+    "chains": [
+      [
+        2,
+        14
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 2
+    },
+    "cases": {},
+    "sha256": "41751f3941deef086258e4db9ff4058cd99f9db5db04b02b8f3beb446bb07280",
+    "prior_qol": [
+      "46691fbc577572ffb1e522ea7853a6ec7f5acaffa883f50d83e5a777374ffbe5"
+    ],
+    "composed_sha256": [
+      "46691fbc577572ffb1e522ea7853a6ec7f5acaffa883f50d83e5a777374ffbe5"
+    ]
+  },
+  "Dm_HrlCastle_0005": {
+    "chains": [
+      [
+        7,
+        2,
+        4
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 7
+    },
+    "cases": {},
+    "sha256": "6f3db016e6a2694cc54b659ed05a03da0cf2c3507dd87c4278d7f3f310df2640"
+  },
+  "Dm_HrlField_0000": {
+    "chains": [
+      [
+        65,
+        66,
+        13,
+        4
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 65
+    },
+    "cases": {},
+    "sha256": "ce73c5c02fbbb200a9e7cdddb039c6672f7b97161e9d121ac8db80617f143243"
+  },
+  "Dm_InsideGanonCastle_0003": {
+    "chains": [
+      [
+        25
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 25,
+      "C01": 65535,
+      "C02": 65535,
+      "C03": 65535
+    },
+    "cases": {},
+    "sha256": "7543bda3a4a940907360043d9c7008761a9a70c13fa8a2b124dbfb3b21f4cbed",
+    "prior_qol": [
+      "6fdaa92524b47e741ce4c866e3559a547a290ab7f680d054a01e2c3f8039e0b1"
+    ]
+  },
+  "Dm_InsideJabu_Jabu_0000": {
+    "chains": [
+      [
+        10,
+        17,
+        4
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 10
+    },
+    "cases": {},
+    "sha256": "bae77aaae5a639c714ffb61dfb2e3f92616dd4056682cb45141ad5e37218433b"
+  },
+  "Dm_Kakariko_0000": {
+    "chains": [
+      [
+        11,
+        7,
+        5,
+        0
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 11
+    },
+    "cases": {},
+    "sha256": "2282194fc113b58525d0899466c693db572bbe79395d27536168bf361ffac5de"
+  },
+  "Dm_Kokiri_0045": {
+    "chains": [
+      [
+        51,
+        45,
+        36,
+        37,
+        38,
+        47,
+        39,
+        6,
+        43
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 51
+    },
+    "cases": {},
+    "sha256": "5921bfc0b0a68862d4d0802426d0dd00bf42893fd072d1426962f88e6e96f945",
+    "prior_qol": [
+      "b4c64b46d0f065e35fe441d0ba60c59d82a13909e5b5884e29d388e94a190755"
+    ],
+    "composed_sha256": [
+      "6fcaa542a48f8d4ad5550619b707a670e904351b5f939d5c646b917878ac7625"
+    ]
+  },
+  "Dm_LakeHrl_0000": {
+    "chains": [
+      [
+        5,
+        1,
+        0
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 5
+    },
+    "cases": {},
+    "sha256": "607cc3b4399cf0a2bc830491e91c7e87babd58603e6254b0e237602ed1b8f44e"
+  },
+  "Dm_LakeHrl_0003": {
+    "chains": [
+      [
+        39,
+        19,
+        7,
+        9
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 39
+    },
+    "cases": {},
+    "sha256": "16a88f9499d9021d607dfface9b543009126113dd9e935db6af78c79a9777681",
+    "prior_qol": [
+      "f8deb97825be25a9d101f8e1a1ca101a0be5fbf3b9ba5ced990c26f62810d747"
+    ],
+    "composed_sha256": [
+      "1ad7533ade3bcf714b3f4e57dfe9692f03d0af5f499bd521fb88a6c0d99ec2d2"
+    ]
+  },
+  "Dm_LakeHrl_0005": {
+    "chains": [
+      [
+        45,
+        22,
+        8,
+        52,
+        7
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 45
+    },
+    "cases": {},
+    "sha256": "e9d93b90106023d6252ff1817239a7de9014812f4d706ae6ef50ef1f961b410a",
+    "prior_qol": [
+      "01b17a9080c443da67f209f026afbe76428ca88fc9e674f1bae55ab0329d681d"
+    ],
+    "composed_sha256": [
+      "0a2288ece98a812c0df4a2317665a44a4c4c14707ba6785c55adc3b9e1d22d62"
+    ]
+  },
+  "Dm_LonLon_0010": {
+    "chains": [
+      [
+        6
+      ],
+      [
+        27,
+        2,
+        3
+      ],
+      [
+        8,
+        7
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 6
+    },
+    "cases": {
+      "6": {
+        "0": 27,
+        "1": 8
+      }
+    },
+    "sha256": "5307d430147c749abe1f9226bdbfa61d110f51ce239506e7cbc16bb782be1014"
+  },
+  "Dm_TimeTemple_0000": {
+    "chains": [
+      [
+        11,
+        12,
+        15,
+        16,
+        3
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 11
+    },
+    "cases": {},
+    "sha256": "69a536430f08033bc8d9878edce03025b91a7b97dbacc7fd2b99e942be496421"
+  },
+  "Dm_TimeTemple_0065": {
+    "chains": [
+      [
+        14,
+        16,
+        17,
+        7
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 14
+    },
+    "cases": {},
+    "sha256": "575fa43fb11788061b0a63afca85206501ad29bb46931f81a121b57c39cb6970"
+  },
+  "Dm_ZoraFountain_0000": {
+    "chains": [
+      [
+        9,
+        2,
+        3
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 9
+    },
+    "cases": {},
+    "sha256": "ae27edad2e4e93f6842c3d00905f67993a100ef70bbc27a146c31b89be01e800"
+  },
+  "Dm_Zora_0000": {
+    "chains": [
+      [
+        12,
+        10,
+        1,
+        0
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 12
+    },
+    "cases": {},
+    "sha256": "d27acab9d08bffaec037a9105d403e7c960cb686cd6a0abeb0ec34a11971124b"
+  },
+  "Goto_FireTemple": {
+    "chains": [
+      [
+        8,
+        1,
+        0
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 8
+    },
+    "cases": {},
+    "sha256": "7306013296eebeeab0bde4394614e67b895bf99c78599c12a6f48e26c6efdd61"
+  },
+  "Goto_GerudoTrainingGround": {
+    "chains": [
+      [
+        9,
+        1,
+        0
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 9
+    },
+    "cases": {},
+    "sha256": "aa9ca515d469a17fd6bffebc037b50aa15d65c3fc605c3b0ccb9d7263e02ba7f"
+  },
+  "Goto_IceCave": {
+    "chains": [
+      [
+        15,
+        9,
+        1,
+        0
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 15
+    },
+    "cases": {},
+    "sha256": "938a49a90414d07102330c4d949d25c21c65ba8a8bde7110d8dfd23f7aeb5943"
+  },
+  "Goto_KakarikoWells": {
+    "chains": [
+      [
+        8,
+        11,
+        0
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 8
+    },
+    "cases": {},
+    "sha256": "2a9333d28069734296f49186295fbb885fc0c5807c61b358ef28b4f7ee512860"
+  },
+  "Goto_SacredForest": {
+    "chains": [
+      [
+        8,
+        1,
+        0
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 8
+    },
+    "cases": {},
+    "sha256": "fe355dfaf37937b9ceb3e46cd7cc2e2aa0b1b25e78a4701acf40f2f92fda86d5"
+  },
+  "Goto_ShadowTemple": {
+    "chains": [
+      [
+        16,
+        8,
+        0
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 16
+    },
+    "cases": {},
+    "sha256": "d8e6cf351206393f1df87a1c21a15fb568b564d799d79402eda7079bfcee5529"
+  },
+  "Goto_SpiritTemple": {
+    "chains": [
+      [
+        13
+      ],
+      [
+        30,
+        9,
+        1,
+        0
+      ],
+      [
+        29,
+        24,
+        16,
+        0
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 13
+    },
+    "cases": {
+      "13": {
+        "0": 30,
+        "1": 29
+      }
+    },
+    "sha256": "d319e255d7b78b21a1918a1c9b52d21c3347338c4aaedef4f93715cb14eb3c75"
+  },
+  "Goto_WaterTemple": {
+    "chains": [
+      [
+        12,
+        16
+      ],
+      [
+        20,
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 12
+    },
+    "cases": {
+      "16": {
+        "0": 20,
+        "1": 1
+      }
+    },
+    "sha256": "9f75cd18d967d28b3759bfdb1200b9f9ddb5fb02d23d830d7d60d1c0fa886184"
+  },
+  "Goto_ZoraRiver": {
+    "chains": [
+      [
+        8,
+        7,
+        1,
+        0
+      ]
+    ],
+    "entries": {
+      "EntryPoint0": 8
+    },
+    "cases": {},
+    "sha256": "0d40e5fdab39fe088b088b6705394f22be5d07674398408b5367b603e006f866"
+  },
+  "Npc_Dream": {
+    "chains": [
+      [
+        88,
+        68,
+        256,
+        41,
+        259
+      ]
+    ],
+    "entries": {
+      "FirstCamera": 88
+    },
+    "cases": {},
+    "sha256": "c67d309d877d99aae6223929a93f2eebfe95472dd5599d5972806beef479cb9c"
+  }
+}

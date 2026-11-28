@@ -1,0 +1,24 @@
+{
+  "build": "e0f3ccfaf50065ae4ea01eb5aeb13b1a45da3348",
+  "status": "research_only_not_medal_detection",
+  "source": "Supplied EventFlow and GameData; SubEvent_AllBossBattle",
+  "candidate_clear_flags": [
+    {"name": "Npc_Dream_BossRush_Cleared", "hash": 2145431007, "query_event": 164, "set_event": 165, "trial_id": null},
+    {"name": "Npc_Dream_BossRush_Cleared_01", "hash": 875303233, "query_event": 258, "set_event": 260, "trial_id": null},
+    {"name": "Npc_Dream_BossRush_Cleared_02", "hash": 2968042770, "query_event": 259, "set_event": 261, "trial_id": null}
+  ],
+  "observations": [
+    "The three clear flags are queried and set on result-dialogue routes.",
+    "Best-time recording exists separately: EventTriggerSetBestTimeInfoForBossRush at events 110, 112 and 113 has LastBossRushBossCount 3, 10 and 5 respectively.",
+    "These observations do not establish the exact medal qualification conditions or map flags to player-facing trial names.",
+    "No native medal award hook has been connected to the journal."
+  ],
+  "remaining": [
+    "Identify the medal-award or authoritative saved-medal state and any qualifying thresholds.",
+    "Map each requested trial identity to its actual game signal.",
+    "Compare before entry, unsuccessful attempt, ordinary clear and confirmed medal award.",
+    "Verify each medal independently, repeat clears, save/reload and journal reconnect.",
+    "Establish save identity before importing existing medals into a seed journal.",
+    "Validate trial access and required equipment against progression logic before exposing this option in a playable world."
+  ]
+}

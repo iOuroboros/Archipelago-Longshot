@@ -1,0 +1,396 @@
+{
+  "LLR GS Cow Tower Exterior": {
+    "map": "Banc/HyruleField/HyruleField_Adult_Static.bcett.byml.zs",
+    "map_sha256": "8d11861fa97a0b8eecfc79b9e55de8c8659391815cc8bc8fbcc6d30a1dda14e9",
+    "actor_hash": "2730878115209290675",
+    "position": [
+      -147.4391326904297,
+      159.2058563232422,
+      268.2318115234375
+    ],
+    "presence": null,
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "variants": [
+      {
+        "map": "Banc/HyruleField/HyruleField_Child_Static.bcett.byml.zs",
+        "map_sha256": "2d558121dae8ca748be32878bbcbbd116248e3b6da2cee21f975c37f99499233",
+        "actor_hash": "2730878115209290675",
+        "position": [
+          -147.4391326904297,
+          159.2058563232422,
+          268.2318115234375
+        ],
+        "presence": null
+      }
+    ],
+    "reserved_id": 111002,
+    "scene": "HyruleField",
+    "room": null,
+    "generator": {
+      "tag": "Lon_Lon_Ranch",
+      "region": "LON_LON_RANCH",
+      "replaces": "LLR GS Back Wall",
+      "access": "adult_night_longshot"
+    }
+  },
+  "Colossus GS East Rocks": {
+    "map": "Banc/DesertColossus/DesertColossus_Adult_Static.bcett.byml.zs",
+    "map_sha256": "09dd060ad27d80c2bb4de69ececb17d1dac3637a2fdfdddc66d76ca34c0e93fe",
+    "actor_hash": "11160993739666517210",
+    "position": [
+      -73.9000015258789,
+      105.30000305175781,
+      -5.676787376403809
+    ],
+    "presence": null,
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "variants": [
+      {
+        "map": "Banc/DesertColossus/DesertColossus_Child_Static.bcett.byml.zs",
+        "map_sha256": "1f6b77867f32796cda9cb2864075fc4d740b73ceb108d12d4966efb3aab3cb04",
+        "actor_hash": "11160993739666517210",
+        "position": [
+          -73.9000015258789,
+          105.30000305175781,
+          -5.676787376403809
+        ],
+        "presence": null
+      }
+    ],
+    "reserved_id": 111003,
+    "scene": "DesertColossus",
+    "room": null,
+    "generator": {
+      "tag": "Desert_Colossus",
+      "region": "DESERT_COLOSSUS",
+      "replaces": "Colossus GS Tree",
+      "access": "adult_night_longshot"
+    }
+  },
+  "Colossus GS West Cliff": {
+    "map": "Banc/DesertColossus/DesertColossus_Adult_Static.bcett.byml.zs",
+    "map_sha256": "09dd060ad27d80c2bb4de69ececb17d1dac3637a2fdfdddc66d76ca34c0e93fe",
+    "actor_hash": "15057756765324812936",
+    "position": [
+      -170.1173858642578,
+      101.76375579833984,
+      -47.873783111572266
+    ],
+    "presence": null,
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "variants": [
+      {
+        "map": "Banc/DesertColossus/DesertColossus_Child_Static.bcett.byml.zs",
+        "map_sha256": "1f6b77867f32796cda9cb2864075fc4d740b73ceb108d12d4966efb3aab3cb04",
+        "actor_hash": "15057756765324812936",
+        "position": [
+          -170.1173858642578,
+          101.76375579833984,
+          -47.873783111572266
+        ],
+        "presence": null
+      }
+    ],
+    "reserved_id": 111004,
+    "scene": "DesertColossus",
+    "room": null,
+    "generator": {
+      "tag": "Desert_Colossus",
+      "region": "DESERT_COLOSSUS",
+      "replaces": "Colossus GS Hill",
+      "access": "adult_night_longshot"
+    }
+  },
+  "Kak GS West House Wall": {
+    "map": "Banc/KakarikoVillage/KakarikoVillage_Child_Static.bcett.byml.zs",
+    "map_sha256": "12449c277d161ff7eefc91cbcb3af360cc1b052e9498ac10b3b8d1c902b0dd1d",
+    "actor_hash": "11629189455828560791",
+    "position": [
+      -75.00682830810547,
+      105.28756713867188,
+      2.172684669494629
+    ],
+    "presence": null,
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "variants": [],
+    "reserved_id": 111005,
+    "scene": "KakarikoVillage",
+    "room": null,
+    "generator": {
+      "tag": "Kakariko_Village",
+      "region": "KAKARIKO_VILLAGE",
+      "replaces": "Kak GS Guards House",
+      "access": "child_night_boomerang"
+    }
+  },
+  "Kak GS South House Wall": {
+    "map": "Banc/KakarikoVillage/KakarikoVillage_Child_Static.bcett.byml.zs",
+    "map_sha256": "12449c277d161ff7eefc91cbcb3af360cc1b052e9498ac10b3b8d1c902b0dd1d",
+    "actor_hash": "14107117960174262321",
+    "position": [
+      -60.71241760253906,
+      102.1308364868164,
+      59.549861907958984
+    ],
+    "presence": null,
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "variants": [],
+    "reserved_id": 111006,
+    "scene": "KakarikoVillage",
+    "room": null,
+    "generator": {
+      "tag": "Kakariko_Village",
+      "region": "KAKARIKO_VILLAGE",
+      "replaces": "Kak GS House Under Construction",
+      "access": "child_night_boomerang"
+    }
+  },
+  "Dodongos Cavern GS Upper Stair Chamber": {
+    "map": "Banc/DodongoCavern/DodongoCavern_Static.bcett.byml.zs",
+    "map_sha256": "065236f83e80f9b1a761a467df377c2e2e059a0ac5976229aa4206cb5dc4968d",
+    "actor_hash": "8470399761714006011",
+    "position": [
+      -48.42082214355469,
+      120.30813598632812,
+      -40.11746597290039
+    ],
+    "presence": null,
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "variants": [],
+    "reserved_id": 111007,
+    "scene": "DodongoCavern",
+    "room": 10,
+    "generator": {
+      "tag": "Dodongos_Cavern",
+      "region": "DODONGOS_CAVERN_STAIRS_UPPER",
+      "replaces": "Dodongos Cavern GS Vines Above Stairs",
+      "access": "adult_longshot"
+    }
+  },
+  "Dodongos Cavern GS Upper Dodongo Passage": {
+    "map": "Banc/DodongoCavern/DodongoCavern_Static.bcett.byml.zs",
+    "map_sha256": "065236f83e80f9b1a761a467df377c2e2e059a0ac5976229aa4206cb5dc4968d",
+    "actor_hash": "4565265801822094851",
+    "position": [
+      21.472806930541992,
+      112.4000015258789,
+      -55.92611312866211
+    ],
+    "presence": null,
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "variants": [],
+    "reserved_id": 111008,
+    "scene": "DodongoCavern",
+    "room": 18,
+    "generator": {
+      "replaces": "Dodongos Cavern GS Alcove Above Stairs",
+      "tag": "Dodongos_Cavern",
+      "region": "DODONGOS_CAVERN_FAR_BRIDGE",
+      "access": "blast_wall_token"
+    }
+  },
+  "HF GS South of Ranch Underground": {
+    "map": "Banc/HyruleField/HyruleField_Adult_Static.bcett.byml.zs",
+    "map_sha256": "8d11861fa97a0b8eecfc79b9e55de8c8659391815cc8bc8fbcc6d30a1dda14e9",
+    "actor_hash": "12007978132755687032",
+    "position": [
+      -147.92022705078125,
+      129.89300537109375,
+      322.4954833984375
+    ],
+    "presence": null,
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "variants": [
+      {
+        "map": "Banc/HyruleField/HyruleField_Child_Static.bcett.byml.zs",
+        "map_sha256": "2d558121dae8ca748be32878bbcbbd116248e3b6da2cee21f975c37f99499233",
+        "actor_hash": "12007978132755687032",
+        "position": [
+          -147.92022705078125,
+          129.89300537109375,
+          322.4954833984375
+        ],
+        "presence": null
+      }
+    ],
+    "reserved_id": 111009,
+    "scene": "HyruleField",
+    "room": null,
+    "generator": {
+      "replaces": "HF GS Stone Bridge Tree Grotto",
+      "tag": "Hyrule_Field",
+      "region": "HYRULE_FIELD",
+      "access": "bomb_grotto_token"
+    }
+  },
+  "LH GS Southwest Underground": {
+    "map": "Banc/HyruleField/HyruleField_Adult_Static.bcett.byml.zs",
+    "map_sha256": "8d11861fa97a0b8eecfc79b9e55de8c8659391815cc8bc8fbcc6d30a1dda14e9",
+    "actor_hash": "8655370827943125875",
+    "position": [
+      -295.6242370605469,
+      131.97518920898438,
+      597.7672119140625
+    ],
+    "presence": null,
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "variants": [
+      {
+        "map": "Banc/HyruleField/HyruleField_Child_Static.bcett.byml.zs",
+        "map_sha256": "2d558121dae8ca748be32878bbcbbd116248e3b6da2cee21f975c37f99499233",
+        "actor_hash": "8655370827943125875",
+        "position": [
+          -295.6242370605469,
+          131.97518920898438,
+          597.7672119140625
+        ],
+        "presence": null
+      }
+    ],
+    "reserved_id": 111010,
+    "scene": "HyruleField",
+    "room": null,
+    "generator": {
+      "replaces": "LH GS Tree",
+      "tag": "Lake_Hylia",
+      "region": "LAKE_HYLIA",
+      "access": "lake_crawl"
+    }
+  },
+  "HF GS Eastern Field Tree": {
+    "map": "Banc/HyruleField/HyruleField_Adult_Static.bcett.byml.zs",
+    "map_sha256": "8d11861fa97a0b8eecfc79b9e55de8c8659391815cc8bc8fbcc6d30a1dda14e9",
+    "actor_hash": "2177746409373494991",
+    "position": [
+      70.53002166748047,
+      167.4074249267578,
+      263.8376159667969
+    ],
+    "presence": null,
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "variants": [
+      {
+        "map": "Banc/HyruleField/HyruleField_Child_Static.bcett.byml.zs",
+        "map_sha256": "2d558121dae8ca748be32878bbcbbd116248e3b6da2cee21f975c37f99499233",
+        "actor_hash": "2177746409373494991",
+        "position": [
+          70.53002166748047,
+          167.4074249267578,
+          263.8376159667969
+        ],
+        "presence": null
+      }
+    ],
+    "reserved_id": 111011,
+    "scene": "HyruleField",
+    "room": null,
+    "generator": {
+      "replaces": "LLR GS Rain Shed",
+      "tag": "Hyrule_Field",
+      "region": "HYRULE_FIELD",
+      "access": "night_tree"
+    }
+  },
+  "HF GS Southern Field Crate": {
+    "map": "Banc/HyruleField/HyruleField_Adult_Static.bcett.byml.zs",
+    "map_sha256": "8d11861fa97a0b8eecfc79b9e55de8c8659391815cc8bc8fbcc6d30a1dda14e9",
+    "actor_hash": "9047381233010434881",
+    "position": [
+      56.51300048828125,
+      126.33322143554688,
+      342.5752258300781
+    ],
+    "presence": null,
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "variants": [],
+    "reserved_id": 111012,
+    "scene": "HyruleField",
+    "room": null,
+    "generator": {
+      "replaces": "HF GS Cow Grotto",
+      "tag": "Hyrule_Field",
+      "region": "HYRULE_FIELD",
+      "access": "marsh_crate"
+    }
+  },
+  "Shadow Temple GS Fan Passage": {
+    "map": "Banc/ShadowTemple/ShadowTemple_Static.bcett.byml.zs",
+    "map_sha256": "fbb0c6362ca480be3bfc5273e9bd059753537540ed74e07924f0fb792cd03563",
+    "actor_hash": "15564367841356014861",
+    "position": [
+      75.83562469482422,
+      53.40935134887695,
+      6.327821254730225
+    ],
+    "presence": null,
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "variants": [],
+    "reserved_id": 111013,
+    "scene": "ShadowTemple",
+    "room": 14,
+    "generator": {
+      "replaces": "Shadow Temple GS Single Giant Pot",
+      "tag": "Shadow_Temple",
+      "region": "SHADOW_TEMPLE_WIND_TUNNEL",
+      "access": "fan_token"
+    }
+  },
+  "Spirit Temple GS Central Statue Side": {
+    "map": "Banc/SpiritTemple/SpiritTemple_Static.bcett.byml.zs",
+    "map_sha256": "54d405e241c291bb424a2a780ee5cba0db00a9a6ca1fb162b8d3cb88c17b9277",
+    "actor_hash": "12959656942046734931",
+    "position": [
+      14.746406555175781,
+      115.15298461914062,
+      -68.7867660522461
+    ],
+    "presence": null,
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "variants": [],
+    "reserved_id": 111014,
+    "scene": "SpiritTemple",
+    "room": 7,
+    "generator": {
+      "replaces": "Spirit Temple GS Sun on Floor Room",
+      "tag": "Spirit_Temple",
+      "region": "SPIRIT_TEMPLE_CENTRAL_CHAMBER",
+      "access": "statue_token"
+    }
+  },
+  "Water Temple GS Room 25": {
+    "map": "Banc/WaterTemple/WaterTemple_Static.bcett.byml.zs",
+    "map_sha256": "5a7717cb6658ce61a89888f1bb2d69880bfef2d455c86b57a14ba5314de18d53",
+    "actor_hash": "4399424945134189769",
+    "position": [
+      35.07986831665039,
+      112.5,
+      -9.548903465270996
+    ],
+    "presence": null,
+    "category": "gold_skulltula",
+    "actor_type": "Enemy_Skulltula_Gold",
+    "variants": [],
+    "reserved_id": 111015,
+    "scene": "WaterTemple",
+    "room": 25,
+    "generator": {
+      "replaces": "Water Temple GS Falling Platform Room",
+      "tag": "Water_Temple",
+      "region": "WATER_TEMPLE_CRACKED_WALL",
+      "access": "middle_water_wall"
+    }
+  }
+}

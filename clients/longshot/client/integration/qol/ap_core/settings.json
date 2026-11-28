@@ -1,0 +1,14 @@
+{
+  "shuffle_chests": true,
+  "shuffle_pots": true,
+  "shuffle_crates": true,
+  "shuffle_grass": true,
+  "shuffle_trees": true,
+  "shuffle_beehives": false,
+  "shuffle_skulltulas": false,
+  "shuffle_kokiri_sword": true,
+  "dungeon_rewards": "vanilla",
+  "waterfall": "song_once",
+  "goal": "ganon",
+  "trial_master_medals": "all_three"
+}

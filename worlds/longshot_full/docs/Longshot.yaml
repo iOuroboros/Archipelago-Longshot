@@ -1,0 +1,1203 @@
+# Q. What is this file?
+# A. This file contains options which allow you to configure your multiworld experience while allowing
+#    others to play how they want as well.
+#
+# Q. How do I use it?
+# A. The options in this file are weighted. This means the higher number you assign to a value, the
+#    more chances you have for that option to be chosen. For example, an option like this:
+#
+#    map_shuffle:
+#      on: 5
+#      off: 15
+#
+#    Means you have 5 chances for map shuffle to occur, and 15 chances for map shuffle to be turned
+#    off.
+#
+# Q. I've never seen a file like this before. What characters am I allowed to use?
+# A. This is a .yaml file. You are allowed to use most characters.
+#    To test if your yaml is valid or not, you can use this website:
+#        http://www.yamllint.com/
+#    You can also verify that your Archipelago options are valid at this site:
+#        https://archipelago.gg/check
+
+# Your name in-game, limited to 16 characters.
+#     {player} will be replaced with the player's slot number.
+#     {PLAYER} will be replaced with the player's slot number, if that slot number is greater than 1.
+#     {number} will be replaced with the counter value of the name.
+#     {NUMBER} will be replaced with the counter value of the name, if the counter value is greater than 1.
+name: Player{number}
+
+# Used to describe your yaml. Useful if you have multiple files.
+description: Default Longshot (Full Logic Development) Template
+
+game: Longshot (Full Logic Development)
+requires:
+  version: 0.6.7 # Version of Archipelago required for this yaml to work as expected.
+  game:
+    Longshot (Full Logic Development): 0.1.43 # Version of the world required for this yaml to work as expected.
+
+Longshot (Full Logic Development):
+  ################
+  # Game Options #
+  ################
+  progression_balancing:
+    # A system that can move progression earlier, to try and prevent the player from getting stuck and bored early.
+    # 
+    # A lower setting means more getting stuck. A higher setting means less getting stuck.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 99
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-99: 0 # random value between 0 and 99
+    disabled: 0 # equivalent to 0
+    normal: 50 # equivalent to 50
+    extreme: 0 # equivalent to 99
+
+  accessibility:
+    # Set rules for reachability of your items/locations.
+    # 
+    # **Full:** ensure everything can be reached and acquired.
+    # 
+    # **Minimal:** ensure what is needed to reach your goal can be acquired.
+    full: 50
+    minimal: 0
+
+  ###########
+  # Victory #
+  ###########
+  goal:
+    # STATUS: Ganon / Ganon and all three Master Medals are exported in the seed and server contract.
+    # LOGIC: Ganon is mandatory; medal events additionally require original boss clears, time travel and returning home.
+    # NATIVE: saved Ganon marker and three rematch award flags; isolated save-bound victory observer sends AP completion.
+    # TESTED: real AP server with simulated game mailbox, native asset validation, C event-read guards and restart persistence.
+    # REMAINING: actual native ending/Hall of Fallen Foes tests and integration with the full-world reward runtime.
+    # The full-world package remains development-only; the extended rematch rules are conservative and not gameplay-verified.
+    # 
+    # Ganon: defeat the real final Ganon.
+    # 
+    #     Ganon and medals: also complete all three Hall of Fallen Foes trials.
+    #     Castle entry, Ganondorf and dream rematches alone never complete the world.
+    #     The extra medals are local completion events, never shuffled rewards.
+    ganon: 50
+    ganon_and_medals: 0
+
+  skip_ganon_castle_descent:
+    # Generator and native event routing implemented. Final arena arrival awaits in-game verification.
+    # 
+    # After defeating Ganondorf, go directly to the final arena and skip the timed escape with Zelda.
+    #     Off keeps the normal descent. Both settings require defeating Ganon.
+    'false': 50
+    'true': 0
+
+  ###############
+  # Area Access #
+  ###############
+  closed_forest:
+    # STATUS: Generator access logic implemented; restrictive/open configurations tested.
+    # GAME TESTS: the existing open-forest/open-Door-of-Time access patches worked.
+    # BINDING: all forest and Door modes compile; song_only checks the learned song plus either ocarina and retains actual song input.
+    # REMAINING: combined in-game validation and full-world integration.
+    # 
+    # On - Kokiri Sword & Deku Shield are required to access the Deku Tree, and completing the Deku Tree is required to access the Lost Woods Bridge Exit.
+    #     Deku Only - Kokiri boy no longer blocks the path to the Bridge but Mido still requires the Kokiri Sword and Deku Shield to access the tree.
+    #     Off - Mido no longer blocks the path to the Deku Tree. Kokiri boy no longer blocks the path out of the forest.
+    'on': 0
+    deku_only: 0
+    'off': 50
+
+  kakariko_gate:
+    # STATUS: Generator access rules and native access-test profile binding implemented.
+    # NATIVE: closed preserves original resources; open patches the gate/entrance controls.
+    # REMAINING: new patches require in-game validation; full-world integration remains pending.
+    # 
+    # Closed - The gate will remain closed until Zelda's Letter is shown to the guard.
+    #     Open - The gate is always open. The Happy Mask Shop will open immediately after obtaining Zelda's Letter.
+    closed: 0
+    open: 50
+
+  door_of_time:
+    # STATUS: Generator access logic implemented; restrictive/open configurations tested.
+    # GAME TESTS: the existing open-forest/open-Door-of-Time access patches worked.
+    # BINDING: all forest and Door modes compile; song_only checks the learned song plus either ocarina and retains actual song input.
+    # REMAINING: combined in-game validation and full-world integration.
+    # 
+    # Closed - The Ocarina of Time, the Song of Time and all three Spiritual Stones are required to open the Door of Time.
+    #     Song only - Play the Song of Time in front of the Door of Time to open it.
+    #     Open - The Door of Time is permanently open with no requirements.
+    closed: 0
+    song_only: 0
+    open: 50
+
+  zoras_fountain:
+    # STATUS: SoH generator rules implemented for all three modes.
+    # NATIVE: open changes the child King Zora schedule; closed_as_child retains native behavior. All 29 base/quest schedules inspected.
+    # EXPERIMENTAL: closed compiles letter-dependent adult anchors and a private red-ice spawn-position hook in both adult maps.
+    # PRESERVED: letter/tunic/trade event code, quest flags, actor save identities and original thaw logic.
+    # REMAINING: native anchor selection while frozen/thawed, collision, thaw-event framing and reward tests; all modes require gameplay verification.
+    # 
+    # Closed - King Zora obstructs the way to Zora's Fountain. Ruto's Letter must be shown as child Link in order to move him in both time periods.
+    #     Closed as child - Ruto's Letter is only required to move King Zora as child Link. Zora's Fountain starts open as adult.
+    #     Open - King Zora has already mweeped out of the way in both time periods. Ruto's Letter is removed from the item pool.
+    closed: 0
+    closed_as_child: 50
+    open: 0
+
+  sleeping_waterfall:
+    # STATUS: Generator rules and rolled-setting native profile compiler connected.
+    # MODES: closed, open, song_once; song_once retains the Lullaby requirement in logic.
+    # REMAINING: mode-specific in-game validation and full-world integration.
+    # 
+    # Closed:
+    #     Sleeping Waterfall obstructs the entrance to Zora's Domain. Zelda's Lullaby must be played in order to open it.
+    # 
+    #     Open: 
+    #     Sleeping Waterfall is always open. Link may always enter Zora's Domain and Zelda's Lullaby is not required to enter Zora's Domain.
+    #     
+    # Song once - Play Zelda's Lullaby once; the native waterfall then stays open for both ages.
+    closed: 50
+    open: 0
+    song_once: 0
+
+  jabu_jabu:
+    # STATUS: Generator access rules and native access-test profile binding implemented.
+    # NATIVE: closed preserves original resources; open patches the gate/entrance controls.
+    # REMAINING: new patches require in-game validation; full-world integration remains pending.
+    # 
+    # Closed - A fish is required to open Jabu-Jabu's mouth.
+    #     Open - Jabu-Jabu's mouth opens without the need for a fish.
+    closed: 50
+    open: 0
+
+  enable_all_tricks:
+    # STATUS: SoH option and associated generator code ported.
+    # COVERAGE: broad logic tests passed; this is not an exhaustive test of every value or combination.
+    # REMAINING: full-world YAML-to-game integration and option-specific gameplay verification.
+    # 
+    # Bypass the individual trick or glitch selections below and enable all of them.
+    'false': 50
+    'true': 0
+
+  tricks_in_logic:
+    # STATUS: SoH option and associated generator code ported.
+    # COVERAGE: broad logic tests passed; this is not an exhaustive test of every value or combination.
+    # REMAINING: full-world YAML-to-game integration and option-specific gameplay verification.
+    # 
+    # Define what tricks or glitches are considered in logic. For more information on what each trick does, check the Longshot (Full Logic Development) Randomizer -> Tricks/Glitches settings.
+    # Trick names: Visible Collision, Grottos Without Agony, Fewer Tunic Requirements, Rusted Switches, Flaming Chests, Damage Boost Simple, Hover Boost Simple, Bombchu Beehives, Blue Fire Mud Walls, Open Underwater Chest, KF Adult GS, LW Bridge, LW Mido Backflip, LW GS Bean, HC Storms GS, HF Big Poe Without Epona, Kak Man On Roof, Kak Tower GS, Kak Adult Windmill PoH, Kak Child Windmill PoH, Kak Rooftop GS, GY PoH, GY Child Dampe Race PoH, GY Shadow Fire Arrows, DMT Soil GS, DMT Bombable, DMT Hookshot Lower GS, DMT Hovers Lower GS, DMT Bean Lower GS, DMT JS Lower GS, DMT Climb Hovers, DMT Upper GS, GC Pot, GC Pot Strength, GC Rolling Strength, GC Leftmost, GC Grotto, GC Link Goron Dins, DMC Hover Bean PoH, DMC Bolero Jump, DMC Boulder JS, DMC Boulder Skip, ZR Lower, ZR Upper, ZR Hover, ZR Cucco, ZD King Zora Skip, ZD GS, ZF Great Fairy Without Explosives, LH Lab Wall GS, LH Lab Diving, LH Water Hookshot, Pass Guards With Nothing, GF Jump, GF Warrior With Difficult Weapon, GF Ledge Clip into GTG, HW Crossing, Lens HW, HW Reverse, Colossus GS, Deku B1 Skip, Deku B1 Bow Webs, Deku B1 Backflip Over Spiked Log, DC Scarecrow GS, DC Vines GS, DC Stairs With Bow, DC Slingshot Skip, DC Scrub Room, DC Jump, DC Hammer Floor, DC Dodongo Chu, Jabu Alcove Jump Dive, Jabu Boss Hover, Jabu Near Boss Ranged, Jabu Near Boss Explosives, Lens BotW, BotW Child Deadhand, BotW Basement, Forest First GS, Forest Outdoors East GS, Forest Vines, Forest Outdoors Ledge, Forest Doorframe, Forest Outside Backdoor, Forest Outdoors Hearts Boomerang, Fire Boss Door Jump, Fire SoT, Fire Strength, Fire Scarecrow, Fire Flame Maze, Water Longshot Torch, Water Cracked Wall Hovers, Water Cracked Wall, Water BK Region, Water North Basement Ledge Jump, Water BK Jump Dive, Water FW Central GS, Water Irons Central GS, Water Central Bow, Water Hookshot Falling Platform GS, Water Rang Falling Platform GS, Water River GS, Water Dragon Jump Dive, Water Adult Dragon, Water Child Dragon, Water Morpha Without Hookshot, Lens Shadow, Lens Shadow Platform, Lens Bongo, Shadow Umbrella Hover, Shadow Umbrella Clip, Shadow Umbrella GS, Shadow Freestanding Key, Shadow Statue, Shadow Bongo, Lens Spirit, Spirit Child Chu, Spirit Lobby GS, Spirit Lower Adult Switch, Spirit Lobby Jump, Spirit Platform Hookshot, Spirit Map Chest, Spirit Sun Chest, Spirit Wall, Ice Block GS, Lens GTG, GTG Without Hookshot, GTG Fake Wall, Lens Ganon, Ganon Spirit Trial Hookshot, Damage Boost, Ground Jump, Ground Jump Hard, Hookshot Extension, Bottom of the Well Navi Dive, Lost Wood Navi Dive
+    []
+
+  ##################
+  # World Settings #
+  ##################
+  starting_age:
+    # STATUS: SoH generation age rules implemented, including forced-child-start rules.
+    # NATIVE: child startup supported; experimental adult new-game arrival in the courtyard outside the Temple of Time.
+    # DOOR: The starting route preserves the rolled door mode. Restricted-door adult starts still need gameplay validation.
+    # INVENTORY: final AP starting inventory only; Link's Pocket reward remains a separate AP transaction.
+    # REMAINING: native spawn/equipment/age-return tests and full-world save binding; no gameplay verification claimed.
+    # 
+    # Decide whether to start as child Link or adult Link.
+    #     Child Link starts in Link's House in Kokiri Forest.
+    #     Adult Link starts in the courtyard outside the Temple of Time.
+    #     CAUTION: When "Closed Forest" is set to "On" or "Door of Time" is set to closed with either "Shuffle Dungeon Rewards" set to "Off" or "Shuffle Ocarinas" set to "Off,"
+    #     this option will be forced to child.
+    child: 50
+    adult: 0
+
+  starting_hearts:
+    # STATUS: Final AP precollected inventory is exported and checked against server slot data.
+    # NATIVE: partial new-save compiler covers equipment, songs, progressive upgrades, health and dungeon-targeted starting items.
+    # TESTED: 28 generation scenarios; 24 startup plans compile and 4 explicitly remain pending; 75 actor mappings, 20 health configurations and 44 dungeon-item cases validated statically.
+    # REMAINING: unsupported loadouts are refused; ammo/refills, general save binding and gameplay verification remain pending.
+    # 
+    # Specify the number of starting hearts Link will have. Modifies how many Heart Containers and Heart Pieces are in the pool.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 20
+    3: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-20: 0 # random value between 1 and 20
+
+  fortress_carpenters:
+    # STATUS: SoH generator supports Normal / Fast / Free. Longshot Fast requires only the retained rescue and one fortress key.
+    # NATIVE: Normal preserves native rescue; Free new-save fields and cell bypass implemented, with card from AP starting inventory.
+    # EXPERIMENTAL: Fast pre-rescues three native carpenters and retains NPC016, its guard, key and rescue flow. SoH route equivalence is not verified.
+    # TESTED: generated seed and actual rescue-rule tests, static assets and combined asset builds; native gameplay is unverified.
+    # PRESERVED: later Spirit Temple quest, rewards, dungeon keys and existing AP receipt fields.
+    # REMAINING: Fast route verification; full-world AP key/reward interception, save binding and combined native gameplay verification.
+    # 
+    # Sets the state of the carpenters captured by Gerudo in Gerudo Fortress, and with it the number of guards that spawn.
+    #     Normal - All 4 carpenters are required to be saved.
+    #     Fast - Only the bottom left carpenter requires rescuing.
+    #     Free - The bridge is repaired from the start, and Nabooru cannot spawn.
+    normal: 0
+    fast: 50
+    free: 0
+
+  rainbow_bridge:
+    # STATUS: SoH generator requirements ported; rolled native bridge conditions implemented for all seven modes, including completed dungeons and tokens.
+    # NATIVE: reads saved acquisition flags; preserves the native opening event and does not award items or complete Ganon.
+    # VANILLA: requires Shadow/Spirit medallions, Light Arrows, Bow and a magic blessing in adult Ganon Castle.
+    # DUNGEONS: uses eight saved blue-warp quest completions, independently of shuffled rewards.
+    # REMAINING: in-game validation and full-world integration; Ganon reporting remains pending.
+    # 
+    # Alters the requirements to open the bridge to Ganon's Castle.
+    #     Vanilla - Obtain the Shadow Medallion, Spirit Medallion and Light Arrows.
+    #     Always open - No requirements.
+    #     Stones - Obtain the specified amount of Spiritual Stones.
+    #     Medallions - Obtain the specified amount of medallions.
+    #     Dungeon rewards - Obtain the specified total sum of Spiritual Stones or medallions.
+    #     Dungeons - Complete the specified amount of dungeons. Dungeons are considered complete after stepping in to the blue warp after the boss.
+    #     Tokens - Obtain the specified amount of Gold Skulltula Tokens.
+    vanilla: 50
+    always_open: 0
+    stones: 0
+    medallions: 0
+    dungeon_rewards: 0
+    dungeons: 0
+    tokens: 0
+
+  rainbow_bridge_stones_required:
+    # STATUS: SoH generator requirements ported; rolled native bridge conditions implemented for all seven modes, including completed dungeons and tokens.
+    # NATIVE: reads saved acquisition flags; preserves the native opening event and does not award items or complete Ganon.
+    # VANILLA: requires Shadow/Spirit medallions, Light Arrows, Bow and a magic blessing in adult Ganon Castle.
+    # DUNGEONS: uses eight saved blue-warp quest completions, independently of shuffled rewards.
+    # REMAINING: in-game validation and full-world integration; Ganon reporting remains pending.
+    # 
+    # If Rainbow Bridge is set to Stones, this is how many Spiritual Stones are required to open it.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 3
+    3: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-3: 0 # random value between 1 and 3
+
+  rainbow_bridge_medallions_required:
+    # STATUS: SoH generator requirements ported; rolled native bridge conditions implemented for all seven modes, including completed dungeons and tokens.
+    # NATIVE: reads saved acquisition flags; preserves the native opening event and does not award items or complete Ganon.
+    # VANILLA: requires Shadow/Spirit medallions, Light Arrows, Bow and a magic blessing in adult Ganon Castle.
+    # DUNGEONS: uses eight saved blue-warp quest completions, independently of shuffled rewards.
+    # REMAINING: in-game validation and full-world integration; Ganon reporting remains pending.
+    # 
+    # If Rainbow Bridge is set to Medallions, this is how many medallions are required to open it.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 6
+    6: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-6: 0 # random value between 1 and 6
+
+  rainbow_bridge_dungeon_rewards_required:
+    # STATUS: SoH generator requirements ported; rolled native bridge conditions implemented for all seven modes, including completed dungeons and tokens.
+    # NATIVE: reads saved acquisition flags; preserves the native opening event and does not award items or complete Ganon.
+    # VANILLA: requires Shadow/Spirit medallions, Light Arrows, Bow and a magic blessing in adult Ganon Castle.
+    # DUNGEONS: uses eight saved blue-warp quest completions, independently of shuffled rewards.
+    # REMAINING: in-game validation and full-world integration; Ganon reporting remains pending.
+    # 
+    # If Rainbow Bridge is set to Dungeon Rewards, this is how many dungeon rewards are required to open it.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 9
+    9: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-9: 0 # random value between 1 and 9
+
+  rainbow_bridge_dungeons_required:
+    # STATUS: SoH generator requirements ported; rolled native bridge conditions implemented for all seven modes, including completed dungeons and tokens.
+    # NATIVE: reads saved acquisition flags; preserves the native opening event and does not award items or complete Ganon.
+    # VANILLA: requires Shadow/Spirit medallions, Light Arrows, Bow and a magic blessing in adult Ganon Castle.
+    # DUNGEONS: uses eight saved blue-warp quest completions, independently of shuffled rewards.
+    # REMAINING: in-game validation and full-world integration; Ganon reporting remains pending.
+    # 
+    # If Rainbow Bridge is set to Dungeons, this is how many completed dungeons are required to open it.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 8
+    8: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-8: 0 # random value between 1 and 8
+
+  rainbow_bridge_skull_tokens_required:
+    # STATUS: SoH generator requirements ported; rolled native bridge conditions implemented for all seven modes, including completed dungeons and tokens.
+    # NATIVE: reads saved acquisition flags; preserves the native opening event and does not award items or complete Ganon.
+    # VANILLA: requires Shadow/Spirit medallions, Light Arrows, Bow and a magic blessing in adult Ganon Castle.
+    # DUNGEONS: uses eight saved blue-warp quest completions, independently of shuffled rewards.
+    # REMAINING: in-game validation and full-world integration; Ganon reporting remains pending.
+    # 
+    # If Rainbow Bridge is set to Tokens, this is how many Gold Skulltula Tokens are required to open it.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    50: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
+  medallion_locked_trials:
+    # STATUS: SoH entrance logic and six native trial-door asset bindings implemented.
+    # TESTED: 12 generated seeds, 4608 medal/strength entrance assertions, six static asset configurations and an independent AINB parser.
+    # PRESERVED: selected trial barriers, Light Trial strength rock and enemy locks, rewards and saved receipt flags.
+    # REMAINING: native gameplay verification and full-world integration; these tests do not certify a playable full-world seed.
+    # 
+    # Doors to trials will be barred until their corresponding medallion is acquired.
+    'false': 50
+    'true': 0
+
+  ganons_trials:
+    # STATUS: Generator selection and native new-save barrier defaults connected.
+    # BINDING: uses the exact server-selected trials; no local reroll or reward grants.
+    # REMAINING: combined in-game validation and full-world integration; Ganon reporting remains pending.
+    # 
+    # Sets the number of Ganon's Trials required to dispel the barrier.
+    #     Skip - No trials are required and the barrier is already dispelled.
+    #     Set Number - Select a number of trials that will be required. The required trials will be chosen randomly.
+    skip: 50
+    set_number: 0
+
+  ganons_trials_count:
+    # STATUS: Generator selection and native new-save barrier defaults connected.
+    # BINDING: uses the exact server-selected trials; no local reroll or reward grants.
+    # REMAINING: combined in-game validation and full-world integration; Ganon reporting remains pending.
+    # 
+    # Sets how many of Ganon's Trials are required to dispel the barrier.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 6
+    6: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-6: 0 # random value between 0 and 6
+
+  #################
+  # Shuffle Items #
+  #################
+  shuffle_songs:
+    # STATUS: SoH option and associated generator code ported.
+    # COVERAGE: broad logic tests passed; this is not an exhaustive test of every value or combination.
+    # REMAINING: full-world YAML-to-game integration and option-specific gameplay verification.
+    # 
+    # Shuffles songs into the item pool.
+    #     Off - Songs will appear at their vanilla locations.
+    #     Song Locations - Songs will only appear at locations that normally teach songs.
+    #     Dungeon rewards - Songs appear after beating a major dungeon boss.
+    #         The 4 remaining songs are located at:
+    #         - Zelda's Lullaby location
+    #         - Ice Cavern's Serenade of Water location
+    #         - Bottom of the Well Lens of Truth location
+    #         - Gerudo Training Ground Ice Arrows Location
+    #     Anywhere - Songs can appear at any location.
+    'off': 0
+    song_locations: 50
+    dungeon_rewards: 0
+    anywhere: 0
+
+  shuffle_skull_tokens:
+    # COVERAGE: 100 distinct remake Gold Skulltulas across the overworld and dungeons.
+    # Child and adult records for one spider share a check. The marsh grotto requires a child visit before the adult crate.
+    # The 100-token House of Skulltula reward is configured separately. Full-world gameplay verification is pending.
+    # 
+    # Shuffles Gold Skulltula Tokens into the item pool. This means Gold Skulltulas can contain other items as well.
+    #     Off - GS tokens will not be shuffled.
+    #     Dungeons - Only shuffle GS tokens that are within dungeons.
+    #     Overworld - Only shuffle GS tokens that are outside of dungeons.
+    #     All Tokens - Shuffle all 100 GS tokens.
+    'off': 50
+    dungeon: 0
+    overworld: 0
+    all: 0
+
+  skulls_sun_song:
+    # STATUS: SoH option and associated generator code ported.
+    # COVERAGE: broad logic tests passed; this is not an exhaustive test of every value or combination.
+    # REMAINING: full-world YAML-to-game integration and option-specific gameplay verification.
+    # 
+    # All Gold Skulltulas that require nighttime to appear will only be expected to be collected after getting Sun's Song.
+    'false': 50
+    'true': 0
+
+  shuffle_freestanding_items:
+    # STATUS: SoH option and associated generator code ported.
+    # COVERAGE: broad logic tests passed; this is not an exhaustive test of every value or combination.
+    # REMAINING: full-world YAML-to-game integration and option-specific gameplay verification.
+    # 
+    # Freestanding rupees & hearts are shuffled to random items. Freestanding heart pieces and small keys are already shuffled by default.
+    #     Off - Freestanding rupees & hearts will not be shuffled.
+    #     Dungeons - Only freestanding rupees & hearts that are within dungeons will be shuffled.
+    #     Overworld - Only freestanding rupees & hearts that are outside of dungeons will be shuffled.
+    #     All - Shuffle all freestanding rupees & hearts.
+    'off': 50
+    dungeon: 0
+    overworld: 0
+    all: 0
+
+  shuffle_kokiri_sword:
+    # STATUS: Generator shuffle implemented; native chest replacement and remote Sword delivery worked in pilots.
+    # REMAINING: apply this full-world YAML option through the general item/location integration.
+    # 
+    # Shuffles the Kokiri Sword into the item pool.
+    #     This will require the use of Deku Sticks until the Kokiri Sword is found.
+    'false': 50
+    'true': 0
+
+  shuffle_master_sword:
+    # Off gives the Master Sword and Light Medallion at the first awakening. On keeps the Light Medallion there and places the sword elsewhere. Adult starts receive the post-awakening rewards on arrival.
+    # 
+    # Shuffles the Master Sword into the item pool.
+    #     If you haven't found the Master Sword before facing Ganon, you won't receive it during the fight.
+    'false': 50
+    'true': 0
+
+  shuffle_fairy_ocarina:
+    # Separate named items. Either instrument enables free play. A later Fairy Ocarina preserves the Ocarina of Time.
+    # 
+    # On places the Fairy Ocarina in the pool. Off keeps it with Saria on the forest bridge.
+    'false': 50
+    'true': 0
+
+  shuffle_ocarina_of_time:
+    # Separate named items. Either instrument enables free play. A later Fairy Ocarina preserves the Ocarina of Time.
+    # 
+    # On places the Ocarina of Time in the pool. Off keeps it at the Hyrule Field moat.
+    'false': 50
+    'true': 0
+
+  shuffle_gerudo_membership_card:
+    # STATUS: SoH option and associated generator code ported.
+    # COVERAGE: broad logic tests passed; this is not an exhaustive test of every value or combination.
+    # REMAINING: full-world YAML-to-game integration and option-specific gameplay verification.
+    # 
+    # Shuffles the Gerudo Membership Card into the item pool.
+    #     The Gerudo Membership Card is required to enter the Gerudo Training Ground, opening the gate to Haunted Wasteland and the Horseback Archery minigame.
+    'false': 50
+    'true': 0
+
+  shuffle_deku_stick_bag:
+    # STATUS: SoH option and associated generator code ported.
+    # COVERAGE: broad logic tests passed; this is not an exhaustive test of every value or combination.
+    # REMAINING: full-world YAML-to-game integration and option-specific gameplay verification.
+    # 
+    # Shuffles the Deku Stick bag into the item pool. The Deku Stick bag is required to hold Deku Sticks.
+    'false': 50
+    'true': 0
+
+  ############################
+  # Shuffle NPCs & Merchants #
+  ############################
+  shuffle_shops:
+    # STATUS: Shop stock, generated prices and wallet requirements implemented in the generator.
+    # WALLETS: native capacities retained at 200 / 500 / 1000; affordability logic matches these limits.
+    # TESTED: 24 shop generations with native wallet limits, including prices and beatability.
+    # NATIVE: ordinary stock has private shelf actors, matching prices, vendor tables and Bomb Bag purchase guards; asset validation passed.
+    # AP PURCHASES: experimental vendor/slot routing, confirmation, exact-price/payment checks, saved intent and one-time receipt compiled.
+    # REMAINING: live charging/grant/save tests, shelf names/models, intent reconciliation, age access and full-world remote delivery.
+    # 
+    # Shuffle shop items amongst the different shops.
+    'false': 50
+    'true': 0
+
+  shuffle_shops_item_amount:
+    # STATUS: Shop stock, generated prices and wallet requirements implemented in the generator.
+    # WALLETS: native capacities retained at 200 / 500 / 1000; affordability logic matches these limits.
+    # TESTED: 24 shop generations with native wallet limits, including prices and beatability.
+    # NATIVE: ordinary stock has private shelf actors, matching prices, vendor tables and Bomb Bag purchase guards; asset validation passed.
+    # AP PURCHASES: experimental vendor/slot routing, confirmation, exact-price/payment checks, saved intent and one-time receipt compiled.
+    # REMAINING: live charging/grant/save tests, shelf names/models, intent reconciliation, age access and full-world remote delivery.
+    # 
+    # If Shuffle Shops is on, set how many shop items in each shop will be replaced by an entirely random item with a random price.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 7
+    4: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-7: 0 # random value between 0 and 7
+
+  shuffle_shops_minimum_price:
+    # STATUS: Shop stock, generated prices and wallet requirements implemented in the generator.
+    # WALLETS: native capacities retained at 200 / 500 / 1000; affordability logic matches these limits.
+    # TESTED: 24 shop generations with native wallet limits, including prices and beatability.
+    # NATIVE: ordinary stock has private shelf actors, matching prices, vendor tables and Bomb Bag purchase guards; asset validation passed.
+    # AP PURCHASES: experimental vendor/slot routing, confirmation, exact-price/payment checks, saved intent and one-time receipt compiled.
+    # REMAINING: live charging/grant/save tests, shelf names/models, intent reconciliation, age access and full-world remote delivery.
+    # 
+    # If Shuffle Shops is on, set the minimum price of randomized shop items. Final price will be rounded down to multiples of 5.
+    #     Shuffled vanilla shop items will keep their vanilla price regardless of what's chosen here.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 999
+    10: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-999: 0 # random value between 0 and 999
+
+  shuffle_shops_maximum_price:
+    # STATUS: Shop stock, generated prices and wallet requirements implemented in the generator.
+    # WALLETS: native capacities retained at 200 / 500 / 1000; affordability logic matches these limits.
+    # TESTED: 24 shop generations with native wallet limits, including prices and beatability.
+    # NATIVE: ordinary stock has private shelf actors, matching prices, vendor tables and Bomb Bag purchase guards; asset validation passed.
+    # AP PURCHASES: experimental vendor/slot routing, confirmation, exact-price/payment checks, saved intent and one-time receipt compiled.
+    # REMAINING: live charging/grant/save tests, shelf names/models, intent reconciliation, age access and full-world remote delivery.
+    # 
+    # If Shuffle Shops is on, set the maximum price of randomized shop items. Final price will be rounded down to multiples of 5.
+    #     If this is set below the minimum, this option will be set to whatever the minimum is set to.
+    #     Shuffled vanilla shop items will keep their vanilla price regardless of what's chosen here.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 999
+    250: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-999: 0 # random value between 0 and 999
+
+  shop_affordable_prices:
+    # STATUS: Shop stock, generated prices and wallet requirements implemented in the generator.
+    # WALLETS: native capacities retained at 200 / 500 / 1000; affordability logic matches these limits.
+    # TESTED: 24 shop generations with native wallet limits, including prices and beatability.
+    # NATIVE: ordinary stock has private shelf actors, matching prices, vendor tables and Bomb Bag purchase guards; asset validation passed.
+    # AP PURCHASES: experimental vendor/slot routing, confirmation, exact-price/payment checks, saved intent and one-time receipt compiled.
+    # REMAINING: live charging/grant/save tests, shelf names/models, intent reconciliation, age access and full-world remote delivery.
+    # 
+    # After choosing a price range, set it to the affordable amount based on the wallet requirement.
+    #     Affordable prices per native tier: starter=1, adult=201, giant=501
+    #     Use this to enable wallet tier locking, but making shop items not as expensive as they could be.
+    'false': 50
+    'true': 0
+
+  shuffle_scrubs:
+    # STATUS: remake vendor placements, prices and one-time purchase receipts compiled.
+    # COVERAGE: up to 15 distinct main-world Business Scrubs and four standalone merchants. Windows gameplay verification pending.
+    # 
+    # Shuffle the remake's Business Scrub purchases.
+    # Off - Keep each scrub's normal appearance, dialogue, stock, price and repeat-purchase behavior. Scrubs give no Archipelago checks.
+    # One-Time Only - Shuffle the three one-time scrub offers.
+    # All - Shuffle all 15 main-world scrub seller positions.
+    'off': 50
+    one_time_only: 0
+    all: 0
+
+  shuffle_scrubs_minimum_price:
+    # STATUS: remake vendor placements, prices and one-time purchase receipts compiled.
+    # COVERAGE: up to 15 distinct main-world Business Scrubs and four standalone merchants. Windows gameplay verification pending.
+    # 
+    # If Shuffle Scrubs is on, set their minimum price. Final price will be rounded down to multiples of 5.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 999
+    10: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-999: 0 # random value between 0 and 999
+
+  shuffle_scrubs_maximum_price:
+    # STATUS: remake vendor placements, prices and one-time purchase receipts compiled.
+    # COVERAGE: up to 15 distinct main-world Business Scrubs and four standalone merchants. Windows gameplay verification pending.
+    # 
+    # If Shuffle Scrubs is on, set their maximum price. Final price will be rounded down to multiples of 5.
+    #     If this is set below the minimum, this option will be set to whatever the minimum is set to.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 999
+    90: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-999: 0 # random value between 0 and 999
+
+  scrub_affordable_prices:
+    # STATUS: remake vendor placements, prices and one-time purchase receipts compiled.
+    # COVERAGE: up to 15 distinct main-world Business Scrubs and four standalone merchants. Windows gameplay verification pending.
+    # 
+    # After choosing a price range, set it to the affordable amount based on the wallet requirement.
+    #     Affordable prices per native tier: starter=1, adult=201, giant=501
+    #     Use this to enable wallet tier locking, but making shop items not as expensive as they could be.
+    'false': 50
+    'true': 0
+
+  shuffle_beehives:
+    # STATUS: Seven existing Kakariko grotto hives have individual IDs and a bomb-cover access rule.
+    # GAME: Each hive has a native reward and receipt shared across its three map variants.
+    # REMAINING: Verify cover access, native drops and persistence in a full-world gameplay session.
+    # 
+    # Shuffle all beehives.
+    'false': 50
+    'true': 0
+
+  shuffle_cows:
+    # STATUS: SoH option and associated generator code ported.
+    # COVERAGE: broad logic tests passed; this is not an exhaustive test of every value or combination.
+    # REMAINING: full-world YAML-to-game integration and option-specific gameplay verification.
+    # 
+    # Randomize what cows will give when playing Epona's Song for them for the first time.
+    'false': 50
+    'true': 0
+
+  shuffle_pots:
+    # 489 breakable-pot checks across both scopes. Nine escape-route checks require playing the castle descent.
+    # Controller-owned and rematch pots keep their native spawn and refill routes. Expanded coverage awaits Windows gameplay testing.
+    # 
+    # Pots will drop a randomized item the first time they're broken and collected. This does not include the flying pots.
+    #     With this option enabled, Ganon's boss key door is moved further up the stairs to allow access to the pots before obtaining Ganon's Boss Key.
+    #     Off - Pots will not be shuffled.
+    #     Dungeons - Only shuffle pots that are within dungeons.
+    #     Overworld - Only shuffle pots that are outside of dungeons.
+    #     All Pots - Shuffle all pots.
+    'off': 50
+    dungeon: 0
+    overworld: 0
+    all: 0
+
+  shuffle_crates:
+    # Remake coverage includes 43 breakable crate locations. Physical variants of a shared check have one receipt.
+    # Off uses ordinary drops. Expanded coverage has native asset checks and still needs in-game verification.
+    # 
+    # Large and small crates will drop a randomized item the first time they're broken and collected.
+    #     Off - Crates will not be shuffled.
+    #     Dungeons - Only shuffle crates that are within dungeons.
+    #     Overworld - Only shuffle crates that are outside of dungeons.
+    #     All Crates - Shuffle all crates.
+    'off': 50
+    dungeon: 0
+    overworld: 0
+    all: 0
+
+  shuffle_trees:
+    # Remake coverage includes 53 tree locations. Physical variants of a shared check have one receipt.
+    # Off uses ordinary drops. Expanded coverage has native asset checks and still needs in-game verification.
+    # 
+    # Trees will contain randomized items which are dropped the first time the player rolls into one.
+    #     Trees will have a special appearance when carrying randomized items.
+    # 
+    #     Some trees are dependent on Link's age, such as some trees in Hyrule Field.
+    #     Two trees at Hyrule Castle are only shuffled with No Logic.
+    'false': 50
+    'true': 0
+
+  shuffle_merchants:
+    # STATUS: remake vendor placements, prices and one-time purchase receipts compiled.
+    # COVERAGE: up to 15 distinct main-world Business Scrubs and four standalone merchants. Windows gameplay verification pending.
+    # 
+    # This setting governs if the Bean Salesman, Medigoron, Granny and the Carpet Salesman sell a random item.
+    #     Beans Merchant Only - Only the Bean Salesman will have a check, and a pack of Magic Beans will be added to the item pool.
+    #     All But Beans - Medigoron, Granny and the Carpet Salesman will have checks.
+    #     All - Apply both effects.
+    'off': 50
+    bean_merchant_only: 0
+    all_but_beans: 0
+    all: 0
+
+  shuffle_merchants_minimum_price:
+    # STATUS: remake vendor placements, prices and one-time purchase receipts compiled.
+    # COVERAGE: up to 15 distinct main-world Business Scrubs and four standalone merchants. Windows gameplay verification pending.
+    # 
+    # If Shuffle Merchants is on, set their minimum price. Final price will be rounded down to multiples of 5.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 999
+    10: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-999: 0 # random value between 0 and 999
+
+  shuffle_merchants_maximum_price:
+    # STATUS: remake vendor placements, prices and one-time purchase receipts compiled.
+    # COVERAGE: up to 15 distinct main-world Business Scrubs and four standalone merchants. Windows gameplay verification pending.
+    # 
+    # If Shuffle Merchants is on, set their maximum price. Final price will be rounded down to multiples of 5.
+    #     If this is set below the minimum, this option will be set to whatever the minimum is set to.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 999
+    90: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-999: 0 # random value between 0 and 999
+
+  merchant_affordable_prices:
+    # STATUS: remake vendor placements, prices and one-time purchase receipts compiled.
+    # COVERAGE: up to 15 distinct main-world Business Scrubs and four standalone merchants. Windows gameplay verification pending.
+    # 
+    # After choosing a price range, set it to the affordable amount based on the wallet requirement.
+    #     Affordable prices per native tier: starter=1, adult=201, giant=501
+    #     Use this to enable wallet tier locking, but making shop items not as expensive as they could be.
+    'false': 50
+    'true': 0
+
+  shuffle_frog_song_rupees:
+    # Five individual frog-song checks use the melody played on its first performance. Native gameplay verification pending.
+    # 
+    # Shuffle the purple rupee rewards from the frogs in Zora's River. If this is turned off, only the Song of Storms and Frog Minigame rewards are shuffled.
+    'false': 50
+    'true': 0
+
+  shuffle_adult_trade_items:
+    # GENERATOR: Adult trade locations use the SoH age, item and region rules.
+    # NATIVE: Ten adult trade handoffs have reward bindings, including all five timed-chain exchanges.
+    # TEST NEXT: Verify quest access, item removal, timed-item behavior and receipt persistence during play.
+    # 
+    # Adds all adult trade quest items to the pool. If this is turned off, only the Claim Check is in the pool.
+    'false': 50
+    'true': 0
+
+  shuffle_100_gs_reward:
+    # The Skulltula House father has one AP check at 100 tokens, shared by both native reward routes. Native gameplay verification pending.
+    # 
+    # Shuffle the item the cursed rich man in the House of Skulltula gives you when you have collected all 100 Gold Skulltula Tokens.
+    #     You can still talk to him multiple times to get Huge Rupees.
+    'false': 50
+    'true': 0
+
+  shuffle_grass:
+    # Remake coverage includes 108 cuttable grass locations. Physical variants of a shared check have one receipt.
+    # Off uses ordinary drops. Expanded coverage has native asset checks and still needs in-game verification.
+    # 
+    # Grass/Bushes will drop a randomized item the first time they're cut and collected.
+    #     Off - Grass/Bushes will not be shuffled.
+    #     Dungeons - Only shuffle grass/bushes that are within dungeons.
+    #     Overworld - Only shuffle grass/bushes that are outside of dungeons.
+    #     All Grass/Bushes - Shuffle all grass/bushes.
+    'off': 50
+    dungeon: 0
+    overworld: 0
+    all: 0
+
+  #########################
+  # Shuffle Dungeon Items #
+  #########################
+  shuffle_dungeon_rewards:
+    # STATUS: Optional SoH stones/medallions shuffle is present in the generator.
+    # TEST CONFIGURATION: OFF; boss stones and medallions stay vanilla.
+    # REMAINING: native randomized reward/quest handling and gameplay validation.
+    # 
+    # Shuffles the location of Spiritual Stones and medallions.
+    #     Off - Spiritual Stones and medallions will be given in their vanilla location from their respective boss.
+    #     End of Dungeons - Spiritual Stones and medallions will be given as rewards for beating major dungeons. The Light Medallion stays with Rauru.
+    #     Any Dungeon - Spiritual Stones and medallions can only appear inside any dungeon.
+    #     Overworld - Spiritual Stones and medallions can only appear outside of dungeons.
+    #     Anywhere - Spiritual Stones and medallions can appear anywhere.
+    'off': 50
+    end_of_dungeons: 0
+    any_dungeon: 0
+    overworld: 0
+    anywhere: 0
+
+  maps_and_compasses:
+    # STATUS: Dungeon-item/key generation and placement restrictions implemented.
+    # TESTED: own-dungeon/any-dungeon/overworld/anywhere/vanilla/start-with individual keys and Ganon key modes.
+    # NATIVE: 35 dungeon-targeted reward descriptors cover maps, compasses, small keys, Fortress keys and boss keys.
+    # KEY STATE: acquisition updates the named dungeon spendable count, lifetime total and first-key flag; starting keys do the same.
+    # ADAPTERS: local chest, scripted, pickup and shop graphs compiled and simulated; generic current-dungeon grants are bypassed.
+    # REMAINING: in-game UI/locked-door/save verification, general remote delivery, remaining exact chest bindings and full-world integration.
+    # 
+    # Start with - You will start with Maps & Compasses from all dungeons.
+    #     Vanilla - Maps & Compasses will appear in their vanilla locations.
+    #     Own Dungeon - Maps & Compasses can only appear in their respective dungeon.
+    #     Any Dungeon - Maps & Compasses can only appear inside any dungeon.
+    #     Overworld - Maps & Compasses can only appear outside of dungeons.
+    #     Anywhere - Maps & Compasses can appear anywhere in the world.
+    start_with: 50
+    vanilla: 0
+    own_dungeon: 0
+    any_dungeon: 0
+    overworld: 0
+    anywhere: 0
+
+  small_key_shuffle:
+    # Own Dungeon reserves a Forest Temple Small Key in the First Room Chest. Vanilla keeps its original keys.
+    # Any Dungeon and Anywhere distribute each multi-key set across destinations when placed in dungeons. Overworld and Start With retain their normal scopes.
+    # 
+    # Start With - Start with the individual small keys for each dungeon.
+    # 
+    # 
+    #     Vanilla - Small Keys will appear in their vanilla locations. You start with 3 keys in Spirit Temple MQ because the vanilla key layout is not beatable in logic.
+    #     Own Dungeon - Small Keys can only appear in their respective dungeon. If Fire Temple is not a Master Quest dungeon, the door to the Boss Key chest will be unlocked.
+    #     Any Dungeon - Small Keys can only appear inside any dungeon.
+    #     Overworld - Small Keys can only appear outside of dungeons.
+    #     Anywhere - Small Keys can appear anywhere in the world.
+    start_with: 0
+    vanilla: 0
+    own_dungeon: 50
+    any_dungeon: 0
+    overworld: 0
+    anywhere: 0
+
+  gerudo_fortress_key_shuffle:
+    # STATUS: Dungeon-item/key generation and placement restrictions implemented.
+    # TESTED: own-dungeon/any-dungeon/overworld/anywhere/vanilla/start-with individual keys and Ganon key modes.
+    # NATIVE: 35 dungeon-targeted reward descriptors cover maps, compasses, small keys, Fortress keys and boss keys.
+    # KEY STATE: acquisition updates the named dungeon spendable count, lifetime total and first-key flag; starting keys do the same.
+    # ADAPTERS: local chest, scripted, pickup and shop graphs compiled and simulated; generic current-dungeon grants are bypassed.
+    # REMAINING: in-game UI/locked-door/save verification, general remote delivery, remaining exact chest bindings and full-world integration.
+    # 
+    # Vanilla - Thieves' Hideout Keys will appear in their vanilla locations.
+    #     Any Dungeon - Thieves' Hideout Keys can only appear inside any dungeon.
+    #     Overworld - Thieves' Hideout Keys can only appear outside of dungeons.
+    #     Anywhere - Thieves' Hideout Keys can appear anywhere in the world.
+    vanilla: 50
+    any_dungeon: 0
+    overworld: 0
+    anywhere: 0
+
+  boss_key_shuffle:
+    # STATUS: Dungeon-item/key generation and placement restrictions implemented.
+    # TESTED: own-dungeon/any-dungeon/overworld/anywhere/vanilla/start-with individual keys and Ganon key modes.
+    # NATIVE: 35 dungeon-targeted reward descriptors cover maps, compasses, small keys, Fortress keys and boss keys.
+    # KEY STATE: acquisition updates the named dungeon spendable count, lifetime total and first-key flag; starting keys do the same.
+    # ADAPTERS: local chest, scripted, pickup and shop graphs compiled and simulated; generic current-dungeon grants are bypassed.
+    # REMAINING: in-game UI/locked-door/save verification, general remote delivery, remaining exact chest bindings and full-world integration.
+    # 
+    # Vanilla - Boss Keys will appear in their vanilla locations.
+    #     Own Dungeon - Boss Keys can only appear in their respective dungeon.
+    #     Any Dungeon - Boss Keys can only appear inside any dungeon.
+    #     Overworld - Boss Keys can only appear outside of dungeons.
+    #     Anywhere - Boss Keys can appear anywhere in the world.
+    start_with: 0
+    vanilla: 0
+    own_dungeon: 50
+    any_dungeon: 0
+    overworld: 0
+    anywhere: 0
+
+  ganons_castle_boss_key:
+    # STATUS: Dungeon-item/key generation and placement restrictions implemented.
+    # TESTED: own-dungeon/any-dungeon/overworld/anywhere/vanilla/start-with individual keys and Ganon key modes.
+    # NATIVE: 35 dungeon-targeted reward descriptors cover maps, compasses, small keys, Fortress keys and boss keys.
+    # KEY STATE: acquisition updates the named dungeon spendable count, lifetime total and first-key flag; starting keys do the same.
+    # ADAPTERS: local chest, scripted, pickup and shop graphs compiled and simulated; generic current-dungeon grants are bypassed.
+    # REMAINING: in-game UI/locked-door/save verification, general remote delivery, remaining exact chest bindings and full-world integration.
+    # 
+    # Vanilla - Ganon's Boss Key will appear in the vanilla location.
+    #     Anywhere - Ganon's Boss Key can appear anywhere.
+    #     LACS - These settings put the boss key on the Light Arrow Cutscene location, from Zelda in Temple of Time as adult, with differing requirements:
+    #     - Vanilla: Obtain the Shadow Medallion and Spirit Medallion.
+    #     - Stones: Obtain the specified amount of Spiritual Stones.
+    #     - Medallions: Obtain the specified amount of medallions.
+    #     - Dungeon rewards: Obtain the specified total sum of Spiritual Stones or medallions.
+    #     - Dungeons: Complete the specified amount of dungeons. Dungeons are considered complete after stepping into the blue warp after the boss.
+    #     - Tokens: Obtain the specified amount of Gold Skulltula Tokens.
+    vanilla: 0
+    anywhere: 0
+    lacs_vanilla: 0
+    lacs_stones: 0
+    lacs_medallions: 0
+    lacs_dungeon_rewards: 50
+    lacs_dungeons: 0
+    lacs_skull_tokens: 0
+
+  ganons_castle_boss_key_stones_required:
+    # STATUS: Dungeon-item/key generation and placement restrictions implemented.
+    # TESTED: own-dungeon/any-dungeon/overworld/anywhere/vanilla/start-with individual keys and Ganon key modes.
+    # NATIVE: 35 dungeon-targeted reward descriptors cover maps, compasses, small keys, Fortress keys and boss keys.
+    # KEY STATE: acquisition updates the named dungeon spendable count, lifetime total and first-key flag; starting keys do the same.
+    # ADAPTERS: local chest, scripted, pickup and shop graphs compiled and simulated; generic current-dungeon grants are bypassed.
+    # REMAINING: in-game UI/locked-door/save verification, general remote delivery, remaining exact chest bindings and full-world integration.
+    # 
+    # If Ganon's Castle Boss Key is set to Stones, this is how many Spiritual Stones are required to open it.
+    #     Once the required amount is reached, the boss key will be granted through the Light Arrow cutscene in the Temple of Time.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 3
+    3: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-3: 0 # random value between 1 and 3
+
+  ganons_castle_boss_key_medallions_required:
+    # STATUS: Dungeon-item/key generation and placement restrictions implemented.
+    # TESTED: own-dungeon/any-dungeon/overworld/anywhere/vanilla/start-with individual keys and Ganon key modes.
+    # NATIVE: 35 dungeon-targeted reward descriptors cover maps, compasses, small keys, Fortress keys and boss keys.
+    # KEY STATE: acquisition updates the named dungeon spendable count, lifetime total and first-key flag; starting keys do the same.
+    # ADAPTERS: local chest, scripted, pickup and shop graphs compiled and simulated; generic current-dungeon grants are bypassed.
+    # REMAINING: in-game UI/locked-door/save verification, general remote delivery, remaining exact chest bindings and full-world integration.
+    # 
+    # If Ganon's Castle Boss Key is set to Medallions, this is how many medallions are required to open it.
+    #     Once the required amount is reached, the boss key will be granted through the Light Arrow cutscene in the Temple of Time.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 6
+    6: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-6: 0 # random value between 1 and 6
+
+  ganons_castle_boss_key_dungeon_rewards_required:
+    # STATUS: Dungeon-item/key generation and placement restrictions implemented.
+    # TESTED: own-dungeon/any-dungeon/overworld/anywhere/vanilla/start-with individual keys and Ganon key modes.
+    # NATIVE: 35 dungeon-targeted reward descriptors cover maps, compasses, small keys, Fortress keys and boss keys.
+    # KEY STATE: acquisition updates the named dungeon spendable count, lifetime total and first-key flag; starting keys do the same.
+    # ADAPTERS: local chest, scripted, pickup and shop graphs compiled and simulated; generic current-dungeon grants are bypassed.
+    # REMAINING: in-game UI/locked-door/save verification, general remote delivery, remaining exact chest bindings and full-world integration.
+    # 
+    # If Ganon's Castle Boss Key is set to Dungeon Rewards, this is how many dungeon rewards are required to open it.
+    #     Once the required amount is reached, the boss key will be granted through the Light Arrow cutscene in the Temple of Time.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 9
+    6: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-9: 0 # random value between 1 and 9
+
+  ganons_castle_boss_key_dungeons_required:
+    # STATUS: Dungeon-item/key generation and placement restrictions implemented.
+    # TESTED: own-dungeon/any-dungeon/overworld/anywhere/vanilla/start-with individual keys and Ganon key modes.
+    # NATIVE: 35 dungeon-targeted reward descriptors cover maps, compasses, small keys, Fortress keys and boss keys.
+    # KEY STATE: acquisition updates the named dungeon spendable count, lifetime total and first-key flag; starting keys do the same.
+    # ADAPTERS: local chest, scripted, pickup and shop graphs compiled and simulated; generic current-dungeon grants are bypassed.
+    # REMAINING: in-game UI/locked-door/save verification, general remote delivery, remaining exact chest bindings and full-world integration.
+    # 
+    # If Ganon's Castle Boss Key is set to Dungeons, this is how many dungeon completions are required to open it.
+    #     Once the required amount is reached, the boss key will be granted through the Light Arrow cutscene in the Temple of Time.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 8
+    8: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-8: 0 # random value between 1 and 8
+
+  ganons_castle_boss_key_skull_tokens_required:
+    # STATUS: Dungeon-item/key generation and placement restrictions implemented.
+    # TESTED: own-dungeon/any-dungeon/overworld/anywhere/vanilla/start-with individual keys and Ganon key modes.
+    # NATIVE: 35 dungeon-targeted reward descriptors cover maps, compasses, small keys, Fortress keys and boss keys.
+    # KEY STATE: acquisition updates the named dungeon spendable count, lifetime total and first-key flag; starting keys do the same.
+    # ADAPTERS: local chest, scripted, pickup and shop graphs compiled and simulated; generic current-dungeon grants are bypassed.
+    # REMAINING: in-game UI/locked-door/save verification, general remote delivery, remaining exact chest bindings and full-world integration.
+    # 
+    # If Ganon's Castle Boss Key is set to Tokens, this is how many Gold Skulltula Tokens are required to open it.
+    #     Once the required amount is reached, the boss key will be granted through the Light Arrow cutscene in the Temple of Time.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    50: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
+  ##############
+  # Timesavers #
+  ##############
+  big_poe_target_count:
+    # STATUS: SoH option and associated generator code ported.
+    # COVERAGE: broad logic tests passed; this is not an exhaustive test of every value or combination.
+    # REMAINING: full-world YAML-to-game integration and option-specific gameplay verification.
+    # 
+    # The Poe collector will give a reward for turning in this many Big Poes.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 10
+    1: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-10: 0 # random value between 0 and 10
+
+  skip_child_zelda:
+    # New-save castle story and Impa placement compiled. Egg and letter stay with their NPCs when off. Windows gameplay validation pending.
+    # 
+    # Finish Malon's egg, Talon's wake-up, Zelda's audience and Impa's escort on a new save.
+    # Start with the Weird Egg and Zelda's Letter. Impa's check pays its generated reward.
+    # Off keeps the egg with Malon and the letter with Zelda.
+    'false': 0
+    'true': 50
+
+  skip_epona_race:
+    # STATUS: SoH option and associated generator code ported.
+    # COVERAGE: broad logic tests passed; this is not an exhaustive test of every value or combination.
+    # REMAINING: full-world YAML-to-game integration and option-specific gameplay verification.
+    # 
+    # Epona can be summoned with Epona's Song without needing to race Ingo.
+    'false': 0
+    'true': 50
+
+  complete_mask_quest:
+    # Generation allows borrowing later masks once the Happy Mask Shop is open.
+    # Speak to the mask salesman in the open shop to complete the sales quest and borrow masks. Native gameplay verification pending.
+    # 
+    # Once the Happy Mask Shop is opened, all masks will be available to be borrowed.
+    'false': 0
+    'true': 50
+
+  skip_scarecrows_song:
+    # Generation can skip the child and adult song-registration events with an ocarina and the required buttons.
+    # Free play with either ocarina checks the native summon zone and calls Pierre there. Native gameplay verification pending.
+    # 
+    # Start with the ability to summon Pierre the Scarecrow. Pulling out an Ocarina in Pierre's locations will automatically summon him.
+    'false': 0
+    'true': 50
+
+  #####################
+  # Item Pool & Traps #
+  #####################
+  item_pool:
+    # STATUS: SoH option and associated generator code ported.
+    # COVERAGE: broad logic tests passed; this is not an exhaustive test of every value or combination.
+    # REMAINING: full-world YAML-to-game integration and option-specific gameplay verification.
+    # 
+    # Sets how many major items appear in the item pool.
+    #     Balanced - Original item pool.
+    #     Plentiful - Extra major items are added to the pool.
+    #     Scarce - Some excess items are removed, including health upgrades.
+    #     Minimal - Most excess items are removed.
+    balanced: 50
+    plentiful: 0
+    scarce: 0
+    minimal: 0
+
+  ice_trap_count:
+    # Generation fills the fixed trap count first, then replaces the selected percentage of remaining filler.
+    # The native compiler queues a freeze for the next idle action on either age. In-game freezing awaits verification.
+    # 
+    # Specify an exact number of Ice Traps to add to the item pool. If the item pool is out of space, no more will be added.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 100
+    6: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-100: 0 # random value between 0 and 100
+
+  ice_trap_filler_replacement:
+    # Generation fills the fixed trap count first, then replaces the selected percentage of remaining filler.
+    # The native compiler queues a freeze for the next idle action on either age. In-game freezing awaits verification.
+    # 
+    # Specify a percentage of filler items to replace with Ice Traps.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 100
+    0: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-100: 0 # random value between 0 and 100
+
+  #########
+  # Hints #
+  #########
+  gossip_stone_hints:
+    # Native stones describe real items at locations in this slot, including the recipient for outgoing items.
+    # The 40 named rumors are stable for the seed. Need Truth requires the equipped Mask of Truth. Need Stone requires the Stone of Agony. Windows gameplay verification pending.
+    # 
+    # Choose how Link reads randomized item hints from Gossip Stones.
+    #     None - Keep the original stone dialogue.
+    #     Need Nothing - Talk to a stone with either age and no item requirement.
+    #     Need Truth - Wear the Mask of Truth.
+    #     Need Stone - Carry the Stone of Agony.
+    none: 0
+    need_nothing: 50
+    need_truth: 0
+    need_stone: 0
+
+  #######################
+  # Additional Features #
+  #######################
+  sunlight_arrows:
+    # STATUS: SoH generator permits Light Arrows for sun switches when enabled.
+    # NATIVE: Experimental. The settings and reward compilers add a player Light Arrow hit route to the three solar-switch actor variants. Native mirror illumination and room outputs are preserved.
+    # TEST NEXT: Verify Light Arrow contact, mirror light, negative projectile controls and decoy effects in the Spirit Temple and Ganon Castle.
+    # 
+    # Light Arrows can be used to light up the sun switches instead of using the Mirror Shield.
+    'false': 0
+    'true': 50
+
+  slingbow_break_beehives:
+    # STATUS: SoH progression rule ported; native hive projectile damage option compiled when beehive shuffle is enabled.
+    # NATIVE: on accepts Slingshot seeds and Bow arrows; off blocks both. Unshuffled hives retain native behavior.
+    # TEST NEXT: Verify projectile collisions, the seven hive checks, and one reward per hive after re-entry.
+    # 
+    # Allows Slingshot and Bow to break beehives when Beehive Shuffle is turned on.
+    'false': 0
+    'true': 50
+
+  ###########################
+  # Item & Location Options #
+  ###########################
+  local_items:
+    # Forces these items to be in their native world.
+    []
+
+  non_local_items:
+    # Forces these items to be outside their native world.
+    []
+
+  start_inventory:
+    # Start with the specified amount of these items. Example: "Bomb: 1"
+    {}
+
+  start_inventory_from_pool:
+    # Start with the specified amount of these items and don't place them in the world. Example: "Bomb: 1"
+    # 
+    # The game decides what the replacement items will be.
+    {}
+
+  start_hints:
+    # Start with these item's locations prefilled into the ``!hint`` command.
+    []
+
+  start_location_hints:
+    # Start with these locations and their item prefilled into the ``!hint`` command.
+    []
+
+  exclude_locations:
+    # Prevent these locations from having an important item.
+    []
+
+  priority_locations:
+    # Prevent these locations from having an unimportant item.
+    []
+
+  item_links:
+    # Share part of your item pool with other players.
+    []
+
+  plando_items:
+    # Generic items plando.
+    []

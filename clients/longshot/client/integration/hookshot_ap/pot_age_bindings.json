@@ -1,0 +1,34 @@
+{
+  "KF Pot A": [
+    {
+      "map": "Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs",
+      "map_sha256": "3f102692332f9596b9d52d2444a1432f94e542e1ebd00fbdad3271dcb40caf42",
+      "actor_hash": "46774521065789894",
+      "evidence": "Adult variant of the same outdoor pot, within 0.05 world units; same vanilla drop."
+    }
+  ],
+  "KF Pot B": [
+    {
+      "map": "Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs",
+      "map_sha256": "3f102692332f9596b9d52d2444a1432f94e542e1ebd00fbdad3271dcb40caf42",
+      "actor_hash": "16386301107460847261",
+      "evidence": "Adult variant of the same outdoor pot, within 0.05 world units; same vanilla drop."
+    }
+  ],
+  "KF Pot C": [
+    {
+      "map": "Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs",
+      "map_sha256": "3f102692332f9596b9d52d2444a1432f94e542e1ebd00fbdad3271dcb40caf42",
+      "actor_hash": "17935200704288465987",
+      "evidence": "Adult variant of the same outdoor pot, within 0.05 world units; same vanilla drop."
+    }
+  ],
+  "KF Pot D": [
+    {
+      "map": "Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs",
+      "map_sha256": "3f102692332f9596b9d52d2444a1432f94e542e1ebd00fbdad3271dcb40caf42",
+      "actor_hash": "11634540265512998108",
+      "evidence": "Adult variant of the same outdoor pot, within 0.05 world units; same vanilla drop."
+    }
+  ]
+}

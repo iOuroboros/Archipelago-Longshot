@@ -1,0 +1,2688 @@
+{
+  "mido": {
+    "OpeningEvent.bfevfl.zs": {
+      "mido_start_step": true,
+      "guards": {},
+      "entry_before": {}
+    }
+  },
+  "intro": {
+    "OpeningEvent.bfevfl.zs": {
+      "entries": {
+        "Opening_LoadingKokiriForest": 14
+      },
+      "next": {
+        "23": 10
+      },
+      "guards": {
+        "10": {
+          "type": "action",
+          "action": "Npc_Navi.EventWarpToTargetPosAndRot",
+          "next": 26,
+          "params": {
+            "Position": {
+              "type_code": 9,
+              "raw_u32": 3258476134
+            },
+            "ClothWarpMode": {
+              "type_code": 2,
+              "raw_u32": 4294967295
+            },
+            "YAngle": {
+              "type_code": 4,
+              "raw_u32": 1121498300
+            },
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            }
+          }
+        },
+        "14": {
+          "type": "switch",
+          "params": {}
+        },
+        "23": {
+          "type": "action",
+          "action": "EventSystemActor.EventWait",
+          "next": 0,
+          "params": {
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "Frames": {
+              "type_code": 2,
+              "raw_u32": 75
+            }
+          }
+        }
+      },
+      "entry_before": {
+        "Opening_LoadingKokiriForest": 7
+      }
+    },
+    "Dm_Kokiri_0045.bfevfl.zs": {
+      "entries": {
+        "EntryPoint0": 51
+      },
+      "next": {
+        "51": 45,
+        "45": 36,
+        "36": 37,
+        "37": 38,
+        "38": 47,
+        "47": 39,
+        "39": 43,
+        "43": 65535
+      },
+      "guards": {
+        "36": {
+          "type": "action",
+          "action": "Npc_Kokiri_Saria_Child.EventTriggerSetHaveTalked",
+          "next": 37,
+          "params": {
+            "value": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "IsReflectWhenSleep": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            }
+          }
+        },
+        "37": {
+          "type": "action",
+          "action": "Player_Event.EventPlayerWarpToStarterLinkAnchor",
+          "next": 40,
+          "params": {
+            "ActorName": "DestinationAnchor",
+            "InstanceName": "KokiriForest_Meet_DekuTree_MeetSaria_PlayerWarpPosition",
+            "NotChangeRot": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "UseDemoWait": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "ASCommand": "EvtWait"
+          }
+        },
+        "38": {
+          "type": "action",
+          "action": "Npc_Navi.EventWarpToTargetActor",
+          "next": 47,
+          "params": {
+            "TargetActorKind": {
+              "type_code": 2,
+              "raw_u32": 1
+            },
+            "ActorName": "Player_Event",
+            "OffsetBase": {
+              "type_code": 2,
+              "raw_u32": 1
+            },
+            "InstanceName": "",
+            "YAngle": {
+              "type_code": 4,
+              "raw_u32": 0
+            },
+            "ClothWarpMode": {
+              "type_code": 2,
+              "raw_u32": 4294967295
+            },
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "PositionOffset": {
+              "type_code": 9,
+              "raw_u32": 3201428357
+            }
+          }
+        },
+        "39": {
+          "type": "action",
+          "action": "GameDataActor.EventTriggerSetGameDataBool",
+          "next": 43,
+          "params": {
+            "GameDataName": "Dm_Kokiri_0050_After_Near_End",
+            "Index": {
+              "type_code": 2,
+              "raw_u32": 4294967295
+            },
+            "Value": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            }
+          }
+        },
+        "43": {
+          "type": "action",
+          "action": "EventCamera.EventTriggerSendKeepStateMessageToPlayerCamera",
+          "next": 65535,
+          "params": {
+            "AfterKeepEndInterpolateCountScale": {
+              "type_code": 4,
+              "raw_u32": 1065353216
+            },
+            "ChangeToManualModeAfterEvent": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "KeepManualModeFrame": {
+              "type_code": 4,
+              "raw_u32": 1123024896
+            },
+            "IsKeepWithRelativePos": {
+              "type_code": 3,
+              "raw_u32": 0
+            }
+          }
+        },
+        "45": {
+          "type": "action",
+          "action": "GameDataActor.EventTriggerSetGameDataBool",
+          "next": 0,
+          "params": {
+            "GameDataName": "KokiriForest_LinkHouseDoor_Open",
+            "Index": {
+              "type_code": 2,
+              "raw_u32": 4294967295
+            },
+            "Value": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            }
+          }
+        },
+        "47": {
+          "type": "action",
+          "action": "Npc_Navi.EventNaviWarpToPlayerHomePosition",
+          "next": 65535,
+          "params": {
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "Type": {
+              "type_code": 2,
+              "raw_u32": 2
+            },
+            "IsNearOffset": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "IsDisguisedPlayerPos": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "Target": {
+              "type_code": 2,
+              "raw_u32": 0
+            },
+            "ActorName": "",
+            "InstanceName": "",
+            "WorldPos": {
+              "type_code": 9,
+              "raw_u32": 0
+            },
+            "OffsetBase": {
+              "type_code": 2,
+              "raw_u32": 0
+            },
+            "PosOffset": {
+              "type_code": 9,
+              "raw_u32": 0
+            },
+            "YAngle": {
+              "type_code": 4,
+              "raw_u32": 0
+            }
+          }
+        },
+        "51": {
+          "type": "action",
+          "action": "Player_Event.EventTriggerParticipateEvent",
+          "next": 31,
+          "params": {}
+        }
+      },
+      "entry_before": {
+        "EntryPoint0": 51
+      }
+    }
+  },
+  "temple_scenes": {
+    "DoorOfTime.bfevfl.zs": {
+      "next": {
+        "51": 50,
+        "150": 57,
+        "109": 47,
+        "157": 144
+      },
+      "guards": {
+        "47": {
+          "type": "action",
+          "action": "EventSystemActor.EventTransition",
+          "next": 44,
+          "params": {
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "SpecialEventActionType": {
+              "type_code": 2,
+              "raw_u32": 1
+            },
+            "FadeInTypeEventEnd": {
+              "type_code": 2,
+              "raw_u32": 2
+            },
+            "EventName": "Dm_SageRoom_0005"
+          }
+        },
+        "50": {
+          "type": "action",
+          "action": "GameSystemActor.EventReserveBancChange",
+          "next": 65535,
+          "params": {
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "IsStartOnEvent": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "NextStartPos": "",
+            "NextStartRot": {
+              "type_code": 9,
+              "raw_u32": 0
+            },
+            "NextBanc": "SageRoom",
+            "NextPosition": {
+              "type_code": 9,
+              "raw_u32": 3170222735
+            },
+            "EventStarterName": "",
+            "BootEventName": "SageRoom_MeetGanondorf",
+            "FadePattern": {
+              "type_code": 2,
+              "raw_u32": 2
+            },
+            "IsItemWarp": {
+              "type_code": 3,
+              "raw_u32": 0
+            }
+          }
+        },
+        "51": {
+          "type": "action",
+          "action": "Player_Event.EventTriggerParticipateEvent",
+          "next": 46,
+          "params": {}
+        },
+        "57": {
+          "type": "action",
+          "action": "PouchSystemActor.EventTriggerAddOrRemovePouchContent",
+          "next": 45,
+          "params": {
+            "Num": {
+              "type_code": 2,
+              "raw_u32": 1
+            },
+            "IsSetMessageTargetActorName": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "Actor": "Weapon_Sword_Master",
+            "IsEquipDIrect": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "IsGetEvent": {
+              "type_code": 3,
+              "raw_u32": 0
+            }
+          }
+        },
+        "109": {
+          "type": "action",
+          "action": "GameSystemActor.EventTriggerBancRequestBeforehandLoad",
+          "next": 43,
+          "params": {
+            "BancPath": "Work/Banc/Scene/Market/Market_Adult.bcett.json",
+            "IsTargetRetry": {
+              "type_code": 3,
+              "raw_u32": 0
+            }
+          }
+        },
+        "144": {
+          "type": "action",
+          "action": "Player_Event.EventPlayerWarpToStarterLinkAnchor",
+          "next": 139,
+          "params": {
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "ActorName": "DestinationAnchor",
+            "InstanceName": "StandPosAfterSwordDiscovery",
+            "NotChangeRot": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "UseDemoWait": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "ASCommand": "EvtWait"
+          }
+        },
+        "150": {
+          "type": "action",
+          "action": "EventSystemActor.EventWait",
+          "next": 57,
+          "params": {
+            "Frames": {
+              "type_code": 2,
+              "raw_u32": 180
+            },
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            }
+          }
+        },
+        "157": {
+          "type": "action",
+          "action": "GameDataActor.EventTriggerSetGameDataBool",
+          "next": 125,
+          "params": {
+            "Value": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "Index": {
+              "type_code": 2,
+              "raw_u32": 4294967295
+            },
+            "GameDataName": "Market_Child_TimeTemple_DeleteLightShaft_FirstTime_00"
+          }
+        }
+      },
+      "entry_before": {}
+    },
+    "Dm_TimeTemple_0040.bfevfl.zs": {
+      "timeline": true
+    },
+    "Dm_SageRoom_0005.bfevfl.zs": {
+      "entries": {
+        "EntryPoint0": 50
+      },
+      "next": {
+        "50": 182,
+        "182": 325,
+        "325": 65535
+      },
+      "guards": {
+        "50": {
+          "type": "action",
+          "action": "UISystemActor.EventEventFadeIn",
+          "next": 65535,
+          "params": {
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "IsNoPlayAnime": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "Length": {
+              "type_code": 2,
+              "raw_u32": 1
+            },
+            "Color": {
+              "type_code": 2,
+              "raw_u32": 0
+            }
+          }
+        },
+        "182": {
+          "type": "subflow",
+          "flowchart": "GetPouchContent",
+          "entry": "GetPouchContentByActorName",
+          "next": 353,
+          "params": {
+            "ActorName": "Item_Medal_Light"
+          }
+        },
+        "325": {
+          "type": "action",
+          "action": "Player_Event.EventTriggerEquipmentUserRequestChangeState",
+          "next": 194,
+          "params": {
+            "DynamicEquipmentSlot": {
+              "type_code": 2,
+              "raw_u32": 0
+            },
+            "EquipmentState": {
+              "type_code": 2,
+              "raw_u32": 2
+            }
+          }
+        }
+      },
+      "entry_before": {
+        "EntryPoint0": 2
+      }
+    },
+    "AllSage.bfevfl.zs": {
+      "entries": {
+        "Market_Adult_AllSage_Start": 14
+      },
+      "guards": {
+        "14": {
+          "type": "action",
+          "action": "EventSystemActor.EventTransition",
+          "next": 16,
+          "params": {
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "SpecialEventActionType": {
+              "type_code": 2,
+              "raw_u32": 1
+            },
+            "FadeInTypeEventEnd": {
+              "type_code": 2,
+              "raw_u32": 0
+            },
+            "EventName": "Dm_TimeTemple_0055"
+          }
+        }
+      },
+      "entry_before": {
+        "Market_Adult_AllSage_Start": 7
+      }
+    },
+    "Dm_TimeTemple_0055.bfevfl.zs": {
+      "entries": {
+        "EntryPoint0": 183
+      },
+      "next": {
+        "183": 175,
+        "175": 116,
+        "116": 154,
+        "154": 170,
+        "170": 65535
+      },
+      "guards": {
+        "116": {
+          "type": "action",
+          "action": "UISystemActor.EventEventFadeIn",
+          "next": 65535,
+          "params": {
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "IsNoPlayAnime": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "Color": {
+              "type_code": 2,
+              "raw_u32": 0
+            },
+            "Length": {
+              "type_code": 2,
+              "raw_u32": 1
+            }
+          }
+        },
+        "154": {
+          "type": "action",
+          "action": "EventCamera.EventTriggerSendReserveCameraResetMessageToPlayerCamera",
+          "next": 170,
+          "params": {
+            "CameraResetInterpolateCountScale": {
+              "type_code": 4,
+              "raw_u32": 1084227584
+            },
+            "CameraResetPolicy": {
+              "type_code": 2,
+              "raw_u32": 0
+            }
+          }
+        },
+        "170": {
+          "type": "action",
+          "action": "SoundSystemActor.EventTriggerStartInGameBgm",
+          "next": 65535,
+          "params": {
+            "ResumeDelay": {
+              "type_code": 2,
+              "raw_u32": 1
+            },
+            "WithPlayableEvent": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "IsFadeIn": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            }
+          }
+        },
+        "175": {
+          "type": "action",
+          "action": "Player_Event.EventPlayerWarpToTargetPosAndRot",
+          "next": 65535,
+          "params": {
+            "Position": {
+              "type_code": 9,
+              "raw_u32": 1124399841
+            },
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "UseDemoWait": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "ASCommand": "EvtWait",
+            "YAngle": {
+              "type_code": 4,
+              "raw_u32": 1119092736
+            },
+            "ClothWarpMode": {
+              "type_code": 2,
+              "raw_u32": 0
+            },
+            "EnableInAir": {
+              "type_code": 3,
+              "raw_u32": 0
+            }
+          }
+        },
+        "183": {
+          "type": "action",
+          "action": "GameDataActor.EventTriggerSetGameDataBool",
+          "next": 0,
+          "params": {
+            "GameDataName": "HrlField_HasEnteredFirstTime_Adult",
+            "Index": {
+              "type_code": 2,
+              "raw_u32": 4294967295
+            },
+            "Value": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            }
+          }
+        }
+      },
+      "entry_before": {
+        "EntryPoint0": 168
+      }
+    },
+    "Market_Adult_Field_AdultToChild.bfevfl.zs": {
+      "next": {
+        "4": 3
+      },
+      "guards": {
+        "3": {
+          "type": "subflow",
+          "flowchart": "ReplaceEquipmentForEraChange",
+          "entry": "ReplaceEquipmentForEraChange",
+          "next": 1,
+          "params": {}
+        },
+        "4": {
+          "type": "action",
+          "action": "Player_Event.EventTriggerPlayerRequestLookAtTheFrontLock",
+          "next": 2,
+          "params": {
+            "IsImmediate": {
+              "type_code": 3,
+              "raw_u32": 0
+            }
+          }
+        }
+      },
+      "entry_before": {}
+    },
+    "Market_Child_Field_ChildToAdult.bfevfl.zs": {
+      "next": {
+        "7": 3
+      },
+      "guards": {
+        "3": {
+          "type": "subflow",
+          "flowchart": "ReplaceEquipmentForEraChange",
+          "entry": "ReplaceEquipmentForEraChange",
+          "next": 1,
+          "params": {}
+        },
+        "7": {
+          "type": "action",
+          "action": "GameSystemActor.EventTriggerBancRequestBeforehandLoad",
+          "next": 2,
+          "params": {
+            "BancPath": "Work/Banc/Scene/Market/Market_Adult.bcett.json",
+            "IsTargetRetry": {
+              "type_code": 3,
+              "raw_u32": 0
+            }
+          }
+        }
+      },
+      "entry_before": {}
+    },
+    "Dm_TimeTemple_0075.bfevfl.zs": {
+      "entries": {
+        "Played": 24,
+        "First": 23
+      },
+      "next": {
+        "24": 5,
+        "23": 14,
+        "5": 22,
+        "14": 22
+      },
+      "guards": {
+        "5": {
+          "type": "action",
+          "action": "UISystemActor.EventEventFadeIn",
+          "next": 65535,
+          "params": {
+            "Color": {
+              "type_code": 2,
+              "raw_u32": 1
+            },
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "IsNoPlayAnime": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "Length": {
+              "type_code": 2,
+              "raw_u32": 0
+            }
+          }
+        },
+        "14": {
+          "type": "action",
+          "action": "UISystemActor.EventEventFadeIn",
+          "next": 65535,
+          "params": {
+            "Color": {
+              "type_code": 2,
+              "raw_u32": 1
+            },
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "IsNoPlayAnime": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "Length": {
+              "type_code": 2,
+              "raw_u32": 0
+            }
+          }
+        },
+        "22": {
+          "type": "action",
+          "action": "Player_Event.EventTriggerPlayerSetTimerInvalidDoAction",
+          "next": 65535,
+          "params": {
+            "Frame": {
+              "type_code": 4,
+              "raw_u32": 1119092736
+            }
+          }
+        },
+        "23": {
+          "type": "action",
+          "action": "Player_Event.EventPlayerWarpToTargetPosAndRot",
+          "next": 10,
+          "params": {
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "UseDemoWait": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "ASCommand": "EvtWait",
+            "YAngle": {
+              "type_code": 4,
+              "raw_u32": 1119092736
+            },
+            "ClothWarpMode": {
+              "type_code": 2,
+              "raw_u32": 3
+            },
+            "Position": {
+              "type_code": 9,
+              "raw_u32": 1124656087
+            },
+            "EnableInAir": {
+              "type_code": 3,
+              "raw_u32": 0
+            }
+          }
+        },
+        "24": {
+          "type": "action",
+          "action": "Player_Event.EventPlayerWarpToTargetPosAndRot",
+          "next": 0,
+          "params": {
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "Position": {
+              "type_code": 9,
+              "raw_u32": 1124673782
+            },
+            "UseDemoWait": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "ASCommand": "EvtWait",
+            "YAngle": {
+              "type_code": 4,
+              "raw_u32": 1119092736
+            },
+            "ClothWarpMode": {
+              "type_code": 2,
+              "raw_u32": 3
+            },
+            "EnableInAir": {
+              "type_code": 3,
+              "raw_u32": 0
+            }
+          }
+        }
+      },
+      "entry_before": {
+        "Played": 18,
+        "First": 19
+      }
+    },
+    "Dm_TimeTemple_0085.bfevfl.zs": {
+      "entries": {
+        "C01": 7,
+        "C01_B": 7
+      },
+      "next": {
+        "20": 14
+      },
+      "guards": {
+        "7": {
+          "type": "action",
+          "action": "Player_Event.EventTriggerEquipmentUserRequestChangeState",
+          "next": 13,
+          "params": {
+            "EquipmentState": {
+              "type_code": 2,
+              "raw_u32": 2
+            },
+            "DynamicEquipmentSlot": {
+              "type_code": 2,
+              "raw_u32": 0
+            }
+          }
+        },
+        "14": {
+          "type": "action",
+          "action": "Player_Event.EventTriggerPlayerSetTimerInvalidDoAction",
+          "next": 65535,
+          "params": {
+            "Frame": {
+              "type_code": 4,
+              "raw_u32": 1119092736
+            }
+          }
+        },
+        "20": {
+          "type": "action",
+          "action": "Player_Event.EventWaitCreationFinishedEquipment",
+          "next": 65535,
+          "params": {
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            }
+          }
+        }
+      },
+      "entry_before": {
+        "C01": 3,
+        "C01_B": 27
+      }
+    },
+    "Dm_TimeTemple_0088.bfevfl.zs": {
+      "next": {
+        "8": 5,
+        "5": 7,
+        "14": 45
+      },
+      "guards": {
+        "5": {
+          "type": "action",
+          "action": "Player_Event.EventTriggerEquipmentUserRequestChangeState",
+          "next": 36,
+          "params": {
+            "EquipmentState": {
+              "type_code": 2,
+              "raw_u32": 2
+            },
+            "DynamicEquipmentSlot": {
+              "type_code": 2,
+              "raw_u32": 0
+            }
+          }
+        },
+        "7": {
+          "type": "action",
+          "action": "GameDataActor.EventTriggerSetGameDataBool",
+          "next": 14,
+          "params": {
+            "GameDataName": "HavePlayedEvent_Gauntlet_Silver_First",
+            "Index": {
+              "type_code": 2,
+              "raw_u32": 4294967295
+            },
+            "Value": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            }
+          }
+        },
+        "8": {
+          "type": "action",
+          "action": "Player_Event.EventPlayerWarpToTargetPosAndRot",
+          "next": 15,
+          "params": {
+            "YAngle": {
+              "type_code": 4,
+              "raw_u32": 1119092736
+            },
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "UseDemoWait": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "Position": {
+              "type_code": 9,
+              "raw_u32": 1124676954
+            },
+            "ASCommand": "EvtWait",
+            "ClothWarpMode": {
+              "type_code": 2,
+              "raw_u32": 2
+            },
+            "EnableInAir": {
+              "type_code": 3,
+              "raw_u32": 0
+            }
+          }
+        },
+        "14": {
+          "type": "action",
+          "action": "EventCamera.EventTriggerSendKeepStateMessageToPlayerCamera",
+          "next": 18,
+          "params": {
+            "AfterKeepEndInterpolateCountScale": {
+              "type_code": 4,
+              "raw_u32": 1065353216
+            },
+            "ChangeToManualModeAfterEvent": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "KeepManualModeFrame": {
+              "type_code": 4,
+              "raw_u32": 1123024896
+            },
+            "IsKeepWithRelativePos": {
+              "type_code": 3,
+              "raw_u32": 0
+            }
+          }
+        },
+        "45": {
+          "type": "action",
+          "action": "Player_Event.EventTriggerPlayerSetTimerInvalidDoAction",
+          "next": 65535,
+          "params": {
+            "Frame": {
+              "type_code": 4,
+              "raw_u32": 1119092736
+            }
+          }
+        }
+      },
+      "entry_before": {}
+    }
+  },
+  "fairy_ocarina": {
+    "Dm_Kokiri_0150.bfevfl.zs": {
+      "timeline": true
+    },
+    "Dm_Kokiri_0155.bfevfl.zs": {
+      "entries": {
+        "EntryPoint0": 51
+      },
+      "next": {
+        "51": 65535
+      },
+      "guards": {
+        "51": {
+          "type": "action",
+          "action": "PouchSystemActor.EventTriggerAddOrRemovePouchContent",
+          "next": 65535,
+          "params": {
+            "Num": {
+              "type_code": 2,
+              "raw_u32": 1
+            },
+            "IsEquipDIrect": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "IsSetMessageTargetActorName": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "Actor": "Item_Ocarina_Fairy",
+            "IsGetEvent": {
+              "type_code": 3,
+              "raw_u32": 0
+            }
+          }
+        }
+      },
+      "entry_before": {
+        "EntryPoint0": 1
+      }
+    }
+  },
+  "owl_talks": {
+    "Dm_HrlField_0010.bfevfl.zs": {
+      "entries": {
+        "EntryPoint0": 61
+      },
+      "next": {
+        "61": 65535
+      },
+      "guards": {
+        "61": {
+          "type": "action",
+          "action": "UISystemActor.EventEventFadeIn",
+          "next": 65535,
+          "params": {
+            "IsNoPlayAnime": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "Color": {
+              "type_code": 2,
+              "raw_u32": 0
+            },
+            "Length": {
+              "type_code": 2,
+              "raw_u32": 1
+            },
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            }
+          }
+        }
+      },
+      "entry_before": {
+        "EntryPoint0": 90
+      }
+    },
+    "Dm_HrlField_0030.bfevfl.zs": {
+      "entries": {
+        "EntryPoint0": 11
+      },
+      "next": {
+        "11": 65535
+      },
+      "guards": {
+        "11": {
+          "type": "action",
+          "action": "EventCamera.EventTriggerSendReserveCameraResetMessageToPlayerCamera",
+          "next": 71,
+          "params": {
+            "CameraResetInterpolateCountScale": {
+              "type_code": 4,
+              "raw_u32": 1084227584
+            },
+            "CameraResetPolicy": {
+              "type_code": 2,
+              "raw_u32": 0
+            }
+          }
+        }
+      },
+      "entry_before": {
+        "EntryPoint0": 67
+      }
+    },
+    "Dm_HrlField_0040.bfevfl.zs": {
+      "entries": {
+        "EntryPoint0": 15
+      },
+      "next": {
+        "15": 65535
+      },
+      "guards": {
+        "15": {
+          "type": "action",
+          "action": "EventCamera.EventTriggerSendKeepStateMessageToPlayerCamera",
+          "next": 73,
+          "params": {
+            "AfterKeepEndInterpolateCountScale": {
+              "type_code": 4,
+              "raw_u32": 1065353216
+            },
+            "ChangeToManualModeAfterEvent": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "KeepManualModeFrame": {
+              "type_code": 4,
+              "raw_u32": 1123024896
+            },
+            "IsKeepWithRelativePos": {
+              "type_code": 3,
+              "raw_u32": 0
+            }
+          }
+        }
+      },
+      "entry_before": {
+        "EntryPoint0": 22
+      }
+    },
+    "Dm_HrlField_0050.bfevfl.zs": {
+      "entries": {
+        "EntryPoint0": 22
+      },
+      "next": {
+        "22": 65535
+      },
+      "guards": {
+        "22": {
+          "type": "action",
+          "action": "EventCamera.EventTriggerSendReserveCameraResetMessageToPlayerCamera",
+          "next": 94,
+          "params": {
+            "CameraResetPolicy": {
+              "type_code": 2,
+              "raw_u32": 0
+            },
+            "CameraResetInterpolateCountScale": {
+              "type_code": 4,
+              "raw_u32": 0
+            }
+          }
+        }
+      },
+      "entry_before": {
+        "EntryPoint0": 67
+      }
+    },
+    "Dm_HrlField_0080.bfevfl.zs": {
+      "entries": {
+        "EntryPoint0": 8
+      },
+      "next": {
+        "8": 6,
+        "6": 65535
+      },
+      "guards": {
+        "6": {
+          "type": "action",
+          "action": "EventCamera.EventTriggerSendReserveCameraResetMessageToPlayerCamera",
+          "next": 45,
+          "params": {
+            "CameraResetInterpolateCountScale": {
+              "type_code": 4,
+              "raw_u32": 0
+            },
+            "CameraResetPolicy": {
+              "type_code": 2,
+              "raw_u32": 0
+            }
+          }
+        },
+        "8": {
+          "type": "action",
+          "action": "GameDataActor.EventTriggerSetGameDataBool",
+          "next": 6,
+          "params": {
+            "GameDataName": "DreamWorld_Open",
+            "Value": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "Index": {
+              "type_code": 2,
+              "raw_u32": 4294967295
+            }
+          }
+        }
+      },
+      "entry_before": {
+        "EntryPoint0": 58
+      }
+    },
+    "Dm_LostWood_0000.bfevfl.zs": {
+      "entries": {
+        "EnterFromKokiriForest": 162,
+        "EnterFromGoronCity": 98
+      },
+      "next": {
+        "162": 65535,
+        "98": 163,
+        "163": 65535
+      },
+      "guards": {
+        "98": {
+          "type": "action",
+          "action": "UISystemActor.EventEventFadeIn",
+          "next": 65535,
+          "params": {
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "IsNoPlayAnime": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "Color": {
+              "type_code": 2,
+              "raw_u32": 0
+            },
+            "Length": {
+              "type_code": 2,
+              "raw_u32": 1
+            }
+          }
+        },
+        "162": {
+          "type": "action",
+          "action": "EventCamera.EventTriggerSendReserveCameraResetMessageToPlayerCamera",
+          "next": 65535,
+          "params": {
+            "CameraResetPolicy": {
+              "type_code": 2,
+              "raw_u32": 0
+            },
+            "CameraResetInterpolateCountScale": {
+              "type_code": 4,
+              "raw_u32": 0
+            }
+          }
+        },
+        "163": {
+          "type": "action",
+          "action": "EventCamera.EventTriggerSendReserveCameraResetMessageToPlayerCamera",
+          "next": 65535,
+          "params": {
+            "CameraResetPolicy": {
+              "type_code": 2,
+              "raw_u32": 0
+            },
+            "CameraResetInterpolateCountScale": {
+              "type_code": 4,
+              "raw_u32": 0
+            }
+          }
+        }
+      },
+      "entry_before": {
+        "EnterFromKokiriForest": 150,
+        "EnterFromGoronCity": 107
+      }
+    },
+    "Dm_LostWood_0010.bfevfl.zs": {
+      "entries": {
+        "EntryPoint0": 0
+      },
+      "next": {
+        "0": 65535
+      },
+      "guards": {
+        "0": {
+          "type": "action",
+          "action": "EventCamera.EventTriggerSendReserveCameraResetMessageToPlayerCamera",
+          "next": 65535,
+          "params": {
+            "CameraResetInterpolateCountScale": {
+              "type_code": 4,
+              "raw_u32": 0
+            },
+            "CameraResetPolicy": {
+              "type_code": 2,
+              "raw_u32": 0
+            }
+          }
+        }
+      },
+      "entry_before": {
+        "EntryPoint0": 76
+      }
+    },
+    "Dm_LakeHrl_0003.bfevfl.zs": {
+      "entries": {
+        "EntryPoint0": 19
+      },
+      "next": {
+        "19": 7,
+        "7": 9,
+        "9": 65535
+      },
+      "guards": {
+        "7": {
+          "type": "action",
+          "action": "UISystemActor.EventTriggerOpenLocationUI",
+          "next": 30,
+          "params": {
+            "LocationName": "Work/Location/LakeHylia.game__location__Location.gyml"
+          }
+        },
+        "9": {
+          "type": "action",
+          "action": "EventCamera.EventTriggerSendReserveCameraResetMessageToPlayerCamera",
+          "next": 29,
+          "params": {
+            "CameraResetInterpolateCountScale": {
+              "type_code": 4,
+              "raw_u32": 0
+            },
+            "CameraResetPolicy": {
+              "type_code": 2,
+              "raw_u32": 0
+            }
+          }
+        },
+        "19": {
+          "type": "action",
+          "action": "GameDataActor.EventTriggerSetGameDataBool",
+          "next": 53,
+          "params": {
+            "GameDataName": "Npc_Kaepora_LakeHrl_Appeared_FromValley",
+            "Index": {
+              "type_code": 2,
+              "raw_u32": 4294967295
+            },
+            "Value": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            }
+          }
+        }
+      },
+      "entry_before": {
+        "EntryPoint0": 55
+      }
+    },
+    "Dm_LakeHrl_0005.bfevfl.zs": {
+      "entries": {
+        "EntryPoint0": 22
+      },
+      "next": {
+        "22": 8,
+        "8": 52,
+        "52": 7,
+        "7": 65535
+      },
+      "guards": {
+        "7": {
+          "type": "action",
+          "action": "EventCamera.EventTriggerSendReserveCameraResetMessageToPlayerCamera",
+          "next": 36,
+          "params": {
+            "CameraResetInterpolateCountScale": {
+              "type_code": 4,
+              "raw_u32": 0
+            },
+            "CameraResetPolicy": {
+              "type_code": 2,
+              "raw_u32": 0
+            }
+          }
+        },
+        "8": {
+          "type": "action",
+          "action": "UISystemActor.EventTriggerOpenLocationUI",
+          "next": 41,
+          "params": {
+            "LocationName": "Work/Location/LakeHylia.game__location__Location.gyml"
+          }
+        },
+        "22": {
+          "type": "action",
+          "action": "GameDataActor.EventTriggerSetGameDataBool",
+          "next": 51,
+          "params": {
+            "GameDataName": "Npc_Kaepora_LakeHrl_Appeared_FromValley",
+            "Index": {
+              "type_code": 2,
+              "raw_u32": 4294967295
+            },
+            "Value": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            }
+          }
+        },
+        "52": {
+          "type": "action",
+          "action": "UISystemActor.EventEventFadeIn",
+          "next": 65535,
+          "params": {
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "IsNoPlayAnime": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "Color": {
+              "type_code": 2,
+              "raw_u32": 0
+            },
+            "Length": {
+              "type_code": 2,
+              "raw_u32": 1
+            }
+          }
+        }
+      },
+      "entry_before": {
+        "EntryPoint0": 56
+      }
+    },
+    "Dm_ZoraRiver_0000.bfevfl.zs": {
+      "entries": {
+        "EntryPoint0": 15
+      },
+      "next": {
+        "15": 65535
+      },
+      "guards": {
+        "15": {
+          "type": "action",
+          "action": "EventCamera.EventTriggerSendReserveCameraResetMessageToPlayerCamera",
+          "next": 70,
+          "params": {
+            "CameraResetInterpolateCountScale": {
+              "type_code": 4,
+              "raw_u32": 0
+            },
+            "CameraResetPolicy": {
+              "type_code": 2,
+              "raw_u32": 0
+            }
+          }
+        }
+      },
+      "entry_before": {
+        "EntryPoint0": 66
+      }
+    },
+    "Dm_ZoraRiver_0005.bfevfl.zs": {
+      "entries": {
+        "EntryPoint0": 28
+      },
+      "next": {
+        "28": 65535
+      },
+      "guards": {
+        "28": {
+          "type": "action",
+          "action": "EventCamera.EventTriggerSendReserveCameraResetMessageToPlayerCamera",
+          "next": 59,
+          "params": {
+            "CameraResetInterpolateCountScale": {
+              "type_code": 4,
+              "raw_u32": 0
+            },
+            "CameraResetPolicy": {
+              "type_code": 2,
+              "raw_u32": 0
+            }
+          }
+        }
+      },
+      "entry_before": {
+        "EntryPoint0": 55
+      }
+    },
+    "Dm_HrlCastle_0000.bfevfl.zs": {
+      "entries": {
+        "EntryPoint0": 2
+      },
+      "next": {
+        "2": 14,
+        "14": 65535
+      },
+      "guards": {
+        "2": {
+          "type": "action",
+          "action": "UISystemActor.EventTriggerOpenLocationUI",
+          "next": 86,
+          "params": {
+            "LocationName": "Work/Location/HyruleCastle.game__location__Location.gyml"
+          }
+        },
+        "14": {
+          "type": "action",
+          "action": "EventCamera.EventTriggerSendReserveCameraResetMessageToPlayerCamera",
+          "next": 82,
+          "params": {
+            "CameraResetPolicy": {
+              "type_code": 2,
+              "raw_u32": 0
+            },
+            "CameraResetInterpolateCountScale": {
+              "type_code": 4,
+              "raw_u32": 1084227584
+            }
+          }
+        }
+      },
+      "entry_before": {
+        "EntryPoint0": 103
+      }
+    },
+    "Dm_HrlField_0005.bfevfl.zs": {
+      "timeline": true
+    }
+  },
+  "owl_rides": {
+    "Dm_DeathMtTrail_0030.bfevfl.zs": {
+      "timeline": true
+    },
+    "Dm_LakeHrl_0010.bfevfl.zs": {
+      "timeline": true
+    },
+    "Dm_DeathMtTrail_0035.bfevfl.zs": {
+      "entries": {
+        "EntryPoint0": 23
+      },
+      "next": {
+        "23": 24,
+        "24": 14,
+        "14": 34,
+        "34": 35,
+        "35": 22,
+        "22": 65535
+      },
+      "guards": {
+        "14": {
+          "type": "action",
+          "action": "UISystemActor.EventEventFadeIn",
+          "next": 65535,
+          "params": {
+            "IsNoPlayAnime": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "Color": {
+              "type_code": 2,
+              "raw_u32": 0
+            },
+            "Length": {
+              "type_code": 2,
+              "raw_u32": 1
+            },
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 0
+            }
+          }
+        },
+        "22": {
+          "type": "action",
+          "action": "EventCamera.EventTriggerSendKeepStateMessageToPlayerCamera",
+          "next": 65535,
+          "params": {
+            "AfterKeepEndInterpolateCountScale": {
+              "type_code": 4,
+              "raw_u32": 1065353216
+            },
+            "ChangeToManualModeAfterEvent": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "KeepManualModeFrame": {
+              "type_code": 4,
+              "raw_u32": 1123024896
+            },
+            "IsKeepWithRelativePos": {
+              "type_code": 3,
+              "raw_u32": 0
+            }
+          }
+        },
+        "23": {
+          "type": "action",
+          "action": "Player_Event.EventPlayerWarpToTargetPosAndRot",
+          "next": 49,
+          "params": {
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "Position": {
+              "type_code": 9,
+              "raw_u32": 3259197030
+            },
+            "YAngle": {
+              "type_code": 4,
+              "raw_u32": 3275414438
+            },
+            "UseDemoWait": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "EnableInAir": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "ASCommand": "C02",
+            "ClothWarpMode": {
+              "type_code": 2,
+              "raw_u32": 2
+            }
+          }
+        },
+        "24": {
+          "type": "action",
+          "action": "Npc_Navi.EventWarpToTargetPosAndRot",
+          "next": 25,
+          "params": {
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "Position": {
+              "type_code": 9,
+              "raw_u32": 3259326005
+            },
+            "YAngle": {
+              "type_code": 4,
+              "raw_u32": 3242566091
+            },
+            "ClothWarpMode": {
+              "type_code": 2,
+              "raw_u32": 4294967295
+            }
+          }
+        },
+        "34": {
+          "type": "action",
+          "action": "SoundSystemActor.EventTriggerStartInGameBgm",
+          "next": 35,
+          "params": {
+            "IsFadeIn": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "WithPlayableEvent": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "ResumeDelay": {
+              "type_code": 2,
+              "raw_u32": 0
+            }
+          }
+        },
+        "35": {
+          "type": "action",
+          "action": "SoundSystemActor.EventSoundReleaseDucking",
+          "next": 65535,
+          "params": {
+            "DuckingName": "Dm:Bgm\u4e0b\u3052",
+            "IsImmediately": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "DuckingName2": "",
+            "DuckingName3": "",
+            "IsClearRefCount": {
+              "type_code": 3,
+              "raw_u32": 0
+            }
+          }
+        }
+      },
+      "entry_before": {
+        "EntryPoint0": 33
+      }
+    },
+    "Dm_LakeHrl_0011.bfevfl.zs": {
+      "entries": {
+        "EntryPoint0": 49
+      },
+      "next": {
+        "49": 35,
+        "35": 36,
+        "36": 48,
+        "48": 37,
+        "37": 23,
+        "23": 34,
+        "34": 33,
+        "33": 21,
+        "21": 42,
+        "42": 47,
+        "47": 60,
+        "60": 26,
+        "26": 65535
+      },
+      "guards": {
+        "21": {
+          "type": "action",
+          "action": "UISystemActor.EventEventFadeIn",
+          "next": 65535,
+          "params": {
+            "IsNoPlayAnime": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "Color": {
+              "type_code": 2,
+              "raw_u32": 0
+            },
+            "Length": {
+              "type_code": 2,
+              "raw_u32": 1
+            },
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            }
+          }
+        },
+        "23": {
+          "type": "action",
+          "action": "Player_Event.EventPlayerWarpToTargetPosAndRot",
+          "next": 15,
+          "params": {
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "YAngle": {
+              "type_code": 4,
+              "raw_u32": 1127558021
+            },
+            "UseDemoWait": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "ASCommand": "EvtWait",
+            "Position": {
+              "type_code": 9,
+              "raw_u32": 1067534254
+            },
+            "ClothWarpMode": {
+              "type_code": 2,
+              "raw_u32": 0
+            },
+            "EnableInAir": {
+              "type_code": 3,
+              "raw_u32": 0
+            }
+          }
+        },
+        "26": {
+          "type": "action",
+          "action": "EventCamera.EventTriggerSendKeepStateMessageToPlayerCamera",
+          "next": 65535,
+          "params": {
+            "ChangeToManualModeAfterEvent": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "KeepManualModeFrame": {
+              "type_code": 4,
+              "raw_u32": 1123024896
+            },
+            "AfterKeepEndInterpolateCountScale": {
+              "type_code": 4,
+              "raw_u32": 1077936128
+            },
+            "IsKeepWithRelativePos": {
+              "type_code": 3,
+              "raw_u32": 0
+            }
+          }
+        },
+        "33": {
+          "type": "action",
+          "action": "Npc_Navi.EventNaviFollowPlayer",
+          "next": 65535,
+          "params": {
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "IsNearOffset": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "IsHomePosition": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "Speed": {
+              "type_code": 4,
+              "raw_u32": 1090519040
+            },
+            "offset": {
+              "type_code": 9,
+              "raw_u32": 3206125978
+            },
+            "OffsetType": {
+              "type_code": 2,
+              "raw_u32": 4294967295
+            }
+          }
+        },
+        "34": {
+          "type": "action",
+          "action": "Npc_Navi.EventWarpToTargetPosAndRot",
+          "next": 33,
+          "params": {
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "YAngle": {
+              "type_code": 4,
+              "raw_u32": 1127481344
+            },
+            "Position": {
+              "type_code": 9,
+              "raw_u32": 1073741824
+            },
+            "ClothWarpMode": {
+              "type_code": 2,
+              "raw_u32": 4294967295
+            }
+          }
+        },
+        "35": {
+          "type": "action",
+          "action": "TerrainSystemActor.EventTerrainCalcCenter",
+          "next": 36,
+          "params": {
+            "SceneName": "HyruleField_02",
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "Position": {
+              "type_code": 9,
+              "raw_u32": 1066633779
+            }
+          }
+        },
+        "36": {
+          "type": "action",
+          "action": "TerrainSystemActor.EventTerrainWaitForLoading",
+          "next": 65535,
+          "params": {
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            }
+          }
+        },
+        "37": {
+          "type": "action",
+          "action": "GameSystemActor.EventTraverseAroundAndWaitCreateActor",
+          "next": 65535,
+          "params": {
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "IsFastLoad": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            }
+          }
+        },
+        "42": {
+          "type": "action",
+          "action": "SoundSystemActor.EventTriggerStartInGameBgm",
+          "next": 47,
+          "params": {
+            "IsFadeIn": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "WithPlayableEvent": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "ResumeDelay": {
+              "type_code": 2,
+              "raw_u32": 0
+            }
+          }
+        },
+        "47": {
+          "type": "action",
+          "action": "SoundSystemActor.EventSoundReleaseDucking",
+          "next": 60,
+          "params": {
+            "DuckingName": "Dm:Bgm\u4e0b\u3052",
+            "IsImmediately": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "DuckingName2": "",
+            "DuckingName3": "",
+            "IsClearRefCount": {
+              "type_code": 3,
+              "raw_u32": 0
+            }
+          }
+        },
+        "48": {
+          "type": "action",
+          "action": "GameSystemActor.EventTriggerAddPreComputedCullingBasePos",
+          "next": 37,
+          "params": {
+            "StartPos": {
+              "type_code": 9,
+              "raw_u32": 1053221745
+            },
+            "EndPos": {
+              "type_code": 9,
+              "raw_u32": 1053221745
+            }
+          }
+        },
+        "49": {
+          "type": "action",
+          "action": "Player_Event.EventPlayerWarpToTargetPosAndRot",
+          "next": 65535,
+          "params": {
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "ASCommand": "EvtWait",
+            "UseDemoWait": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "YAngle": {
+              "type_code": 4,
+              "raw_u32": 0
+            },
+            "ClothWarpMode": {
+              "type_code": 2,
+              "raw_u32": 4294967295
+            },
+            "Position": {
+              "type_code": 9,
+              "raw_u32": 1066633779
+            },
+            "EnableInAir": {
+              "type_code": 3,
+              "raw_u32": 0
+            }
+          }
+        },
+        "60": {
+          "type": "action",
+          "action": "SoundSystemActor.EventSoundReleaseDucking",
+          "next": 4,
+          "params": {
+            "DuckingName2": "",
+            "DuckingName3": "",
+            "IsClearRefCount": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "IsImmediately": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "DuckingName": "Dm:WorldSE+Demo\u7cfbSE\u30df\u30e5\u30fc\u30c8(\u5373\u30d5\u30a7\u30fc\u30c9)"
+          }
+        }
+      },
+      "entry_before": {
+        "EntryPoint0": 41
+      }
+    }
+  },
+  "shield_tutorial": {
+    "Npc_Kokiri_001_Shop_Child.bfevfl.zs": {
+      "next": {
+        "69": 3
+      },
+      "guards": {
+        "3": {
+          "type": "action",
+          "action": "GameDataActor.EventTriggerSetGameDataBool",
+          "next": 6,
+          "params": {
+            "GameDataName": "KokiriForest_Meet_DekuTree_BoughtDekuShield",
+            "Index": {
+              "type_code": 2,
+              "raw_u32": 4294967295
+            },
+            "Value": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            }
+          }
+        },
+        "69": {
+          "type": "action",
+          "action": "GameDataActor.EventTriggerSetGameDataBool",
+          "next": 5,
+          "params": {
+            "Value": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "Index": {
+              "type_code": 2,
+              "raw_u32": 4294967295
+            },
+            "GameDataName": "KokiriForest_Shop_Talking"
+          }
+        }
+      },
+      "entry_before": {}
+    }
+  },
+  "shield_purchase": {
+    "Npc_Kokiri_001_Shop_Child.bfevfl.zs": {
+      "next": {
+        "16": 14
+      },
+      "guards": {
+        "14": {
+          "type": "switch",
+          "params": {
+            "Index": {
+              "type_code": 2,
+              "raw_u32": 4294967295
+            },
+            "GameDataName": "Npc_Kokiri_001_Shop_Child_Talk_Arrival"
+          }
+        },
+        "16": {
+          "type": "action",
+          "action": "GameDataActor.EventTriggerSetGameDataBool",
+          "next": 9,
+          "params": {
+            "GameDataName": "Npc_Kokiri_001_Shop_Child_Navi_HasTalked",
+            "Index": {
+              "type_code": 2,
+              "raw_u32": 4294967295
+            },
+            "Value": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            }
+          }
+        }
+      },
+      "entry_before": {}
+    }
+  },
+  "rooftop_fairy": {
+    "Npc_Kokiri_011_Child.bfevfl.zs": {
+      "entries": {
+        "KokiriForest_Kokiri_011_StopInFrontOfShop_00": 49,
+        "BefoerStopInFrontOfShop_Talk": 49
+      },
+      "next": {
+        "49": 50,
+        "50": 51,
+        "51": 67,
+        "67": 65535,
+        "85": 67,
+        "111": 67
+      },
+      "guards": {
+        "49": {
+          "type": "action",
+          "action": "Npc_Kokiri_011_Child.EventTriggerSetHaveTalked",
+          "next": 50,
+          "params": {
+            "value": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "IsReflectWhenSleep": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            }
+          }
+        },
+        "50": {
+          "type": "action",
+          "action": "GameDataActor.EventTriggerSetGameDataBool",
+          "next": 51,
+          "params": {
+            "Value": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "Index": {
+              "type_code": 2,
+              "raw_u32": 4294967295
+            },
+            "GameDataName": "KokiriForest_Kokiri_011_StopInFrontOfShop_00"
+          }
+        },
+        "51": {
+          "type": "action",
+          "action": "GameDataActor.EventTriggerSetGameDataBool",
+          "next": 11,
+          "params": {
+            "Value": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "Index": {
+              "type_code": 2,
+              "raw_u32": 4294967295
+            },
+            "GameDataName": "Area_InterestDisplay_01"
+          }
+        },
+        "67": {
+          "type": "action",
+          "action": "GameDataActor.EventTriggerSetGameDataBool",
+          "next": 65535,
+          "params": {
+            "GameDataName": "HaveTalked_Special.Npc_Kokiri_011_Child_Talk_Event1",
+            "Value": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "Index": {
+              "type_code": 2,
+              "raw_u32": 4294967295
+            }
+          }
+        },
+        "85": {
+          "type": "join",
+          "next": 8,
+          "params": {}
+        },
+        "111": {
+          "type": "join",
+          "next": 65,
+          "params": {}
+        }
+      },
+      "entry_before": {
+        "KokiriForest_Kokiri_011_StopInFrontOfShop_00": 159,
+        "BefoerStopInFrontOfShop_Talk": 74
+      }
+    }
+  },
+  "castle_reveal": {
+    "Dm_GanonCastle_0000.bfevfl.zs": {
+      "entries": {
+        "EntryPoint0": 64
+      },
+      "next": {
+        "64": 43,
+        "43": 68,
+        "68": 12,
+        "12": 42,
+        "42": 0,
+        "0": 65535
+      },
+      "guards": {
+        "0": {
+          "type": "action",
+          "action": "EventCamera.EventTriggerSendKeepStateMessageToPlayerCamera",
+          "next": 65535,
+          "params": {
+            "ChangeToManualModeAfterEvent": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "KeepManualModeFrame": {
+              "type_code": 4,
+              "raw_u32": 1123024896
+            },
+            "AfterKeepEndInterpolateCountScale": {
+              "type_code": 4,
+              "raw_u32": 1077936128
+            },
+            "IsKeepWithRelativePos": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            }
+          }
+        },
+        "12": {
+          "type": "action",
+          "action": "UISystemActor.EventTriggerOpenLocationUI",
+          "next": 65535,
+          "params": {
+            "LocationName": "Work/Location/GanonCastle.game__location__Location.gyml"
+          }
+        },
+        "42": {
+          "type": "action",
+          "action": "UISystemActor.EventEventFadeIn",
+          "next": 65535,
+          "params": {
+            "IsNoPlayAnime": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "Color": {
+              "type_code": 2,
+              "raw_u32": 0
+            },
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "Length": {
+              "type_code": 2,
+              "raw_u32": 0
+            }
+          }
+        },
+        "43": {
+          "type": "action",
+          "action": "Npc_Navi.EventNaviFollowPlayer",
+          "next": 65535,
+          "params": {
+            "offset": {
+              "type_code": 9,
+              "raw_u32": 3204448256
+            },
+            "IsHomePosition": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "IsNearOffset": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "OffsetType": {
+              "type_code": 2,
+              "raw_u32": 4294967295
+            },
+            "Speed": {
+              "type_code": 4,
+              "raw_u32": 1061997773
+            }
+          }
+        },
+        "64": {
+          "type": "action",
+          "action": "Player_Event.EventPlayerWarpToTargetPosAndRot",
+          "next": 65535,
+          "params": {
+            "ASCommand": "Wait",
+            "ClothWarpMode": {
+              "type_code": 2,
+              "raw_u32": 2
+            },
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "Position": {
+              "type_code": 9,
+              "raw_u32": 1114347930
+            },
+            "UseDemoWait": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "EnableInAir": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "YAngle": {
+              "type_code": 4,
+              "raw_u32": 3274722509
+            }
+          }
+        },
+        "68": {
+          "type": "action",
+          "action": "EventCamera.EventMoveToTargetPosCamera",
+          "next": 65535,
+          "params": {
+            "PosVector": {
+              "type_code": 9,
+              "raw_u32": 1114416087
+            },
+            "AtVector": {
+              "type_code": 9,
+              "raw_u32": 1114347930
+            },
+            "TargetFovy": {
+              "type_code": 4,
+              "raw_u32": 1112014848
+            },
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "Actor1ActorName": "",
+            "Actor1InstanceName": "",
+            "Actor2ActorName": "",
+            "Actor2InstanceName": "",
+            "PosVectorSetType": {
+              "type_code": 2,
+              "raw_u32": 0
+            },
+            "IsIgnorePosVectorReferenceActorRot": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "IsPosVectorReferenceActorPosOnce": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "AtVectorSetType": {
+              "type_code": 2,
+              "raw_u32": 0
+            },
+            "IsIgnoreAtVectorReferenceActorRot": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "IsAtVectorReferenceActorPosOnce": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "LookAtDis": {
+              "type_code": 4,
+              "raw_u32": 3212836864
+            },
+            "FovySetType": {
+              "type_code": 2,
+              "raw_u32": 0
+            },
+            "MoveToTargetPosCalcMode": {
+              "type_code": 2,
+              "raw_u32": 0
+            },
+            "MoveTime": {
+              "type_code": 2,
+              "raw_u32": 0
+            },
+            "MoveTimeLater": {
+              "type_code": 2,
+              "raw_u32": 0
+            },
+            "DelayLater": {
+              "type_code": 2,
+              "raw_u32": 0
+            },
+            "StartAccelerateRate": {
+              "type_code": 4,
+              "raw_u32": 0
+            },
+            "EndRecelerateRate": {
+              "type_code": 4,
+              "raw_u32": 0
+            },
+            "IsLinearMove": {
+              "type_code": 3,
+              "raw_u32": 0
+            },
+            "MoveTotargetPosType": {
+              "type_code": 2,
+              "raw_u32": 0
+            },
+            "CameraCollisionMode": {
+              "type_code": 2,
+              "raw_u32": 1
+            },
+            "CameraCollisionLookAtActor": {
+              "type_code": 2,
+              "raw_u32": 0
+            },
+            "CameraCollisionLookAtActorOffset": {
+              "type_code": 9,
+              "raw_u32": 0
+            },
+            "LatShiftRange": {
+              "type_code": 4,
+              "raw_u32": 0
+            },
+            "LongShiftRange": {
+              "type_code": 4,
+              "raw_u32": 0
+            },
+            "EnableCameraAlpha": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "IsEnableRevertFast": {
+              "type_code": 3,
+              "raw_u32": 0
+            }
+          }
+        }
+      },
+      "entry_before": {
+        "EntryPoint0": 5
+      }
+    }
+  },
+  "quick_pickup": {
+    "Dm_SY_Get.bfevfl.zs": {
+      "entries": {
+        "Default_Get": 9
+      },
+      "next": {},
+      "guards": {
+        "9": {
+          "type": "action",
+          "action": "PouchContentGuestPerformer.EventTriggerSetOwnNameToMessage",
+          "next": 11,
+          "params": {}
+        },
+        "14": {
+          "type": "switch",
+          "params": {}
+        }
+      },
+      "entry_before": {
+        "Default_Get": 175
+      }
+    }
+  },
+  "quick_chests": {
+    "Dm_SY_Treasurebox.bfevfl.zs": {
+      "entries": {
+        "Success_PlayerPerform": 19
+      },
+      "next": {
+        "99": 56,
+        "11": 17,
+        "81": 14
+      },
+      "entry_before": {
+        "Success_PlayerPerform": 4
+      },
+      "guards": {
+        "11": {
+          "type": "subflow",
+          "flowchart": "",
+          "entry": "Success_PlayerPerform",
+          "next": 10,
+          "params": {
+            "ContentName": {
+              "argument": "ContentName"
+            }
+          }
+        },
+        "14": {
+          "type": "action",
+          "action": "GameSystemActor.EventTriggerRequestAutoSave",
+          "next": 73,
+          "params": {}
+        },
+        "16": {
+          "type": "switch",
+          "params": {
+            "ActorName": {
+              "argument": "ContentName"
+            }
+          }
+        },
+        "17": {
+          "type": "subflow",
+          "flowchart": "",
+          "entry": "Success_AddContent",
+          "next": 15,
+          "params": {
+            "ContentName": {
+              "argument": "ContentName"
+            },
+            "IsMiniGame": {
+              "argument": "IsMiniGame"
+            }
+          }
+        },
+        "19": {
+          "type": "action",
+          "action": "TreasureBox_EventStarter.EventTriggerTBoxRequestCancelSleepActorHolderData",
+          "next": 99,
+          "params": {}
+        },
+        "56": {
+          "type": "action",
+          "action": "TreasureBox_EventStarter.EventTreasureBoxSetRigLightIntensityScale",
+          "next": 3,
+          "params": {
+            "FadeFrame": {
+              "type_code": 4,
+              "raw_u32": 0
+            },
+            "IntensityScale": {
+              "type_code": 4,
+              "raw_u32": 0
+            },
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 0
+            }
+          }
+        },
+        "81": {
+          "type": "subflow",
+          "flowchart": "Dm_SY_Get",
+          "entry": "CheckHeart",
+          "next": 43,
+          "params": {
+            "ActorName": {
+              "argument": "ContentName"
+            }
+          }
+        },
+        "99": {
+          "type": "action",
+          "action": "PouchContentGuestPerformer.EventTriggerSetModelLodManual",
+          "next": 20,
+          "params": {
+            "LodLevel": {
+              "type_code": 2,
+              "raw_u32": 0
+            }
+          }
+        }
+      }
+    },
+    "Dm_SY_TreasureboxSmall.bfevfl.zs": {
+      "entries": {
+        "Open": 83
+      },
+      "next": {
+        "164": 72,
+        "72": 71,
+        "71": 5,
+        "45": 13,
+        "63": 3,
+        "3": 27,
+        "34": 156
+      },
+      "entry_before": {
+        "Open": 155
+      },
+      "guards": {
+        "3": {
+          "type": "action",
+          "action": "GameSystemActor.EventTriggerRequestAutoSave",
+          "next": 28,
+          "params": {}
+        },
+        "5": {
+          "type": "switch",
+          "params": {
+            "Actor": {
+              "argument": "ContentName"
+            }
+          }
+        },
+        "13": {
+          "type": "action",
+          "action": "UISystemActor.EventTriggerRequestOpenPickUpWindow",
+          "next": 65535,
+          "params": {
+            "ActorName": {
+              "argument": "ContentName"
+            }
+          }
+        },
+        "27": {
+          "type": "action",
+          "action": "TreasureBox_EventStarter.EventTriggerTBoxRequestSleepActorHolderData",
+          "next": 34,
+          "params": {}
+        },
+        "34": {
+          "type": "action",
+          "action": "EventEffectEmitter.EventEffectStopGetItem",
+          "next": 65535,
+          "params": {}
+        },
+        "45": {
+          "type": "subflow",
+          "flowchart": "GetPouchContent",
+          "entry": "GetPouchContentByActorNameForTreasureBox",
+          "next": 65535,
+          "params": {
+            "ActorName": {
+              "argument": "ContentName"
+            }
+          }
+        },
+        "63": {
+          "type": "subflow",
+          "flowchart": "Dm_SY_Get",
+          "entry": "CheckHeart",
+          "next": 11,
+          "params": {
+            "ActorName": {
+              "argument": "ContentName"
+            }
+          }
+        },
+        "71": {
+          "type": "action",
+          "action": "TreasureBox_EventStarter.EventPlayAS",
+          "next": 106,
+          "params": {
+            "Partial": "",
+            "ForceFadeInFrame": {
+              "type_code": 4,
+              "raw_u32": 3212836864
+            },
+            "ASName": "FrontOpenSmall",
+            "IsAnimeDriven": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "IsAllSlot": {
+              "type_code": 3,
+              "raw_u32": 2147483649
+            },
+            "IsWaitEnd": {
+              "type_code": 3,
+              "raw_u32": 0
+            }
+          }
+        },
+        "72": {
+          "type": "action",
+          "action": "TreasureBox_EventStarter.EventTriggerTBoxPushPoseMask",
+          "next": 74,
+          "params": {}
+        },
+        "83": {
+          "type": "action",
+          "action": "TreasureBox_EventStarter.EventTriggerTBoxRequestCancelSleepActorHolderData",
+          "next": 164,
+          "params": {}
+        },
+        "156": {
+          "type": "subflow",
+          "flowchart": "NaviHint",
+          "entry": "NaviHint_Shield_Hylian_PlayCheck",
+          "next": 65535,
+          "params": {}
+        },
+        "164": {
+          "type": "action",
+          "action": "PouchContentGuestPerformer.EventTriggerSetModelLodManual",
+          "next": 84,
+          "params": {
+            "LodLevel": {
+              "type_code": 2,
+              "raw_u32": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

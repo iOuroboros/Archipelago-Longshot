@@ -1,0 +1,13 @@
+Revision: qol-test-4
+4 game-free launcher regressions: PASS
+29 existing-option profiles, 143 static checks: PASS
+97 additional exact-asset checks: PASS; earlier 41 outputs unchanged
+716 first-item/chest static checks across three switch combinations: PASS
+11 AP core tests: PASS (rerun for core revision 2; includes four medal-side-objective tests)
+Collector selection test: PASS
+Actual-asset normal layout prepare/repeat/manifest/mock launch/save backup: PASS (49 resources with all extras)
+Live Windows game tests: not executed here.
+User confirmed revision-2 rooftop and shield behavior.
+New QoL edits and all AP game integration remain unverified live.
+Trial medal tests use synthetic adapter observations; no live medal signal is verified.
+Asset/launcher checks rerun for revision 4; unchanged AP-core and collector results retained.

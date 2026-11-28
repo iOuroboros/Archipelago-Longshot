@@ -1,0 +1,1718 @@
+{
+  "DMC Central Crater Loose Red Rupee 1": {
+    "map": "Banc/DeathMountainCrater/DeathMountainCrater_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "3f7cdd93d765647e6f8b9ac5e0f779594cf39dbcff71b0005645f8c68d1fd00c",
+    "actor_hash": "14962149652005504200",
+    "position": [
+      0.5499999523162842,
+      107.78803253173828,
+      -17.290000915527344
+    ],
+    "variants": [
+      {
+        "map": "Banc/DeathMountainCrater/DeathMountainCrater_Child_Dynamic.bcett.byml.zs",
+        "map_sha256": "44131b7cf10c9055a983c52ae7f3a6b67be7bac17c89e8e7653e42ecf1866b8d",
+        "position": [
+          0.5499999523162842,
+          107.78803253173828,
+          -17.290000915527344
+        ],
+        "actor_hash": "14962149652005504200"
+      }
+    ],
+    "scene": "DeathMountainCrater",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Red",
+    "room": null,
+    "reserved_id": 112000,
+    "generator": {
+      "tag": "Death_Mountain_Crater",
+      "region": "DMC_CENTRAL_LOCAL",
+      "access": "crater"
+    }
+  },
+  "DMC Central Crater Loose Green Rupee 1": {
+    "map": "Banc/DeathMountainCrater/DeathMountainCrater_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "3f7cdd93d765647e6f8b9ac5e0f779594cf39dbcff71b0005645f8c68d1fd00c",
+    "actor_hash": "9089638521355540295",
+    "position": [
+      0.6499999761581421,
+      107.78805541992188,
+      -21.0
+    ],
+    "variants": [
+      {
+        "map": "Banc/DeathMountainCrater/DeathMountainCrater_Child_Dynamic.bcett.byml.zs",
+        "map_sha256": "44131b7cf10c9055a983c52ae7f3a6b67be7bac17c89e8e7653e42ecf1866b8d",
+        "position": [
+          0.6499999761581421,
+          107.78805541992188,
+          -21.0
+        ],
+        "actor_hash": "9089638521355540295"
+      }
+    ],
+    "scene": "DeathMountainCrater",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112001,
+    "generator": {
+      "tag": "Death_Mountain_Crater",
+      "region": "DMC_CENTRAL_LOCAL",
+      "access": "crater"
+    }
+  },
+  "DMC Central Crater Loose Green Rupee 2": {
+    "map": "Banc/DeathMountainCrater/DeathMountainCrater_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "3f7cdd93d765647e6f8b9ac5e0f779594cf39dbcff71b0005645f8c68d1fd00c",
+    "actor_hash": "2137181062354999972",
+    "position": [
+      0.6499999761581421,
+      107.78805541992188,
+      -20.0
+    ],
+    "variants": [
+      {
+        "map": "Banc/DeathMountainCrater/DeathMountainCrater_Child_Dynamic.bcett.byml.zs",
+        "map_sha256": "44131b7cf10c9055a983c52ae7f3a6b67be7bac17c89e8e7653e42ecf1866b8d",
+        "position": [
+          0.6499999761581421,
+          107.78805541992188,
+          -20.0
+        ],
+        "actor_hash": "2137181062354999972"
+      }
+    ],
+    "scene": "DeathMountainCrater",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112002,
+    "generator": {
+      "tag": "Death_Mountain_Crater",
+      "region": "DMC_CENTRAL_LOCAL",
+      "access": "crater"
+    }
+  },
+  "DMC Central Crater Loose Green Rupee 3": {
+    "map": "Banc/DeathMountainCrater/DeathMountainCrater_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "3f7cdd93d765647e6f8b9ac5e0f779594cf39dbcff71b0005645f8c68d1fd00c",
+    "actor_hash": "11105674007629451672",
+    "position": [
+      4.883973598480225,
+      117.59213256835938,
+      6.75
+    ],
+    "variants": [
+      {
+        "map": "Banc/DeathMountainCrater/DeathMountainCrater_Child_Dynamic.bcett.byml.zs",
+        "map_sha256": "44131b7cf10c9055a983c52ae7f3a6b67be7bac17c89e8e7653e42ecf1866b8d",
+        "position": [
+          4.883973598480225,
+          117.59213256835938,
+          6.75
+        ],
+        "actor_hash": "11105674007629451672"
+      }
+    ],
+    "scene": "DeathMountainCrater",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112003,
+    "generator": {
+      "tag": "Death_Mountain_Crater",
+      "region": "DMC_CENTRAL_LOCAL",
+      "access": "crater"
+    }
+  },
+  "DMC Central Crater Loose Green Rupee 4": {
+    "map": "Banc/DeathMountainCrater/DeathMountainCrater_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "3f7cdd93d765647e6f8b9ac5e0f779594cf39dbcff71b0005645f8c68d1fd00c",
+    "actor_hash": "4077912846886775366",
+    "position": [
+      4.883973598480225,
+      117.59213256835938,
+      7.75
+    ],
+    "variants": [
+      {
+        "map": "Banc/DeathMountainCrater/DeathMountainCrater_Child_Dynamic.bcett.byml.zs",
+        "map_sha256": "44131b7cf10c9055a983c52ae7f3a6b67be7bac17c89e8e7653e42ecf1866b8d",
+        "position": [
+          4.883973598480225,
+          117.59213256835938,
+          7.75
+        ],
+        "actor_hash": "4077912846886775366"
+      }
+    ],
+    "scene": "DeathMountainCrater",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112004,
+    "generator": {
+      "tag": "Death_Mountain_Crater",
+      "region": "DMC_CENTRAL_LOCAL",
+      "access": "crater"
+    }
+  },
+  "DMC Central Crater Loose Green Rupee 5": {
+    "map": "Banc/DeathMountainCrater/DeathMountainCrater_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "3f7cdd93d765647e6f8b9ac5e0f779594cf39dbcff71b0005645f8c68d1fd00c",
+    "actor_hash": "6794008535785537922",
+    "position": [
+      5.749999046325684,
+      117.59530639648438,
+      6.25
+    ],
+    "variants": [
+      {
+        "map": "Banc/DeathMountainCrater/DeathMountainCrater_Child_Dynamic.bcett.byml.zs",
+        "map_sha256": "44131b7cf10c9055a983c52ae7f3a6b67be7bac17c89e8e7653e42ecf1866b8d",
+        "position": [
+          5.749999046325684,
+          117.59530639648438,
+          6.25
+        ],
+        "actor_hash": "6794008535785537922"
+      }
+    ],
+    "scene": "DeathMountainCrater",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112005,
+    "generator": {
+      "tag": "Death_Mountain_Crater",
+      "region": "DMC_CENTRAL_LOCAL",
+      "access": "crater"
+    }
+  },
+  "DMC Central Crater Loose Green Rupee 6": {
+    "map": "Banc/DeathMountainCrater/DeathMountainCrater_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "3f7cdd93d765647e6f8b9ac5e0f779594cf39dbcff71b0005645f8c68d1fd00c",
+    "actor_hash": "17524442172396680694",
+    "position": [
+      5.749999046325684,
+      117.59676361083984,
+      8.25
+    ],
+    "variants": [
+      {
+        "map": "Banc/DeathMountainCrater/DeathMountainCrater_Child_Dynamic.bcett.byml.zs",
+        "map_sha256": "44131b7cf10c9055a983c52ae7f3a6b67be7bac17c89e8e7653e42ecf1866b8d",
+        "position": [
+          5.749999046325684,
+          117.59676361083984,
+          8.25
+        ],
+        "actor_hash": "17524442172396680694"
+      }
+    ],
+    "scene": "DeathMountainCrater",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112006,
+    "generator": {
+      "tag": "Death_Mountain_Crater",
+      "region": "DMC_CENTRAL_LOCAL",
+      "access": "crater"
+    }
+  },
+  "DMC Central Crater Loose Purple Rupee 1": {
+    "map": "Banc/DeathMountainCrater/DeathMountainCrater_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "3f7cdd93d765647e6f8b9ac5e0f779594cf39dbcff71b0005645f8c68d1fd00c",
+    "actor_hash": "12599391464019187002",
+    "position": [
+      5.75,
+      117.59213256835938,
+      7.25
+    ],
+    "variants": [
+      {
+        "map": "Banc/DeathMountainCrater/DeathMountainCrater_Child_Dynamic.bcett.byml.zs",
+        "map_sha256": "44131b7cf10c9055a983c52ae7f3a6b67be7bac17c89e8e7653e42ecf1866b8d",
+        "position": [
+          5.75,
+          117.59213256835938,
+          7.25
+        ],
+        "actor_hash": "12599391464019187002"
+      }
+    ],
+    "scene": "DeathMountainCrater",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Purple",
+    "room": null,
+    "reserved_id": 112007,
+    "generator": {
+      "tag": "Death_Mountain_Crater",
+      "region": "DMC_CENTRAL_LOCAL",
+      "access": "crater"
+    }
+  },
+  "DMC Central Crater Loose Green Rupee 7": {
+    "map": "Banc/DeathMountainCrater/DeathMountainCrater_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "3f7cdd93d765647e6f8b9ac5e0f779594cf39dbcff71b0005645f8c68d1fd00c",
+    "actor_hash": "17170677546946622823",
+    "position": [
+      6.616024494171143,
+      117.63265991210938,
+      6.75
+    ],
+    "variants": [
+      {
+        "map": "Banc/DeathMountainCrater/DeathMountainCrater_Child_Dynamic.bcett.byml.zs",
+        "map_sha256": "44131b7cf10c9055a983c52ae7f3a6b67be7bac17c89e8e7653e42ecf1866b8d",
+        "position": [
+          6.616024494171143,
+          117.63265991210938,
+          6.75
+        ],
+        "actor_hash": "17170677546946622823"
+      }
+    ],
+    "scene": "DeathMountainCrater",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112008,
+    "generator": {
+      "tag": "Death_Mountain_Crater",
+      "region": "DMC_CENTRAL_LOCAL",
+      "access": "crater"
+    }
+  },
+  "DMC Central Crater Loose Green Rupee 8": {
+    "map": "Banc/DeathMountainCrater/DeathMountainCrater_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "3f7cdd93d765647e6f8b9ac5e0f779594cf39dbcff71b0005645f8c68d1fd00c",
+    "actor_hash": "16794923646428529814",
+    "position": [
+      6.616024494171143,
+      117.59213256835938,
+      7.75
+    ],
+    "variants": [
+      {
+        "map": "Banc/DeathMountainCrater/DeathMountainCrater_Child_Dynamic.bcett.byml.zs",
+        "map_sha256": "44131b7cf10c9055a983c52ae7f3a6b67be7bac17c89e8e7653e42ecf1866b8d",
+        "position": [
+          6.616024494171143,
+          117.59213256835938,
+          7.75
+        ],
+        "actor_hash": "16794923646428529814"
+      }
+    ],
+    "scene": "DeathMountainCrater",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112009,
+    "generator": {
+      "tag": "Death_Mountain_Crater",
+      "region": "DMC_CENTRAL_LOCAL",
+      "access": "crater"
+    }
+  },
+  "Fire Temple Compass Room Loose Heart 1": {
+    "map": "Banc/FireTemple/FireTemple_Dynamic.bcett.byml.zs",
+    "map_sha256": "f8b67e31f890995772ea793a2dd64969a1c54fd0e924f5a2ca1eabec1b5c3622",
+    "actor_hash": "10973307894322368710",
+    "position": [
+      18.449880599975586,
+      149.82420349121094,
+      -1.3100054264068604
+    ],
+    "variants": [],
+    "scene": "FireTemple",
+    "category": "freestanding",
+    "actor_type": "Obj_Heart",
+    "room": 16,
+    "reserved_id": 112010,
+    "generator": {
+      "tag": "Fire_Temple",
+      "region": "FIRE_TEMPLE_FIRE_MAZE_SIDE_ROOM",
+      "access": "any",
+      "dungeon": "FIRE_TEMPLE"
+    }
+  },
+  "Fire Temple Compass Room Loose Heart 2": {
+    "map": "Banc/FireTemple/FireTemple_Dynamic.bcett.byml.zs",
+    "map_sha256": "f8b67e31f890995772ea793a2dd64969a1c54fd0e924f5a2ca1eabec1b5c3622",
+    "actor_hash": "876976950103637140",
+    "position": [
+      25.00438690185547,
+      149.8263397216797,
+      -6.8536858558654785
+    ],
+    "variants": [],
+    "scene": "FireTemple",
+    "category": "freestanding",
+    "actor_type": "Obj_Heart",
+    "room": 16,
+    "reserved_id": 112011,
+    "generator": {
+      "tag": "Fire_Temple",
+      "region": "FIRE_TEMPLE_FIRE_MAZE_SIDE_ROOM",
+      "access": "any",
+      "dungeon": "FIRE_TEMPLE"
+    }
+  },
+  "Graveyard Dampe Race Loose Green Rupee 1": {
+    "map": "Banc/Graveyard/Graveyard_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "9eedb4540079b3ffcd14facc2b22a321a615f947aacadba771cce0a6b5ec6b93",
+    "actor_hash": "3236392495739397075",
+    "position": [
+      39.21795654296875,
+      76.86154174804688,
+      2.2042112350463867
+    ],
+    "variants": [],
+    "scene": "Graveyard",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112012,
+    "generator": {
+      "tag": "Graveyard",
+      "region": "GRAVEYARD_DAMPES_GRAVE",
+      "access": "adult"
+    }
+  },
+  "Graveyard Dampe Race Loose Green Rupee 2": {
+    "map": "Banc/Graveyard/Graveyard_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "9eedb4540079b3ffcd14facc2b22a321a615f947aacadba771cce0a6b5ec6b93",
+    "actor_hash": "17177665557365847615",
+    "position": [
+      51.74575424194336,
+      74.52050018310547,
+      36.203025817871094
+    ],
+    "variants": [],
+    "scene": "Graveyard",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112013,
+    "generator": {
+      "tag": "Graveyard",
+      "region": "GRAVEYARD_DAMPES_GRAVE",
+      "access": "adult"
+    }
+  },
+  "Graveyard Dampe Race Loose Green Rupee 3": {
+    "map": "Banc/Graveyard/Graveyard_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "9eedb4540079b3ffcd14facc2b22a321a615f947aacadba771cce0a6b5ec6b93",
+    "actor_hash": "1718356088455579946",
+    "position": [
+      54.246337890625,
+      77.47038269042969,
+      6.202383041381836
+    ],
+    "variants": [],
+    "scene": "Graveyard",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112014,
+    "generator": {
+      "tag": "Graveyard",
+      "region": "GRAVEYARD_DAMPES_GRAVE",
+      "access": "adult"
+    }
+  },
+  "Graveyard Dampe Race Loose Green Rupee 4": {
+    "map": "Banc/Graveyard/Graveyard_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "9eedb4540079b3ffcd14facc2b22a321a615f947aacadba771cce0a6b5ec6b93",
+    "actor_hash": "12976212884789503099",
+    "position": [
+      65.35716247558594,
+      72.52050018310547,
+      55.462669372558594
+    ],
+    "variants": [],
+    "scene": "Graveyard",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112015,
+    "generator": {
+      "tag": "Graveyard",
+      "region": "GRAVEYARD_DAMPES_GRAVE",
+      "access": "adult"
+    }
+  },
+  "Graveyard Dampe Race Loose Green Rupee 5": {
+    "map": "Banc/Graveyard/Graveyard_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "9eedb4540079b3ffcd14facc2b22a321a615f947aacadba771cce0a6b5ec6b93",
+    "actor_hash": "2669035957658688527",
+    "position": [
+      92.38017272949219,
+      72.52050018310547,
+      56.6876220703125
+    ],
+    "variants": [],
+    "scene": "Graveyard",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112016,
+    "generator": {
+      "tag": "Graveyard",
+      "region": "GRAVEYARD_DAMPES_GRAVE",
+      "access": "adult"
+    }
+  },
+  "Graveyard Dampe Race Loose Green Rupee 6": {
+    "map": "Banc/Graveyard/Graveyard_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "9eedb4540079b3ffcd14facc2b22a321a615f947aacadba771cce0a6b5ec6b93",
+    "actor_hash": "4184471392680640567",
+    "position": [
+      102.7457504272461,
+      77.52050018310547,
+      12.203018188476562
+    ],
+    "variants": [],
+    "scene": "Graveyard",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112017,
+    "generator": {
+      "tag": "Graveyard",
+      "region": "GRAVEYARD_DAMPES_GRAVE",
+      "access": "adult"
+    }
+  },
+  "Graveyard Dampe Race Loose Green Rupee 7": {
+    "map": "Banc/Graveyard/Graveyard_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "9eedb4540079b3ffcd14facc2b22a321a615f947aacadba771cce0a6b5ec6b93",
+    "actor_hash": "8404733154085657768",
+    "position": [
+      127.24573516845703,
+      77.38107299804688,
+      7.700135231018066
+    ],
+    "variants": [],
+    "scene": "Graveyard",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112018,
+    "generator": {
+      "tag": "Graveyard",
+      "region": "GRAVEYARD_DAMPES_GRAVE",
+      "access": "adult"
+    }
+  },
+  "Graveyard Dampe Race Loose Green Rupee 8": {
+    "map": "Banc/Graveyard/Graveyard_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "9eedb4540079b3ffcd14facc2b22a321a615f947aacadba771cce0a6b5ec6b93",
+    "actor_hash": "8987278980043647768",
+    "position": [
+      129.744384765625,
+      72.58443450927734,
+      35.202125549316406
+    ],
+    "variants": [],
+    "scene": "Graveyard",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112019,
+    "generator": {
+      "tag": "Graveyard",
+      "region": "GRAVEYARD_DAMPES_GRAVE",
+      "access": "adult"
+    }
+  },
+  "LH Lake Shore Loose Red Rupee 1": {
+    "map": "Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "df9363cfb0345563a93eaf4d655d5f4d4616eebc40396e09259117b15f31c54e",
+    "actor_hash": "14062454289055492415",
+    "position": [
+      -214.88458251953125,
+      131.34153747558594,
+      531.2327880859375
+    ],
+    "variants": [],
+    "scene": "HyruleField",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Red",
+    "room": null,
+    "reserved_id": 112020,
+    "generator": {
+      "tag": "Lake_Hylia",
+      "region": "LAKE_HYLIA",
+      "access": "scarecrow"
+    }
+  },
+  "LH Lake Shore Loose Green Rupee 1": {
+    "map": "Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "df9363cfb0345563a93eaf4d655d5f4d4616eebc40396e09259117b15f31c54e",
+    "actor_hash": "578077075299673958",
+    "position": [
+      -179.15174865722656,
+      103.48817443847656,
+      490.17462158203125
+    ],
+    "variants": [],
+    "scene": "HyruleField",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112021,
+    "generator": {
+      "tag": "Lake_Hylia",
+      "region": "LAKE_HYLIA",
+      "access": "dive"
+    }
+  },
+  "LH Lake Shore Loose Green Rupee 2": {
+    "map": "Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "df9363cfb0345563a93eaf4d655d5f4d4616eebc40396e09259117b15f31c54e",
+    "actor_hash": "1586568880795558629",
+    "position": [
+      -179.15176391601562,
+      103.4852523803711,
+      491.58880615234375
+    ],
+    "variants": [],
+    "scene": "HyruleField",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112022,
+    "generator": {
+      "tag": "Lake_Hylia",
+      "region": "LAKE_HYLIA",
+      "access": "dive"
+    }
+  },
+  "LH Lake Shore Loose Blue Rupee 1": {
+    "map": "Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "df9363cfb0345563a93eaf4d655d5f4d4616eebc40396e09259117b15f31c54e",
+    "actor_hash": "9924885918140405518",
+    "position": [
+      -179.14576721191406,
+      128.4468231201172,
+      420.203369140625
+    ],
+    "variants": [
+      {
+        "map": "Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs",
+        "map_sha256": "3a09adf6e35a94d8abbeed353c05d5a7b4082d91712203bc8ab3df5514829886",
+        "position": [
+          -179.14576721191406,
+          128.4468231201172,
+          420.203369140625
+        ],
+        "actor_hash": "9924885918140405518"
+      }
+    ],
+    "scene": "HyruleField",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Blue",
+    "room": null,
+    "reserved_id": 112023,
+    "generator": {
+      "tag": "Lake_Hylia",
+      "region": "LAKE_HYLIA",
+      "access": "dive"
+    }
+  },
+  "LH Lake Shore Loose Blue Rupee 2": {
+    "map": "Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "df9363cfb0345563a93eaf4d655d5f4d4616eebc40396e09259117b15f31c54e",
+    "actor_hash": "4525337806931267688",
+    "position": [
+      -178.4446563720703,
+      103.48628234863281,
+      490.8817138671875
+    ],
+    "variants": [],
+    "scene": "HyruleField",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Blue",
+    "room": null,
+    "reserved_id": 112024,
+    "generator": {
+      "tag": "Lake_Hylia",
+      "region": "LAKE_HYLIA",
+      "access": "dive"
+    }
+  },
+  "LH Lake Shore Loose Green Rupee 3": {
+    "map": "Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "df9363cfb0345563a93eaf4d655d5f4d4616eebc40396e09259117b15f31c54e",
+    "actor_hash": "9989181491842997674",
+    "position": [
+      -177.737548828125,
+      103.50263977050781,
+      490.1745910644531
+    ],
+    "variants": [],
+    "scene": "HyruleField",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112025,
+    "generator": {
+      "tag": "Lake_Hylia",
+      "region": "LAKE_HYLIA",
+      "access": "dive"
+    }
+  },
+  "LH Lake Shore Loose Green Rupee 4": {
+    "map": "Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "df9363cfb0345563a93eaf4d655d5f4d4616eebc40396e09259117b15f31c54e",
+    "actor_hash": "10848757081092766316",
+    "position": [
+      -177.73756408691406,
+      103.48703002929688,
+      491.58880615234375
+    ],
+    "variants": [],
+    "scene": "HyruleField",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112026,
+    "generator": {
+      "tag": "Lake_Hylia",
+      "region": "LAKE_HYLIA",
+      "access": "dive"
+    }
+  },
+  "LH Lake Shore Loose Red Rupee 2": {
+    "map": "Banc/HyruleField/HyruleField_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "df9363cfb0345563a93eaf4d655d5f4d4616eebc40396e09259117b15f31c54e",
+    "actor_hash": "18417667443552316769",
+    "position": [
+      -176.80923461914062,
+      128.4491424560547,
+      417.5788879394531
+    ],
+    "variants": [
+      {
+        "map": "Banc/HyruleField/HyruleField_Child_Dynamic.bcett.byml.zs",
+        "map_sha256": "3a09adf6e35a94d8abbeed353c05d5a7b4082d91712203bc8ab3df5514829886",
+        "position": [
+          -176.80923461914062,
+          128.4491424560547,
+          417.5788879394531
+        ],
+        "actor_hash": "18417667443552316769"
+      }
+    ],
+    "scene": "HyruleField",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Red",
+    "room": null,
+    "reserved_id": 112027,
+    "generator": {
+      "tag": "Lake_Hylia",
+      "region": "LAKE_HYLIA",
+      "access": "dive"
+    }
+  },
+  "Deku Tree Lobby Loose Heart 1": {
+    "map": "Banc/InsideTheDekuTree/InsideTheDekuTree_Dynamic.bcett.byml.zs",
+    "map_sha256": "237c55c8499fdb695810a8b68b55ae2cdf341c05361bf8f93d76aa770805429b",
+    "actor_hash": "16355617740219907263",
+    "position": [
+      -4.183914661407471,
+      121.37700653076172,
+      -12.355501174926758
+    ],
+    "variants": [],
+    "scene": "InsideTheDekuTree",
+    "category": "freestanding",
+    "actor_type": "Obj_Heart",
+    "room": 0,
+    "reserved_id": 112028,
+    "generator": {
+      "tag": "Great_Deku_Tree",
+      "region": "DEKU_TREE_LOBBY",
+      "access": "child_projectile",
+      "dungeon": "DEKU_TREE"
+    }
+  },
+  "Deku Tree Lobby Loose Heart 2": {
+    "map": "Banc/InsideTheDekuTree/InsideTheDekuTree_Dynamic.bcett.byml.zs",
+    "map_sha256": "237c55c8499fdb695810a8b68b55ae2cdf341c05361bf8f93d76aa770805429b",
+    "actor_hash": "1922216023914752593",
+    "position": [
+      -3.427041530609131,
+      121.36878967285156,
+      -10.841772079467773
+    ],
+    "variants": [],
+    "scene": "InsideTheDekuTree",
+    "category": "freestanding",
+    "actor_type": "Obj_Heart",
+    "room": 0,
+    "reserved_id": 112029,
+    "generator": {
+      "tag": "Great_Deku_Tree",
+      "region": "DEKU_TREE_LOBBY",
+      "access": "child_projectile",
+      "dungeon": "DEKU_TREE"
+    }
+  },
+  "Deku Tree Lobby Loose Heart 3": {
+    "map": "Banc/InsideTheDekuTree/InsideTheDekuTree_Dynamic.bcett.byml.zs",
+    "map_sha256": "237c55c8499fdb695810a8b68b55ae2cdf341c05361bf8f93d76aa770805429b",
+    "actor_hash": "16164791133086825945",
+    "position": [
+      -2.910503387451172,
+      121.40321350097656,
+      -12.467191696166992
+    ],
+    "variants": [],
+    "scene": "InsideTheDekuTree",
+    "category": "freestanding",
+    "actor_type": "Obj_Heart",
+    "room": 0,
+    "reserved_id": 112030,
+    "generator": {
+      "tag": "Great_Deku_Tree",
+      "region": "DEKU_TREE_LOBBY",
+      "access": "child_projectile",
+      "dungeon": "DEKU_TREE"
+    }
+  },
+  "KF Forest Loose Blue Rupee 1": {
+    "map": "Banc/KokiriForest/KokiriForest_Child_Dynamic.bcett.byml.zs",
+    "map_sha256": "acdfcab984476eed1b6151d345a5af95a0e9883760cd470d06be4954db75c007",
+    "actor_hash": "16647730239269178270",
+    "position": [
+      -93.92887115478516,
+      118.6448974609375,
+      30.196880340576172
+    ],
+    "variants": [],
+    "scene": "KokiriForest",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Blue",
+    "room": null,
+    "reserved_id": 112031,
+    "generator": {
+      "tag": "Kokiri_Forest",
+      "region": "KOKIRI_FOREST",
+      "access": "child"
+    }
+  },
+  "KF Forest Loose Blue Rupee 2": {
+    "map": "Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "3f102692332f9596b9d52d2444a1432f94e542e1ebd00fbdad3271dcb40caf42",
+    "actor_hash": "6618764049130440222",
+    "position": [
+      -87.0245361328125,
+      118.82743835449219,
+      19.38960838317871
+    ],
+    "variants": [
+      {
+        "map": "Banc/KokiriForest/KokiriForest_Child_Dynamic.bcett.byml.zs",
+        "map_sha256": "acdfcab984476eed1b6151d345a5af95a0e9883760cd470d06be4954db75c007",
+        "position": [
+          -87.02435302734375,
+          118.81336212158203,
+          19.38964080810547
+        ],
+        "actor_hash": "6618764049130440222"
+      }
+    ],
+    "scene": "KokiriForest",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Blue",
+    "room": null,
+    "reserved_id": 112032,
+    "generator": {
+      "tag": "Kokiri_Forest",
+      "region": "KOKIRI_FOREST",
+      "access": "any"
+    }
+  },
+  "KF Forest Loose Blue Rupee 3": {
+    "map": "Banc/KokiriForest/KokiriForest_Child_Dynamic.bcett.byml.zs",
+    "map_sha256": "acdfcab984476eed1b6151d345a5af95a0e9883760cd470d06be4954db75c007",
+    "actor_hash": "1564209214895161222",
+    "position": [
+      -24.80497169494629,
+      116.11978149414062,
+      -9.408300399780273
+    ],
+    "variants": [],
+    "scene": "KokiriForest",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Blue",
+    "room": null,
+    "reserved_id": 112033,
+    "generator": {
+      "tag": "Kokiri_Forest",
+      "region": "KOKIRI_FOREST",
+      "access": "child"
+    }
+  },
+  "KF Forest Loose Blue Rupee 4": {
+    "map": "Banc/KokiriForest/KokiriForest_Child_Dynamic.bcett.byml.zs",
+    "map_sha256": "acdfcab984476eed1b6151d345a5af95a0e9883760cd470d06be4954db75c007",
+    "actor_hash": "4490005694725260163",
+    "position": [
+      -23.591548919677734,
+      106.98937225341797,
+      -30.61771011352539
+    ],
+    "variants": [],
+    "scene": "KokiriForest",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Blue",
+    "room": null,
+    "reserved_id": 112034,
+    "generator": {
+      "tag": "Kokiri_Forest",
+      "region": "KOKIRI_FOREST",
+      "access": "child"
+    }
+  },
+  "KF Forest Loose Green Rupee 1": {
+    "map": "Banc/KokiriForest/KokiriForest_Child_Dynamic.bcett.byml.zs",
+    "map_sha256": "acdfcab984476eed1b6151d345a5af95a0e9883760cd470d06be4954db75c007",
+    "actor_hash": "11219803099333988363",
+    "position": [
+      -21.49361801147461,
+      109.79115295410156,
+      -18.611858367919922
+    ],
+    "variants": [],
+    "scene": "KokiriForest",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112035,
+    "generator": {
+      "tag": "Kokiri_Forest",
+      "region": "KOKIRI_FOREST",
+      "access": "child"
+    }
+  },
+  "KF Forest Loose Blue Rupee 5": {
+    "map": "Banc/KokiriForest/KokiriForest_Child_Dynamic.bcett.byml.zs",
+    "map_sha256": "acdfcab984476eed1b6151d345a5af95a0e9883760cd470d06be4954db75c007",
+    "actor_hash": "6079532033038180376",
+    "position": [
+      -20.02055549621582,
+      110.35527038574219,
+      -22.518218994140625
+    ],
+    "variants": [],
+    "scene": "KokiriForest",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Blue",
+    "room": null,
+    "reserved_id": 112036,
+    "generator": {
+      "tag": "Kokiri_Forest",
+      "region": "KOKIRI_FOREST",
+      "access": "child"
+    }
+  },
+  "KF Two-Floor House Loose Heart 1": {
+    "map": "Banc/KokiriForest/KokiriForest_Child_Dynamic.bcett.byml.zs",
+    "map_sha256": "acdfcab984476eed1b6151d345a5af95a0e9883760cd470d06be4954db75c007",
+    "actor_hash": "12744945159394614918",
+    "position": [
+      -11.309743881225586,
+      117.54247283935547,
+      17.47705078125
+    ],
+    "variants": [
+      {
+        "map": "Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs",
+        "map_sha256": "3f102692332f9596b9d52d2444a1432f94e542e1ebd00fbdad3271dcb40caf42",
+        "position": [
+          -11.30809497833252,
+          117.56549835205078,
+          17.48025131225586
+        ],
+        "actor_hash": "15227875255265438204"
+      }
+    ],
+    "scene": "KokiriForest",
+    "category": "freestanding",
+    "actor_type": "Obj_Heart",
+    "room": null,
+    "reserved_id": 112037,
+    "generator": {
+      "tag": "Kokiri_Forest",
+      "region": "KOKIRI_FOREST",
+      "access": "roof"
+    }
+  },
+  "KF Two-Floor House Loose Heart 2": {
+    "map": "Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "3f102692332f9596b9d52d2444a1432f94e542e1ebd00fbdad3271dcb40caf42",
+    "actor_hash": "4751294038826612236",
+    "position": [
+      -11.067474365234375,
+      111.80000305175781,
+      17.765018463134766
+    ],
+    "variants": [
+      {
+        "map": "Banc/KokiriForest/KokiriForest_Child_Dynamic.bcett.byml.zs",
+        "map_sha256": "acdfcab984476eed1b6151d345a5af95a0e9883760cd470d06be4954db75c007",
+        "position": [
+          -11.067474365234375,
+          111.78478240966797,
+          17.765018463134766
+        ],
+        "actor_hash": "3211747475593407179"
+      }
+    ],
+    "scene": "KokiriForest",
+    "category": "freestanding",
+    "actor_type": "Obj_Heart",
+    "room": null,
+    "reserved_id": 112038,
+    "generator": {
+      "tag": "Kokiri_Forest",
+      "region": "KOKIRI_FOREST",
+      "access": "roof"
+    }
+  },
+  "KF Two-Floor House Loose Heart 3": {
+    "map": "Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "3f102692332f9596b9d52d2444a1432f94e542e1ebd00fbdad3271dcb40caf42",
+    "actor_hash": "11501932305561522817",
+    "position": [
+      -10.078609466552734,
+      111.80000305175781,
+      18.829076766967773
+    ],
+    "variants": [
+      {
+        "map": "Banc/KokiriForest/KokiriForest_Child_Dynamic.bcett.byml.zs",
+        "map_sha256": "acdfcab984476eed1b6151d345a5af95a0e9883760cd470d06be4954db75c007",
+        "position": [
+          -10.078920364379883,
+          111.76417541503906,
+          18.831687927246094
+        ],
+        "actor_hash": "8217415107461137996"
+      }
+    ],
+    "scene": "KokiriForest",
+    "category": "freestanding",
+    "actor_type": "Obj_Heart",
+    "room": null,
+    "reserved_id": 112039,
+    "generator": {
+      "tag": "Kokiri_Forest",
+      "region": "KOKIRI_FOREST",
+      "access": "roof"
+    }
+  },
+  "KF Two-Floor House Loose Heart 4": {
+    "map": "Banc/KokiriForest/KokiriForest_Child_Dynamic.bcett.byml.zs",
+    "map_sha256": "acdfcab984476eed1b6151d345a5af95a0e9883760cd470d06be4954db75c007",
+    "actor_hash": "1135865174486388723",
+    "position": [
+      -10.035127639770508,
+      117.51356506347656,
+      15.867732048034668
+    ],
+    "variants": [
+      {
+        "map": "Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs",
+        "map_sha256": "3f102692332f9596b9d52d2444a1432f94e542e1ebd00fbdad3271dcb40caf42",
+        "position": [
+          -10.032953262329102,
+          117.56600189208984,
+          15.875027656555176
+        ],
+        "actor_hash": "1214219023609128151"
+      }
+    ],
+    "scene": "KokiriForest",
+    "category": "freestanding",
+    "actor_type": "Obj_Heart",
+    "room": null,
+    "reserved_id": 112040,
+    "generator": {
+      "tag": "Kokiri_Forest",
+      "region": "KOKIRI_FOREST",
+      "access": "roof"
+    }
+  },
+  "KF Two-Floor House Loose Heart 5": {
+    "map": "Banc/KokiriForest/KokiriForest_Child_Dynamic.bcett.byml.zs",
+    "map_sha256": "acdfcab984476eed1b6151d345a5af95a0e9883760cd470d06be4954db75c007",
+    "actor_hash": "9333984718219537434",
+    "position": [
+      -9.945467948913574,
+      111.740966796875,
+      16.73548126220703
+    ],
+    "variants": [
+      {
+        "map": "Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs",
+        "map_sha256": "3f102692332f9596b9d52d2444a1432f94e542e1ebd00fbdad3271dcb40caf42",
+        "position": [
+          -9.945514678955078,
+          111.80000305175781,
+          16.736133575439453
+        ],
+        "actor_hash": "13752432406165881016"
+      }
+    ],
+    "scene": "KokiriForest",
+    "category": "freestanding",
+    "actor_type": "Obj_Heart",
+    "room": null,
+    "reserved_id": 112041,
+    "generator": {
+      "tag": "Kokiri_Forest",
+      "region": "KOKIRI_FOREST",
+      "access": "roof"
+    }
+  },
+  "KF Two-Floor House Loose Heart 6": {
+    "map": "Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "3f102692332f9596b9d52d2444a1432f94e542e1ebd00fbdad3271dcb40caf42",
+    "actor_hash": "12317452644253046635",
+    "position": [
+      -9.11326789855957,
+      117.56600189208984,
+      17.646493911743164
+    ],
+    "variants": [
+      {
+        "map": "Banc/KokiriForest/KokiriForest_Child_Dynamic.bcett.byml.zs",
+        "map_sha256": "acdfcab984476eed1b6151d345a5af95a0e9883760cd470d06be4954db75c007",
+        "position": [
+          -9.118277549743652,
+          117.61624908447266,
+          17.634143829345703
+        ],
+        "actor_hash": "9778104484775444655"
+      }
+    ],
+    "scene": "KokiriForest",
+    "category": "freestanding",
+    "actor_type": "Obj_Heart",
+    "room": null,
+    "reserved_id": 112042,
+    "generator": {
+      "tag": "Kokiri_Forest",
+      "region": "KOKIRI_FOREST",
+      "access": "roof"
+    }
+  },
+  "KF Two-Floor House Loose Heart 7": {
+    "map": "Banc/KokiriForest/KokiriForest_Child_Dynamic.bcett.byml.zs",
+    "map_sha256": "acdfcab984476eed1b6151d345a5af95a0e9883760cd470d06be4954db75c007",
+    "actor_hash": "13766700305743331316",
+    "position": [
+      -8.991852760314941,
+      111.7490463256836,
+      17.86990737915039
+    ],
+    "variants": [
+      {
+        "map": "Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs",
+        "map_sha256": "3f102692332f9596b9d52d2444a1432f94e542e1ebd00fbdad3271dcb40caf42",
+        "position": [
+          -8.998665809631348,
+          111.80000305175781,
+          17.869165420532227
+        ],
+        "actor_hash": "16890252572970412506"
+      }
+    ],
+    "scene": "KokiriForest",
+    "category": "freestanding",
+    "actor_type": "Obj_Heart",
+    "room": null,
+    "reserved_id": 112043,
+    "generator": {
+      "tag": "Kokiri_Forest",
+      "region": "KOKIRI_FOREST",
+      "access": "roof"
+    }
+  },
+  "KF Forest Loose Blue Rupee 6": {
+    "map": "Banc/KokiriForest/KokiriForest_Child_Dynamic.bcett.byml.zs",
+    "map_sha256": "acdfcab984476eed1b6151d345a5af95a0e9883760cd470d06be4954db75c007",
+    "actor_hash": "14381003020707329822",
+    "position": [
+      1.195664882659912,
+      110.1789321899414,
+      -27.059032440185547
+    ],
+    "variants": [],
+    "scene": "KokiriForest",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Blue",
+    "room": null,
+    "reserved_id": 112044,
+    "generator": {
+      "tag": "Kokiri_Forest",
+      "region": "KOKIRI_FOREST",
+      "access": "child"
+    }
+  },
+  "KF Forest Loose Blue Rupee 7": {
+    "map": "Banc/KokiriForest/KokiriForest_Child_Dynamic.bcett.byml.zs",
+    "map_sha256": "acdfcab984476eed1b6151d345a5af95a0e9883760cd470d06be4954db75c007",
+    "actor_hash": "2056926167552020049",
+    "position": [
+      14.522729873657227,
+      107.58722686767578,
+      -9.036578178405762
+    ],
+    "variants": [],
+    "scene": "KokiriForest",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Blue",
+    "room": null,
+    "reserved_id": 112045,
+    "generator": {
+      "tag": "Kokiri_Forest",
+      "region": "KOKIRI_FOREST",
+      "access": "child"
+    }
+  },
+  "KF Waterfall Loose Green Rupee 1": {
+    "map": "Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "3f102692332f9596b9d52d2444a1432f94e542e1ebd00fbdad3271dcb40caf42",
+    "actor_hash": "12079876816721924835",
+    "position": [
+      20.805267333984375,
+      117.18242645263672,
+      -13.957708358764648
+    ],
+    "variants": [],
+    "scene": "KokiriForest",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112046,
+    "generator": {
+      "tag": "Kokiri_Forest",
+      "region": "KOKIRI_FOREST",
+      "access": "adult_hook"
+    }
+  },
+  "KF Waterfall Loose Green Rupee 2": {
+    "map": "Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "3f102692332f9596b9d52d2444a1432f94e542e1ebd00fbdad3271dcb40caf42",
+    "actor_hash": "3669266735444406174",
+    "position": [
+      20.88147735595703,
+      117.20982360839844,
+      -13.235687255859375
+    ],
+    "variants": [],
+    "scene": "KokiriForest",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112047,
+    "generator": {
+      "tag": "Kokiri_Forest",
+      "region": "KOKIRI_FOREST",
+      "access": "adult_hook"
+    }
+  },
+  "KF Waterfall Loose Green Rupee 3": {
+    "map": "Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "3f102692332f9596b9d52d2444a1432f94e542e1ebd00fbdad3271dcb40caf42",
+    "actor_hash": "4576019929976975366",
+    "position": [
+      21.054689407348633,
+      117.09810638427734,
+      -14.506608009338379
+    ],
+    "variants": [],
+    "scene": "KokiriForest",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112048,
+    "generator": {
+      "tag": "Kokiri_Forest",
+      "region": "KOKIRI_FOREST",
+      "access": "adult_hook"
+    }
+  },
+  "KF Waterfall Loose Green Rupee 4": {
+    "map": "Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "3f102692332f9596b9d52d2444a1432f94e542e1ebd00fbdad3271dcb40caf42",
+    "actor_hash": "4462556192312188043",
+    "position": [
+      21.39480972290039,
+      116.90036010742188,
+      -12.932820320129395
+    ],
+    "variants": [],
+    "scene": "KokiriForest",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112049,
+    "generator": {
+      "tag": "Kokiri_Forest",
+      "region": "KOKIRI_FOREST",
+      "access": "adult_hook"
+    }
+  },
+  "KF Waterfall Loose Purple Rupee 1": {
+    "map": "Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "3f102692332f9596b9d52d2444a1432f94e542e1ebd00fbdad3271dcb40caf42",
+    "actor_hash": "17212015369679208115",
+    "position": [
+      21.560775756835938,
+      117.08047485351562,
+      -13.705283164978027
+    ],
+    "variants": [],
+    "scene": "KokiriForest",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Purple",
+    "room": null,
+    "reserved_id": 112050,
+    "generator": {
+      "tag": "Kokiri_Forest",
+      "region": "KOKIRI_FOREST",
+      "access": "adult_hook"
+    }
+  },
+  "KF Waterfall Loose Green Rupee 5": {
+    "map": "Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "3f102692332f9596b9d52d2444a1432f94e542e1ebd00fbdad3271dcb40caf42",
+    "actor_hash": "9667799371071602538",
+    "position": [
+      21.657970428466797,
+      117.09810638427734,
+      -14.522733688354492
+    ],
+    "variants": [],
+    "scene": "KokiriForest",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112051,
+    "generator": {
+      "tag": "Kokiri_Forest",
+      "region": "KOKIRI_FOREST",
+      "access": "adult_hook"
+    }
+  },
+  "KF Waterfall Loose Green Rupee 6": {
+    "map": "Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "3f102692332f9596b9d52d2444a1432f94e542e1ebd00fbdad3271dcb40caf42",
+    "actor_hash": "8686048425858269244",
+    "position": [
+      21.977336883544922,
+      117.2021713256836,
+      -13.01850414276123
+    ],
+    "variants": [],
+    "scene": "KokiriForest",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112052,
+    "generator": {
+      "tag": "Kokiri_Forest",
+      "region": "KOKIRI_FOREST",
+      "access": "adult_hook"
+    }
+  },
+  "KF Waterfall Loose Green Rupee 7": {
+    "map": "Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "3f102692332f9596b9d52d2444a1432f94e542e1ebd00fbdad3271dcb40caf42",
+    "actor_hash": "2512122383157745514",
+    "position": [
+      22.231718063354492,
+      117.09810638427734,
+      -14.152956008911133
+    ],
+    "variants": [],
+    "scene": "KokiriForest",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112053,
+    "generator": {
+      "tag": "Kokiri_Forest",
+      "region": "KOKIRI_FOREST",
+      "access": "adult_hook"
+    }
+  },
+  "KF Waterfall Loose Green Rupee 8": {
+    "map": "Banc/KokiriForest/KokiriForest_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "3f102692332f9596b9d52d2444a1432f94e542e1ebd00fbdad3271dcb40caf42",
+    "actor_hash": "10327775662812412709",
+    "position": [
+      22.284587860107422,
+      117.09810638427734,
+      -13.575225830078125
+    ],
+    "variants": [],
+    "scene": "KokiriForest",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112054,
+    "generator": {
+      "tag": "Kokiri_Forest",
+      "region": "KOKIRI_FOREST",
+      "access": "adult_hook"
+    }
+  },
+  "ZF Lakebed Loose Green Rupee 1": {
+    "map": "Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "0911f74e28c49592111c2d028d08c28e084edf0643beb1424b816fac0273b493",
+    "actor_hash": "4077060633972129211",
+    "position": [
+      26.999998092651367,
+      83.06517791748047,
+      -29.89000129699707
+    ],
+    "variants": [],
+    "scene": "ZoraFountain",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112055,
+    "generator": {
+      "tag": "Zoras_Fountain",
+      "region": "ZF_LAKEBED",
+      "access": "dive"
+    }
+  },
+  "ZF Lakebed Loose Green Rupee 2": {
+    "map": "Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "0911f74e28c49592111c2d028d08c28e084edf0643beb1424b816fac0273b493",
+    "actor_hash": "4175716627569108253",
+    "position": [
+      38.5,
+      75.49066162109375,
+      -21.56000518798828
+    ],
+    "variants": [],
+    "scene": "ZoraFountain",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112056,
+    "generator": {
+      "tag": "Zoras_Fountain",
+      "region": "ZF_LAKEBED",
+      "access": "dive"
+    }
+  },
+  "ZF Lakebed Loose Green Rupee 3": {
+    "map": "Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "0911f74e28c49592111c2d028d08c28e084edf0643beb1424b816fac0273b493",
+    "actor_hash": "11743429110701869711",
+    "position": [
+      46.99306869506836,
+      72.20819091796875,
+      -22.321674346923828
+    ],
+    "variants": [],
+    "scene": "ZoraFountain",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112057,
+    "generator": {
+      "tag": "Zoras_Fountain",
+      "region": "ZF_LAKEBED",
+      "access": "dive"
+    }
+  },
+  "ZF Lakebed Loose Green Rupee 4": {
+    "map": "Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "0911f74e28c49592111c2d028d08c28e084edf0643beb1424b816fac0273b493",
+    "actor_hash": "7369210492575735847",
+    "position": [
+      54.743988037109375,
+      70.93476104736328,
+      -27.35439682006836
+    ],
+    "variants": [],
+    "scene": "ZoraFountain",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112058,
+    "generator": {
+      "tag": "Zoras_Fountain",
+      "region": "ZF_LAKEBED",
+      "access": "dive"
+    }
+  },
+  "ZF Lakebed Loose Green Rupee 5": {
+    "map": "Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "0911f74e28c49592111c2d028d08c28e084edf0643beb1424b816fac0273b493",
+    "actor_hash": "9058546130605800023",
+    "position": [
+      55.388729095458984,
+      70.92472076416016,
+      -28.910005569458008
+    ],
+    "variants": [],
+    "scene": "ZoraFountain",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112059,
+    "generator": {
+      "tag": "Zoras_Fountain",
+      "region": "ZF_LAKEBED",
+      "access": "dive"
+    }
+  },
+  "ZF Lakebed Loose Green Rupee 6": {
+    "map": "Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "0911f74e28c49592111c2d028d08c28e084edf0643beb1424b816fac0273b493",
+    "actor_hash": "5767588505352617062",
+    "position": [
+      55.388729095458984,
+      70.92890167236328,
+      -25.798734664916992
+    ],
+    "variants": [],
+    "scene": "ZoraFountain",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112060,
+    "generator": {
+      "tag": "Zoras_Fountain",
+      "region": "ZF_LAKEBED",
+      "access": "dive"
+    }
+  },
+  "ZF Lakebed Loose Green Rupee 7": {
+    "map": "Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "0911f74e28c49592111c2d028d08c28e084edf0643beb1424b816fac0273b493",
+    "actor_hash": "15066348262714298279",
+    "position": [
+      56.94436264038086,
+      70.93994903564453,
+      -29.554370880126953
+    ],
+    "variants": [],
+    "scene": "ZoraFountain",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112061,
+    "generator": {
+      "tag": "Zoras_Fountain",
+      "region": "ZF_LAKEBED",
+      "access": "dive"
+    }
+  },
+  "ZF Lakebed Loose Green Rupee 8": {
+    "map": "Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "0911f74e28c49592111c2d028d08c28e084edf0643beb1424b816fac0273b493",
+    "actor_hash": "10518148330968147601",
+    "position": [
+      56.944026947021484,
+      70.95526885986328,
+      -25.15425682067871
+    ],
+    "variants": [],
+    "scene": "ZoraFountain",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112062,
+    "generator": {
+      "tag": "Zoras_Fountain",
+      "region": "ZF_LAKEBED",
+      "access": "dive"
+    }
+  },
+  "ZF Lakebed Loose Green Rupee 9": {
+    "map": "Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "0911f74e28c49592111c2d028d08c28e084edf0643beb1424b816fac0273b493",
+    "actor_hash": "11712600857155855626",
+    "position": [
+      58.49992752075195,
+      70.94290161132812,
+      -28.910009384155273
+    ],
+    "variants": [],
+    "scene": "ZoraFountain",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112063,
+    "generator": {
+      "tag": "Zoras_Fountain",
+      "region": "ZF_LAKEBED",
+      "access": "dive"
+    }
+  },
+  "ZF Lakebed Loose Green Rupee 10": {
+    "map": "Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "0911f74e28c49592111c2d028d08c28e084edf0643beb1424b816fac0273b493",
+    "actor_hash": "7430539662759067881",
+    "position": [
+      58.499916076660156,
+      70.96670532226562,
+      -25.798660278320312
+    ],
+    "variants": [],
+    "scene": "ZoraFountain",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112064,
+    "generator": {
+      "tag": "Zoras_Fountain",
+      "region": "ZF_LAKEBED",
+      "access": "dive"
+    }
+  },
+  "ZF Lakebed Loose Green Rupee 11": {
+    "map": "Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "0911f74e28c49592111c2d028d08c28e084edf0643beb1424b816fac0273b493",
+    "actor_hash": "10247339190834717086",
+    "position": [
+      59.14554214477539,
+      70.91000366210938,
+      -27.35332679748535
+    ],
+    "variants": [],
+    "scene": "ZoraFountain",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112065,
+    "generator": {
+      "tag": "Zoras_Fountain",
+      "region": "ZF_LAKEBED",
+      "access": "dive"
+    }
+  },
+  "ZF Lakebed Loose Green Rupee 12": {
+    "map": "Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "0911f74e28c49592111c2d028d08c28e084edf0643beb1424b816fac0273b493",
+    "actor_hash": "2207729956021615024",
+    "position": [
+      64.02143859863281,
+      84.39105987548828,
+      -4.298886299133301
+    ],
+    "variants": [],
+    "scene": "ZoraFountain",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112066,
+    "generator": {
+      "tag": "Zoras_Fountain",
+      "region": "ZF_LAKEBED",
+      "access": "dive"
+    }
+  },
+  "ZF Lakebed Loose Green Rupee 13": {
+    "map": "Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "0911f74e28c49592111c2d028d08c28e084edf0643beb1424b816fac0273b493",
+    "actor_hash": "5568633841506517325",
+    "position": [
+      65.31084442138672,
+      73.08790588378906,
+      -19.698909759521484
+    ],
+    "variants": [],
+    "scene": "ZoraFountain",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112067,
+    "generator": {
+      "tag": "Zoras_Fountain",
+      "region": "ZF_LAKEBED",
+      "access": "dive"
+    }
+  },
+  "ZF Lakebed Loose Green Rupee 14": {
+    "map": "Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "0911f74e28c49592111c2d028d08c28e084edf0643beb1424b816fac0273b493",
+    "actor_hash": "11672626208313429634",
+    "position": [
+      65.33787536621094,
+      87.38520812988281,
+      -48.85996627807617
+    ],
+    "variants": [],
+    "scene": "ZoraFountain",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112068,
+    "generator": {
+      "tag": "Zoras_Fountain",
+      "region": "ZF_LAKEBED",
+      "access": "dive"
+    }
+  },
+  "ZF Lakebed Loose Green Rupee 15": {
+    "map": "Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "0911f74e28c49592111c2d028d08c28e084edf0643beb1424b816fac0273b493",
+    "actor_hash": "6511717208019100686",
+    "position": [
+      69.67120361328125,
+      76.93218231201172,
+      -12.436872482299805
+    ],
+    "variants": [],
+    "scene": "ZoraFountain",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112069,
+    "generator": {
+      "tag": "Zoras_Fountain",
+      "region": "ZF_LAKEBED",
+      "access": "dive"
+    }
+  },
+  "ZF Lakebed Loose Green Rupee 16": {
+    "map": "Banc/ZoraFountain/ZoraFountain_Adult_Dynamic.bcett.byml.zs",
+    "map_sha256": "0911f74e28c49592111c2d028d08c28e084edf0643beb1424b816fac0273b493",
+    "actor_hash": "16981113694024920682",
+    "position": [
+      72.50035858154297,
+      84.31647491455078,
+      -5.390779495239258
+    ],
+    "variants": [],
+    "scene": "ZoraFountain",
+    "category": "freestanding",
+    "actor_type": "Obj_Rupee_Green",
+    "room": null,
+    "reserved_id": 112070,
+    "generator": {
+      "tag": "Zoras_Fountain",
+      "region": "ZF_LAKEBED",
+      "access": "dive"
+    }
+  }
+}
