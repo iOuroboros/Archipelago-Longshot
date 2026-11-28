@@ -1,5 +1,6 @@
 """Stage a new native build beside the current one. The game never runs from a staging directory."""
 from contextlib import contextmanager
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -50,7 +51,7 @@ def exclusive(home):
 class IncompatiblePatch(RuntimeError):
     pass
 
-def stage(home, config, revision, previous, build, *, url=UPSTREAM, base=BASE):
+def stage(home, config, revision, previous, build, *, url=UPSTREAM, base=BASE, install_key=None):
     if not re.fullmatch('[a-f0-9]{40}', revision):
         raise ValueError('Invalid upstream commit')
     builds = home/'builds'
@@ -64,10 +65,12 @@ def stage(home, config, revision, previous, build, *, url=UPSTREAM, base=BASE):
                 archive.extractall(source)
         else:
             git('init','--quiet',source)
-            git('fetch','--no-tags',url,'refs/heads/main',cwd=source,timeout=300)
+            git('remote','add','origin',url,cwd=source)
+            git('fetch','--no-tags','--filter=blob:none','origin','refs/heads/main',cwd=source,timeout=300)
             git('merge-base','--is-ancestor',previous,revision,cwd=source)
             git('checkout','--quiet','--detach',revision,cwd=source)
-        patch = HERE/'source/longshot-ap.patch'
+        modern = (source/'builder/crates/longshot-builder/Cargo.toml').is_file()
+        patch = HERE/'source'/('longshot-ap-modern.patch' if modern else 'longshot-ap.patch')
         try:
             git('apply','--whitespace=nowarn','--check',patch,cwd=source)
         except subprocess.CalledProcessError as error:
@@ -78,7 +81,7 @@ def stage(home, config, revision, previous, build, *, url=UPSTREAM, base=BASE):
             f=candidate/'Game'/filename
             if not f.is_file() or f.stat().st_size==0:
                 raise RuntimeError('Incomplete candidate build: '+filename)
-        installed = builds/revision
+        installed = builds/(install_key or revision)
         if installed.exists():
             raise ValueError('An inactive build already exists at '+str(installed))
         # Only the runtime is promoted. Rehydrate sources from the release or upstream when rebuilding.
@@ -95,45 +98,67 @@ def native_build(source, candidate, config):
 
 
 def update(home, state, *, force=False, upstream=UPSTREAM, base=BASE, build=native_build):
-    current=state.get('active')
+    current = state.get('active')
+    def fingerprint():
+        h = hashlib.sha256()
+        for patch in sorted((HERE/'source').glob('longshot-ap*.patch')):
+            h.update(patch.read_bytes())
+        return h.hexdigest()[:16]
+    variant = fingerprint()
     def select(revision):
-        if revision != current:
-            history=state.setdefault('parent',{})
-            if not (home/'builds'/revision).is_dir():
-                stage(home,state,revision,current or base,build,url=upstream,base=base)
-                history[revision]=current
-            else:
-                ancestor=history.get(revision)
-                while ancestor is not None and ancestor!=current:
-                    ancestor=history.get(ancestor)
-                if revision not in history or ancestor!=current:
-                    raise ValueError('Previously built revision is not a recorded descendant of the active runtime')
-                for f in ('longshot.exe','longshot_vk.dll'):
-                    if not (home/'builds'/revision/f).is_file():
-                        raise ValueError('Previously built runtime is incomplete')
-            state.pop('incompatible',None)
-            state.update(active=revision,previous=current)
-            write(home/'settings.json',state)
-        return home/'builds'/revision
-    if not current:
-        return select(base)
-    if state.get('auto',True) or force:
+        key = revision + '.' + variant
+        if key == current:
+            return home/'builds'/key
+        runtime = home/'builds'/key
+        history = state.setdefault('parent', {})
+        if not runtime.exists():
+            stage(home, state, revision, current.split('.')[0] if current else base, build,
+                  url=upstream, base=base, install_key=key)
+            history[key] = current
+        else:
+            ancestor = history.get(key)
+            while ancestor is not None and ancestor != current:
+                ancestor = history.get(ancestor)
+            if key not in history or ancestor != current:
+                raise ValueError('Cached runtime is outside the active update history')
+            if not all((runtime/f).is_file() for f in ('longshot.exe','longshot_vk.dll')):
+                raise ValueError('Cached runtime is incomplete')
+        state.pop('incompatible', None)
+        state.update(active=key, previous=current)
+        write(home/'settings.json', state)
+        return runtime
+    if current and not state.get('auto', True) and not force:
+        return home/'builds'/current
+    rejected = None
+    try:
+        revision = git('ls-remote','--exit-code',upstream,'refs/heads/main',timeout=10).split()[0]
+        if not re.fullmatch('[0-9a-f]{40}',revision):
+            raise ValueError('Invalid upstream revision')
+        candidate = revision + '.' + variant
+        if force or candidate != state.get('incompatible'):
+            if candidate != current:
+                print('Building the Longshot update. See last-build.log.', flush=True)
+            return select(revision)
+    except IncompatiblePatch as err:
+        rejected = candidate
+        print('This upstream revision needs an AP port.', err, flush=True)
+    except (OSError, RuntimeError, IndexError, ValueError, subprocess.SubprocessError) as err:
+        print('Upstream update deferred.', getattr(err,'stderr',None) or str(err), flush=True)
+    # Old installations still get the new AP hooks when upstream is unavailable.
+    if not current or current.split('.')[0] == base and '.' not in current:
         try:
-            revision=git('ls-remote','--exit-code',upstream,'refs/heads/main',timeout=10).split()[0]
-            if not re.fullmatch('[0-9a-f]{40}',revision):
-                raise ValueError('Invalid upstream revision')
-            if revision==state.get('incompatible') and not force:
-                return home/'builds'/current
-            if revision!=current:
-                print('Building the upstream update. Progress is in last-build.log.',flush=True)
-                return select(revision)
-        except IncompatiblePatch as err:
-            state['incompatible']=revision
-            write(home/'settings.json',state)
-            print('Upstream needs an AP port. Keeping the current build.',err,flush=True)
-        except (OSError,RuntimeError,ValueError,subprocess.SubprocessError) as err:
-            print('Update deferred. Using the current build.',getattr(err,'stderr',None) or str(err),flush=True)
-    return home/'builds'/current
+            runtime = select(base)
+        except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as err:
+            if not current:
+                raise
+            print('AP runtime rebuild deferred. Keeping the installed build.', err, flush=True)
+            runtime = home/'builds'/current
+    else:
+        runtime = home/'builds'/current
+    if rejected:
+        state['incompatible'] = rejected
+        write(home/'settings.json',state)
+    return runtime
 
 
 def rollback(home,state):

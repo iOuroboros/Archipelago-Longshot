@@ -36,6 +36,79 @@ index 0000000..f0964ae
 +bool ap_panel_changed();
 +}
 +#endif
+diff --git a/gpu/vk/ap_panel_preferences.h b/gpu/vk/ap_panel_preferences.h
+new file mode 100644
+index 0000000..8ab25bc
+--- /dev/null
++++ b/gpu/vk/ap_panel_preferences.h
+@@ -0,0 +1,67 @@
++// The last AP connection belongs to the Windows user, across seeds and saves.
++#pragma once
++#ifdef _WIN32
++#include <windows.h>
++#include <wincred.h>
++#include <cstring>
++#include <initializer_list>
++
++namespace mkwvk::ap_preferences {
++inline constexpr wchar_t target[] = L"Longshot-AP/Archipelago/connection-v1";
++
++struct Connection {
++    char server[256]{};
++    char slot[128]{};
++    char password[128]{};
++    ~Connection() { SecureZeroMemory(password, sizeof password); }
++};
++
++inline bool read(Connection& out, const wchar_t* name = target) {
++    PCREDENTIALW stored = nullptr;
++    if (!CredReadW(name, CRED_TYPE_GENERIC, 0, &stored))
++        return GetLastError() == ERROR_NOT_FOUND;
++    // Three NUL-terminated printable ASCII strings, as accepted by the menu editor.
++    size_t left = stored->CredentialBlobSize;
++    const BYTE* pos = stored->CredentialBlob;
++    auto field = [&](auto& dest) {
++        if (!pos || !left) return false;
++        const auto* end = static_cast<const BYTE*>(std::memchr(pos, 0, left));
++        if (!end || static_cast<size_t>(end - pos) >= sizeof dest) return false;
++        for (const BYTE* p = pos; p != end; ++p)
++            if (*p < 32 || *p > 126) return false;
++        const size_t size = static_cast<size_t>(end - pos) + 1;
++        std::memcpy(dest, pos, size);
++        left -= size;
++        pos += size;
++        return true;
++    };
++    Connection decoded;
++    const bool valid = field(decoded.server) && field(decoded.slot) && field(decoded.password) && left == 0;
++    if (valid) out = decoded;
++    if (stored->CredentialBlob) SecureZeroMemory(stored->CredentialBlob, stored->CredentialBlobSize);
++    CredFree(stored);
++    return valid;
++}
++
++inline bool write(const Connection& details, const wchar_t* name = target) {
++    if (!details.server[0] && !details.slot[0] && !details.password[0])
++        return CredDeleteW(name, CRED_TYPE_GENERIC, 0) || GetLastError() == ERROR_NOT_FOUND;
++    BYTE blob[sizeof details.server + sizeof details.slot + sizeof details.password];
++    size_t used = 0;
++    for (const char* field : {details.server, details.slot, details.password}) {
++        const size_t size = std::strlen(field) + 1;
++        std::memcpy(blob + used, field, size);
++        used += size;
++    }
++    CREDENTIALW entry{};
++    entry.Type = CRED_TYPE_GENERIC;
++    entry.TargetName = const_cast<LPWSTR>(name);
++    entry.CredentialBlob = blob;
++    entry.CredentialBlobSize = static_cast<DWORD>(used);
++    entry.Persist = CRED_PERSIST_LOCAL_MACHINE;
++    const bool saved = CredWriteW(&entry, 0) != FALSE;
++    SecureZeroMemory(blob, sizeof blob);
++    return saved;
++}
++}
++#endif
 diff --git a/gpu/vk/ap_panel_state.cpp b/gpu/vk/ap_panel_state.cpp
 new file mode 100644
 index 0000000..373ed06
@@ -188,7 +261,7 @@ index 0000000..373ed06
 +}
 diff --git a/gpu/vk/menu/archipelago.cpp b/gpu/vk/menu/archipelago.cpp
 new file mode 100644
-index 0000000..e2615f0
+index 0000000..97c5e5a
 --- /dev/null
 +++ b/gpu/vk/menu/archipelago.cpp
 @@ -0,0 +1,32 @@
@@ -211,7 +284,7 @@ index 0000000..e2615f0
 +        .row({.key = "ap_server", .label = "Server address", .help = "Server IP or hostname and port, for example archipelago.gg:38281. Enter to edit.", .kind = menu::Kind::Action})
 +        .row({.key = "ap_slot", .label = "Slot name", .help = "The player name from your generated Archipelago YAML. Enter to edit.", .kind = menu::Kind::Action})
 +        .row({.key = "ap_password", .label = "Room password", .help = "Optional room password. Masked on screen. On Windows the connection is saved in Credential Manager. Clear this field to forget the password.", .kind = menu::Kind::Action})
-+        .row({.key = "ap_death_link", .label = "DeathLink", .help = "Share deaths with other players. This build has no verified death hooks; the preference is remembered but DeathLink stays inactive.",
++        .row({.key = "ap_death_link", .label = "DeathLink", .help = "Share deaths with other players. Select On, then Connect to share deaths while playing the bound multiworld save.",
 +              .kind = menu::Kind::Toggle, .value = &ap_death_link, .preset_exempt = true})
 +        .row({.key = "ap_connect", .label = "Connect", .help = "Connect to the AP server. This development build can connect but cannot yet randomize or deliver items in the game.",
 +              .kind = menu::Kind::Action, .on_activate = MENU_HOOK(ap_connect), .verb = "Connect"})
@@ -321,7 +394,7 @@ index 0000000..e9d4f85
 +}
 diff --git a/gpu/vk/menu/archipelago_panel.inc b/gpu/vk/menu/archipelago_panel.inc
 new file mode 100644
-index 0000000..cd979ff
+index 0000000..54e3ae4
 --- /dev/null
 +++ b/gpu/vk/menu/archipelago_panel.inc
 @@ -0,0 +1,88 @@
@@ -410,7 +483,7 @@ index 0000000..cd979ff
 +    c.d->PopClipRect();
 +    row(7, command_y, right - 126 * s);
 +    button(8, right - 116 * s, right, command_y);
-+    const char* help = edit_why ? edit_why : ap_storage_notice ? ap_storage_notice : "Click a field to type. Enter applies / sends; Esc cancels. DeathLink remains inactive in this build.";
++    const char* help = edit_why ? edit_why : ap_storage_notice ? ap_storage_notice : "Click a field to type. Enter applies / sends; Esc cancels. Connect applies the DeathLink setting.";
 +    ui::text_mid(c, c.f.body, 15 * s, left, c.h - 16 * s, ui::kSoft, help);
 +}
 diff --git a/gpu/vk/switches.def b/gpu/vk/switches.def
@@ -721,7 +794,7 @@ index 6065022..a6eac0b 100644
      t.setting_set = menu_setting_set;
      t.nvn_register_sampler = register_sampler_queued;
 diff --git a/host/control.c b/host/control.c
-index 12aa3fd..68e9eea 100644
+index 12aa3fd..2100ec1 100644
 --- a/host/control.c
 +++ b/host/control.c
 @@ -56,7 +56,7 @@
@@ -771,7 +844,7 @@ index 12aa3fd..68e9eea 100644
      else if (!strcmp(cmd, "saves")) cmd_saves(ci, id);
      else if (!strcmp(cmd, "teleport")) cmd_teleport(ci, &d, req, id);
      else if (!strcmp(cmd, "age")) cmd_age(ci, &d, req, id);
-+    else if (!strcmp(cmd, "oot_ap_read") || !strcmp(cmd, "oot_ap_grant") || !strcmp(cmd, "oot_ap_remote") || !strcmp(cmd, "oot_ap_victory") || !strcmp(cmd, "oot_ap_snapshot") || !strcmp(cmd, "oot_ap_event")) cmd_ap(ci, &d, req, id, cmd);
++    else if (!strcmp(cmd, "oot_ap_read") || !strcmp(cmd, "oot_ap_death") || !strcmp(cmd, "oot_ap_grant") || !strcmp(cmd, "oot_ap_remote") || !strcmp(cmd, "oot_ap_victory") || !strcmp(cmd, "oot_ap_snapshot") || !strcmp(cmd, "oot_ap_event")) cmd_ap(ci, &d, req, id, cmd);
      else if (!strcmp(cmd, "shot")) cmd_shot(ci, &d, req, id);
      else if (!strcmp(cmd, "wait")) cmd_wait(ci, &d, req, id);
 +    else if (!strcmp(cmd, "ap_panel_poll") || !strcmp(cmd, "ap_panel_status") || !strcmp(cmd, "ap_panel_log") || !strcmp(cmd, "ap_panel_notify")) cmd_ap_panel(ci, &d, req, id, cmd);
@@ -819,7 +892,7 @@ index 12aa3fd..68e9eea 100644
      .setting_set = rx_control_setting_set, .mem_region = game_mem_region, .mem_read = game_mem_read,
      .mem_write = game_mem_write, .save_root = game_save_root, .log = game_log, .quit = game_quit,
 diff --git a/host/control.h b/host/control.h
-index 780cd85..3b73a44 100644
+index 780cd85..42a75b3 100644
 --- a/host/control.h
 +++ b/host/control.h
 @@ -4,6 +4,7 @@
@@ -830,7 +903,7 @@ index 780cd85..3b73a44 100644
  
  #ifdef __cplusplus
  extern "C" {
-@@ -23,6 +24,27 @@ typedef struct HosControlPicture {
+@@ -23,6 +24,29 @@ typedef struct HosControlPicture {
      unsigned texture_width, texture_height;
      unsigned width, height;   /* crop size, or the texture size when there is no crop */
  } HosControlPicture;
@@ -842,6 +915,8 @@ index 780cd85..3b73a44 100644
 +typedef struct HosApRequest {
 +    int grant, nflags, nflags64, nitems, amount, victory, snapshot;
 +    int remote, remote_op, remote_index, remote_kind;
++    int death_status, death_request;
++    unsigned death_serial;
 +    int event_delivery;
 +    int expected[HOS_AP_SNAPSHOT_FLAGS];
 +    char event_name[16];
@@ -858,7 +933,7 @@ index 780cd85..3b73a44 100644
  
  /* One of the Insert menu's settings (gpu/vk/vk_api.h MkwVkSetting's fields) */
  typedef struct HosControlSetting {
-@@ -103,6 +125,10 @@ typedef struct HosControlGame {
+@@ -103,6 +127,10 @@ typedef struct HosControlGame {
      void (*relaunch)(void);
      /* Copies the last observed source dimensions. 0 before a native game present. */
      int (*picture)(HosControlPicture *out);
@@ -871,10 +946,10 @@ index 780cd85..3b73a44 100644
  /* Listens on path and serves on a thread of its own. 0 when it could not (logged) */
 diff --git a/host/control_ap.inc b/host/control_ap.inc
 new file mode 100644
-index 0000000..591375e
+index 0000000..e525f57
 --- /dev/null
 +++ b/host/control_ap.inc
-@@ -0,0 +1,187 @@
+@@ -0,0 +1,203 @@
 +/* Included by control.c: experimental, opt-in game-thread mailbox. One bounded operation at a time.
 +   Cancellation removes queued work. A running grant cannot be rolled back; clients must treat a lost
 +   response as an uncertain outcome and never blindly retry it. The opt-in remote pilot adds bounded saved
@@ -921,6 +996,16 @@ index 0000000..591375e
 +    Conn *c = &G.conns[ci];
 +    if (!G.ap_level) return reply_error(c, id, "forbidden", "HOS_CONTROL_AP=ro or rw is required");
 +    HosApRequest r = {0};
++    r.death_status = !strcmp(cmd, "oot_ap_death");
++    if (r.death_status) {
++        const char *enabled = getenv("HOS_AP_FULL_EVENTS");
++        const char *op = str_arg(d, req, "op");
++        if (G.ap_level < 2 || !enabled || strcmp(enabled, "1"))
++            return reply_error(c, id, "forbidden", "DeathLink requires an active full-world bridge");
++        if (!op || (strcmp(op, "status") && strcmp(op, "kill")))
++            return reply_error(c, id, "bad_request", "DeathLink requires status or kill");
++        r.death_request = !strcmp(op, "kill");
++    }
 +    r.event_delivery = !strcmp(cmd, "oot_ap_event");
 +    if (r.event_delivery) {
 +        const char *enabled=getenv("HOS_AP_FULL_EVENTS"), *name=str_arg(d,req,"event");
@@ -988,6 +1073,8 @@ index 0000000..591375e
 +            snprintf(r.names[r.nitems++], sizeof r.names[0], "%s", n->s);
 +        }
 +    }
++    if (r.death_status && (r.nflags != 1 || r.nflags64 || r.nitems))
++        return reply_error(c, id, "bad_request", "DeathLink requires one save binding");
 +    if (r.remote) {
 +        if (r.nflags != 7 || r.nflags64 || r.nitems)
 +            return reply_error(c, id, "bad_request", "remote pilot requires seven distinct saved flag hashes");
@@ -1044,6 +1131,10 @@ index 0000000..591375e
 +    buf_str(&b, r.build);
 +    buf_puts(&b, ",\"capabilities\":[\"flags64\"]");
 +    if (r.event_delivery) { buf_puts(&b, ",\"event_protocol\":2,\"delivery\":"); buf_str(&b,r.delivery); }
++    if (r.death_status) {
++        buf_printf(&b, ",\"death_protocol\":1,\"deaths\":%u,\"state\":", r.death_serial);
++        buf_str(&b, r.delivery);
++    }
 +    if (r.snapshot) buf_puts(&b, ",\"snapshot_protocol\":1");
 +    if (r.remote) {
 +        buf_puts(&b, ",\"remote_protocol\":1,\"delivery\":"); buf_str(&b, r.delivery);
@@ -1064,10 +1155,10 @@ index 0000000..591375e
 +}
 diff --git a/host/control_ap_panel.inc b/host/control_ap_panel.inc
 new file mode 100644
-index 0000000..22983fb
+index 0000000..0119b02
 --- /dev/null
 +++ b/host/control_ap_panel.inc
-@@ -0,0 +1,46 @@
+@@ -0,0 +1,47 @@
 +/* Local owner-only bridge commands. Credentials are handed once to the companion,
 +   without writing them to bridge logs. */
 +static void cmd_ap_panel(int ci, const JDoc *d, int req, const char *id, const char *cmd) {
@@ -1081,6 +1172,7 @@ index 0000000..22983fb
 +        reply_start(&b, id, 1);
 +        buf_printf(&b, ",\"action\":%d,\"serial\":%llu,\"death_link\":%s", have ? r.action : 0,
 +                   (unsigned long long)r.serial, r.death_link ? "true" : "false");
++        buf_puts(&b, ",\"death_protocol\":1");
 +        if (have && r.action == 1) {
 +            buf_puts(&b, ",\"server\":"); buf_str(&b, r.server);
 +            buf_puts(&b, ",\"slot\":"); buf_str(&b, r.slot);
@@ -1115,7 +1207,7 @@ index 0000000..22983fb
 +    reply_end(c, &b);
 +}
 diff --git a/host/hos_main.c b/host/hos_main.c
-index 9d64935..eb75533 100644
+index 9d64935..7d7aeec 100644
 --- a/host/hos_main.c
 +++ b/host/hos_main.c
 @@ -19,6 +19,7 @@
@@ -1155,7 +1247,7 @@ index 9d64935..eb75533 100644
  static int oot_gamedata_string(Ctx *c, uint32_t hash, char *buf, size_t size) {
      const uint64_t mgr = oot_singleton(c, OOT_GAMEDATA_SLOT);
      A64Fn get = a64_lookup(0x80cd0ea0ULL);
-@@ -1552,6 +1575,29 @@ static int oot_flight_moved_away(Ctx *c, uint64_t actor, const float held[3]) {
+@@ -1552,6 +1575,34 @@ static int oot_flight_moved_away(Ctx *c, uint64_t actor, const float held[3]) {
      return apart > 2.0f * 2.0f;
  }
  
@@ -1177,18 +1269,24 @@ index 9d64935..eb75533 100644
 +
 +#include "oot_ap.inc"
 +#include "oot_ap_event.inc"
++static int oot_ap_life(int64_t *value) {
++    return hos_oot_gamedata_int(0x31ab5580u, value);
++}
++#include "oot_ap_death.inc"
 +static void oot_ap_service_apply(void *ctx,HosApRequest *request) {
-+    if (request->event_delivery) oot_ap_event((Ctx *)ctx,request);
++    if (request->death_status) oot_ap_death((Ctx *)ctx, request);
++    else if (request->event_delivery) oot_ap_event((Ctx *)ctx,request);
 +    else oot_ap_apply(ctx,request);
 +}
 +
  static void oot_update_player_cheats(Ctx *c, uint64_t actor, uint64_t components) {
      int rx_option(int id, int otherwise);
      static uint64_t flying_actor, marked_actor, marked_controller;
-@@ -1582,6 +1628,9 @@ static void oot_update_player_cheats(Ctx *c, uint64_t actor, uint64_t components
+@@ -1582,6 +1633,10 @@ static void oot_update_player_cheats(Ctx *c, uint64_t actor, uint64_t components
      oot_inventory_refresh(c, now);
      oot_player_speed(c, components);
      oot_map_refresh(c, now);
++    oot_ap_death_observe(c, now);
 +    oot_ap_event_player=actor;
 +    hos_control_ap_service(c, oot_ap_service_apply);
 +    oot_ap_event_player=0;
@@ -1263,6 +1361,77 @@ index 0000000..2fd05be
 +    if (result < 0 || r->after != r->before + r->amount)
 +        snprintf(r->error, sizeof r->error, "grant not confirmed: before=%d after=%d status=%d; do not retry automatically",
 +                 r->before, r->after, result);
++}
+diff --git a/host/oot_ap_death.inc b/host/oot_ap_death.inc
+new file mode 100644
+index 0000000..7996a1f
+--- /dev/null
++++ b/host/oot_ap_death.inc
+@@ -0,0 +1,65 @@
++/* Observe BeforeGameOver's transient IsGameOverTrig on the player thread. A
++   companion poll can miss the edge while it is waiting on a different mailbox.
++   Arm only for one bound save and expire the lease when its client stops. */
++static struct {
++    uint32_t binding;
++    unsigned serial;
++    int initialized, signal, remote, saw_event;
++    int64_t lease, dispatched;
++} ap_death;
++
++static void oot_ap_death_observe(Ctx *c, int64_t now) {
++    if (!ap_death.binding || now >= ap_death.lease) {
++        ap_death.binding = 0;
++        return;
++    }
++    int bound = 0, signal = 0, loading = 1;
++    if (!oot_gamedata_bool(c, ap_death.binding, &bound) || !bound ||
++        !oot_gamedata_bool(c, 0xef2b60c2u, &loading) || loading ||
++        !oot_gamedata_bool(c, 0x2fd0bc6cu, &signal)) {
++        ap_death.initialized = ap_death.remote = 0;
++        return;
++    }
++    /* BeforeGameOver consumes the trigger. Zero native life also identifies the
++       same lethal episode when the sequence clears it before Link updates. */
++    int64_t life = -1;
++    if (oot_ap_life(&life) && life == 0) signal = 1;
++    if (ap_death.initialized && signal && !ap_death.signal && !ap_death.remote)
++        ++ap_death.serial;
++    ap_death.signal = signal;
++    ap_death.initialized = 1;
++    if (ap_death.remote) {
++        if (signal || oot_event_playing(c)) ap_death.saw_event = 1;
++        else if (ap_death.saw_event || now - ap_death.dispatched > 5000000000LL)
++            ap_death.remote = 0;
++    }
++}
++
++static void oot_ap_death(Ctx *c, HosApRequest *r) {
++    snprintf(r->build, sizeof r->build, "%s", hos_main_build_id);
++    snprintf(r->delivery, sizeof r->delivery, "inactive");
++    if (strcmp(hos_main_build_id, "e0f3ccfaf50065ae4ea01eb5aeb13b1a45da3348") || r->nflags != 1)
++        return;
++    const int64_t now = hos_now_ns();
++    if (ap_death.binding != r->hashes[0]) {
++        memset(&ap_death, 0, sizeof ap_death);
++        ap_death.binding = r->hashes[0];
++    }
++    ap_death.lease = now + 15000000000LL;
++    oot_ap_death_observe(c, now);
++    r->death_serial = ap_death.serial;
++    if (!ap_death.initialized) return;
++    snprintf(r->delivery, sizeof r->delivery, "observing");
++    if (ap_death.signal || ap_death.remote || oot_event_playing(c)) return;
++    snprintf(r->delivery, sizeof r->delivery, "ready");
++    if (!r->death_request) return;
++    /* Fixed native EventSetting, with its own player death, retry and fairy
++       branches. Do not overwrite hearts or set a persistent save flag. */
++    int sent = oot_ap_event_request(c, "DmF_SY_GameOver");
++    if (sent > 0) {
++        ap_death.remote = 1;
++        ap_death.saw_event = 0;
++        ap_death.dispatched = now;
++    }
++    snprintf(r->delivery, sizeof r->delivery, "%s", sent > 0 ? "requested" : "inactive");
 +}
 diff --git a/host/oot_ap_event.inc b/host/oot_ap_event.inc
 new file mode 100644
@@ -1499,6 +1668,193 @@ index aea590c..fe1ecdf 100644
                  (linker("/nodefaultlib:clang_rt.profile.lib") if os.environ.get("RX_VK_PGO") == "gen" else []) + \
                  (["-lc++", "-lunwind"] if toolchain.mingw() else []) + ngx_link(NGX_SDK, toolchain.mingw()) + \
                  ([os.path.join(out, TRACY_IMPLIB)] if TRACY else [])   # (the client in the executable: its import library)
+diff --git a/tests/test_ap_connection_preferences.py b/tests/test_ap_connection_preferences.py
+new file mode 100644
+index 0000000..3945fb7
+--- /dev/null
++++ b/tests/test_ap_connection_preferences.py
+@@ -0,0 +1,109 @@
++"""Exercise committed menu edits across processes. Windows uses an isolated Credential Manager target."""
++import argparse
++import os
++from pathlib import Path
++import subprocess
++import tempfile
++import uuid
++
++RUN_ALL_ARGS = ["--cxx", "{cxx}"]
++VK = Path(__file__).resolve().parents[1] / "gpu/vk"
++# Non-Windows CI substitutes the vault calls only. Production has no text-file fallback.
++MOCK = r"""
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <vector>
++using BYTE=unsigned char; using DWORD=unsigned int; using LPWSTR=wchar_t*;
++constexpr int CRED_TYPE_GENERIC=1, ERROR_NOT_FOUND=1168, CRED_PERSIST_LOCAL_MACHINE=2, FALSE=0;
++struct CREDENTIALW {int Type; LPWSTR TargetName; BYTE* CredentialBlob; DWORD CredentialBlobSize; int Persist;};
++using PCREDENTIALW=CREDENTIALW*;
++static int error;
++int GetLastError(){return error;}
++void SecureZeroMemory(void* p,size_t n){std::memset(p,0,n);}
++bool CredReadW(const wchar_t*,int,int,PCREDENTIALW* result){
++    static CREDENTIALW cred{}; static std::vector<BYTE> buf;
++    FILE* f=std::fopen("mock-vault","rb");
++    if(!f){error=ERROR_NOT_FOUND;return false;}
++    buf.clear();int ch;while((ch=std::fgetc(f))!=EOF)buf.push_back((BYTE)ch);
++    std::fclose(f);cred.CredentialBlob=buf.data();cred.CredentialBlobSize=buf.size();*result=&cred;return true;
++}
++void CredFree(PCREDENTIALW){}
++bool CredWriteW(PCREDENTIALW c,int){
++    if(c->Persist!=CRED_PERSIST_LOCAL_MACHINE || std::getenv("MOCK_WRITE_FAIL"))return false;
++    FILE* f=std::fopen("mock-vault","wb");if(!f)return false;
++    bool ok=std::fwrite(c->CredentialBlob,1,c->CredentialBlobSize,f)==c->CredentialBlobSize;
++    return std::fclose(f)==0 && ok;
++}
++bool CredDeleteW(const wchar_t*,int,int){if(!std::remove("mock-vault"))return true;error=ERROR_NOT_FOUND;return false;}
++"""
++SOURCE = r"""
++#include <cassert>
++#include <cstdio>
++#include <cstring>
++#include <string>
++#include "ap_panel_preferences.h"
++using namespace mkwvk;
++struct TextField {char text[256];int len,caret,max;void* allow=nullptr;void* pad=nullptr;bool masked=false;};
++void text_set(TextField& f,const char* s){snprintf(f.text,sizeof f.text,"%.*s",f.max,s);f.len=f.caret=strlen(f.text);}
++struct FieldRow {const char* n;TextField* f;const char* (*apply)();};
++bool ap_panel_send(const char*){return false;}
++std::string host, player, secret;
++void ap_configure(const char* h,const char* p,const char* s){host=h;player=p;secret=s;}
++#include "menu/archipelago_fields.inc"
++void set(int i,const char* value){
++    text_set(*ap_field_rows[i].f,value);assert(!ap_field_rows[i].apply());
++}
++void check(const char* h,const char* p,const char* s){
++    assert(host==h && player==p && secret==s);
++    assert(ap_server_field.text==host && ap_slot_field.text==player && ap_password_field.text==secret);
++    assert(ap_password_field.masked && ap_password_field.caret==(int)secret.size());
++}
++int main(int argc,char** argv){
++    assert(argc==2);std::string phase=argv[1];ap_restore_fields();
++    if(phase=="first"){
++        check("","","");set(0,"room.example:38281");set(1,"Link Receiver");set(2,"demo % pass");assert(!ap_storage_notice);
++    }else if(phase=="edit"){
++        check("room.example:38281","Link Receiver","demo % pass");set(1,"Other Slot");set(2,"");assert(!ap_storage_notice);
++    }else if(phase=="switch"){
++        check("room.example:38281","Other Slot","");set(2,"temporary");set(0,"other.example:4000");
++        check("other.example:4000","Other Slot","");
++    }else if(phase=="limits"){
++        check("other.example:4000","Other Slot","");set(0,std::string(255,'a').c_str());set(1,std::string(127,'b').c_str());set(2,std::string(127,'c').c_str());
++    }else if(phase=="clear"){
++        check(std::string(255,'a').c_str(),std::string(127,'b').c_str(),std::string(127,'c').c_str());set(0,"");set(1,"");set(2,"");
++    }else if(phase=="empty"){check("","","");assert(!ap_storage_notice);
++    }else if(phase=="malformed"){check("","","");assert(ap_storage_notice);
++    }else if(phase=="no-vault"){set(0,"temporary.example");check("temporary.example","","");assert(ap_storage_notice);
++    }else return 1;
++}
++"""
++
++def main():
++    arg = argparse.ArgumentParser()
++    arg.add_argument("--cxx", default="g++")
++    cxx = arg.parse_args().cxx
++    with tempfile.TemporaryDirectory() as td:
++        root = Path(td)
++        (root / "case.cpp").write_text(SOURCE)
++        header = (VK / "ap_panel_preferences.h").read_text()
++        (root / "ap_panel_preferences.h").write_text(header.replace("Longshot-AP/Archipelago/connection-v1",
++                                                                    "Longshot-AP-Test/" + uuid.uuid4().hex))
++        flags = ["-ladvapi32"] if os.name == "nt" else ["-D_WIN32"]
++        if os.name != "nt":
++            (root/"windows.h").write_text("#pragma once\n")
++            (root/"wincred.h").write_text(MOCK)
++        exe = root / ("case.exe" if os.name == "nt" else "case")
++        subprocess.run([cxx,"-std=c++20","-Wall","-Wextra","-Werror","-I"+str(root),"-I"+str(VK),
++                        str(root/"case.cpp"),"-o",str(exe),*flags],check=True)
++        for phase in ("first","edit","switch","limits","clear","empty"):
++            subprocess.run([exe,phase],cwd=root,check=True)
++        if os.name != "nt":
++            (root/"mock-vault").write_bytes(b"example\0partial")
++            subprocess.run([exe,"malformed"],cwd=root,check=True)
++            (root/"mock-vault").unlink()
++            subprocess.run([exe,"no-vault"],cwd=root,check=True,env=dict(os.environ,MOCK_WRITE_FAIL="1"))
++    print("AP connection preferences passed the menu and restart checks")
++
++if __name__=="__main__":
++    main()
+diff --git a/tests/test_ap_deathlink.py b/tests/test_ap_deathlink.py
+new file mode 100644
+index 0000000..c975c1e
+--- /dev/null
++++ b/tests/test_ap_deathlink.py
+@@ -0,0 +1,66 @@
++"""Compile the native DeathLink observer with deterministic gameplay and save inputs."""
++import argparse
++from pathlib import Path
++import subprocess
++import tempfile
++
++ROOT = Path(__file__).resolve().parents[1]
++HARNESS = r'''
++#include <assert.h>
++#include <stdio.h>
++#include <stdint.h>
++#include <string.h>
++#include "control.h"
++typedef int Ctx;
++static int64_t now = 100;
++static int64_t life = 12;
++static int oot_ap_life(int64_t *v) { *v=life; return 1; }
++static int loading, bound = 1, dead, playing, calls;
++static const char *hos_main_build_id = "e0f3ccfaf50065ae4ea01eb5aeb13b1a45da3348";
++static int64_t hos_now_ns(void) { return now; }
++static int oot_event_playing(Ctx *c) { (void)c; return playing; }
++static int oot_gamedata_bool(Ctx *c, uint32_t hash, int *out) {
++    (void)c;
++    if (hash == 1) *out = bound;
++    else if (hash == 0xef2b60c2u) *out = loading;
++    else if (hash == 0x2fd0bc6cu) *out = dead;
++    else return 0;
++    return 1;
++}
++static int oot_ap_event_request(Ctx *c,const char *event) {
++    (void)c; assert(strcmp(event,"DmF_SY_GameOver")==0); ++calls; return 1;
++}
++#include "oot_ap_death.inc"
++int main(void) {
++    Ctx c=0;
++    HosApRequest r={0}; r.nflags=1; r.hashes[0]=1;
++    oot_ap_death(&c,&r); assert(!strcmp(r.delivery,"ready") && r.death_serial==0);
++    dead=1; oot_ap_death_observe(&c,now); oot_ap_death_observe(&c,now);
++    dead=0; oot_ap_death(&c,&r); assert(r.death_serial==1);
++    r.death_request=1;
++    bound=0; oot_ap_death(&c,&r); assert(!calls);
++    bound=1; loading=1; oot_ap_death(&c,&r); assert(!calls);
++    loading=0; playing=1; oot_ap_death(&c,&r); assert(!calls);
++    playing=0; oot_ap_death(&c,&r); assert(!strcmp(r.delivery,"requested") && calls==1);
++    oot_ap_death(&c,&r); assert(calls==1);
++    dead=1; playing=1; oot_ap_death_observe(&c,now);
++    dead=0; playing=0; r.death_request=0; oot_ap_death(&c,&r); assert(r.death_serial==1);
++    dead=1; oot_ap_death(&c,&r); assert(r.death_serial==2);
++    dead=0; life=0; oot_ap_death(&c,&r); assert(r.death_serial==2);
++    life=12; oot_ap_death(&c,&r);
++    life=0; oot_ap_death(&c,&r); assert(r.death_serial==3);
++    now+=16000000000LL; oot_ap_death_observe(&c,now); assert(!ap_death.binding);
++    puts("PASS bound DeathLink, gameplay guards, remote echo and independent second death");
++}
++'''
++
++if __name__ == '__main__':
++    parser = argparse.ArgumentParser()
++    parser.add_argument('--cc',default='cc')
++    with tempfile.TemporaryDirectory() as tmp:
++        source = Path(tmp)/'death.c'
++        exe = Path(tmp)/'test.exe'
++        source.write_text(HARNESS)
++        subprocess.run([parser.parse_args().cc,'-std=c11','-I',str(ROOT/'host'),
++                        str(source),'-o',str(exe)],check=True)
++        subprocess.run([str(exe)],check=True)
 diff --git a/tests/test_ap_event_delivery.py b/tests/test_ap_event_delivery.py
 new file mode 100644
 index 0000000..435a9ae
@@ -1625,191 +1981,3 @@ index 0000000..cf99e03
 +  subprocess.run([str(exe)],check=True,timeout=15)
 + print('PASS: control parser/dispatch/mailbox/response: 4096 flags; bounds/legacy/write restrictions')
 +if __name__=='__main__':main()
-diff --git a/gpu/vk/ap_panel_preferences.h b/gpu/vk/ap_panel_preferences.h
-new file mode 100644
-index 0000000..8ab25bc
---- /dev/null
-+++ b/gpu/vk/ap_panel_preferences.h
-@@ -0,0 +1,67 @@
-+// The last AP connection belongs to the Windows user, across seeds and saves.
-+#pragma once
-+#ifdef _WIN32
-+#include <windows.h>
-+#include <wincred.h>
-+#include <cstring>
-+#include <initializer_list>
-+
-+namespace mkwvk::ap_preferences {
-+inline constexpr wchar_t target[] = L"Longshot-AP/Archipelago/connection-v1";
-+
-+struct Connection {
-+    char server[256]{};
-+    char slot[128]{};
-+    char password[128]{};
-+    ~Connection() { SecureZeroMemory(password, sizeof password); }
-+};
-+
-+inline bool read(Connection& out, const wchar_t* name = target) {
-+    PCREDENTIALW stored = nullptr;
-+    if (!CredReadW(name, CRED_TYPE_GENERIC, 0, &stored))
-+        return GetLastError() == ERROR_NOT_FOUND;
-+    // Three NUL-terminated printable ASCII strings, as accepted by the menu editor.
-+    size_t left = stored->CredentialBlobSize;
-+    const BYTE* pos = stored->CredentialBlob;
-+    auto field = [&](auto& dest) {
-+        if (!pos || !left) return false;
-+        const auto* end = static_cast<const BYTE*>(std::memchr(pos, 0, left));
-+        if (!end || static_cast<size_t>(end - pos) >= sizeof dest) return false;
-+        for (const BYTE* p = pos; p != end; ++p)
-+            if (*p < 32 || *p > 126) return false;
-+        const size_t size = static_cast<size_t>(end - pos) + 1;
-+        std::memcpy(dest, pos, size);
-+        left -= size;
-+        pos += size;
-+        return true;
-+    };
-+    Connection decoded;
-+    const bool valid = field(decoded.server) && field(decoded.slot) && field(decoded.password) && left == 0;
-+    if (valid) out = decoded;
-+    if (stored->CredentialBlob) SecureZeroMemory(stored->CredentialBlob, stored->CredentialBlobSize);
-+    CredFree(stored);
-+    return valid;
-+}
-+
-+inline bool write(const Connection& details, const wchar_t* name = target) {
-+    if (!details.server[0] && !details.slot[0] && !details.password[0])
-+        return CredDeleteW(name, CRED_TYPE_GENERIC, 0) || GetLastError() == ERROR_NOT_FOUND;
-+    BYTE blob[sizeof details.server + sizeof details.slot + sizeof details.password];
-+    size_t used = 0;
-+    for (const char* field : {details.server, details.slot, details.password}) {
-+        const size_t size = std::strlen(field) + 1;
-+        std::memcpy(blob + used, field, size);
-+        used += size;
-+    }
-+    CREDENTIALW entry{};
-+    entry.Type = CRED_TYPE_GENERIC;
-+    entry.TargetName = const_cast<LPWSTR>(name);
-+    entry.CredentialBlob = blob;
-+    entry.CredentialBlobSize = static_cast<DWORD>(used);
-+    entry.Persist = CRED_PERSIST_LOCAL_MACHINE;
-+    const bool saved = CredWriteW(&entry, 0) != FALSE;
-+    SecureZeroMemory(blob, sizeof blob);
-+    return saved;
-+}
-+}
-+#endif
-diff --git a/tests/test_ap_connection_preferences.py b/tests/test_ap_connection_preferences.py
-new file mode 100644
-index 0000000..3945fb7
---- /dev/null
-+++ b/tests/test_ap_connection_preferences.py
-@@ -0,0 +1,109 @@
-+"""Exercise committed menu edits across processes. Windows uses an isolated Credential Manager target."""
-+import argparse
-+import os
-+from pathlib import Path
-+import subprocess
-+import tempfile
-+import uuid
-+
-+RUN_ALL_ARGS = ["--cxx", "{cxx}"]
-+VK = Path(__file__).resolve().parents[1] / "gpu/vk"
-+# Non-Windows CI substitutes the vault calls only. Production has no text-file fallback.
-+MOCK = r"""
-+#include <cstdio>
-+#include <cstdlib>
-+#include <cstring>
-+#include <vector>
-+using BYTE=unsigned char; using DWORD=unsigned int; using LPWSTR=wchar_t*;
-+constexpr int CRED_TYPE_GENERIC=1, ERROR_NOT_FOUND=1168, CRED_PERSIST_LOCAL_MACHINE=2, FALSE=0;
-+struct CREDENTIALW {int Type; LPWSTR TargetName; BYTE* CredentialBlob; DWORD CredentialBlobSize; int Persist;};
-+using PCREDENTIALW=CREDENTIALW*;
-+static int error;
-+int GetLastError(){return error;}
-+void SecureZeroMemory(void* p,size_t n){std::memset(p,0,n);}
-+bool CredReadW(const wchar_t*,int,int,PCREDENTIALW* result){
-+    static CREDENTIALW cred{}; static std::vector<BYTE> buf;
-+    FILE* f=std::fopen("mock-vault","rb");
-+    if(!f){error=ERROR_NOT_FOUND;return false;}
-+    buf.clear();int ch;while((ch=std::fgetc(f))!=EOF)buf.push_back((BYTE)ch);
-+    std::fclose(f);cred.CredentialBlob=buf.data();cred.CredentialBlobSize=buf.size();*result=&cred;return true;
-+}
-+void CredFree(PCREDENTIALW){}
-+bool CredWriteW(PCREDENTIALW c,int){
-+    if(c->Persist!=CRED_PERSIST_LOCAL_MACHINE || std::getenv("MOCK_WRITE_FAIL"))return false;
-+    FILE* f=std::fopen("mock-vault","wb");if(!f)return false;
-+    bool ok=std::fwrite(c->CredentialBlob,1,c->CredentialBlobSize,f)==c->CredentialBlobSize;
-+    return std::fclose(f)==0 && ok;
-+}
-+bool CredDeleteW(const wchar_t*,int,int){if(!std::remove("mock-vault"))return true;error=ERROR_NOT_FOUND;return false;}
-+"""
-+SOURCE = r"""
-+#include <cassert>
-+#include <cstdio>
-+#include <cstring>
-+#include <string>
-+#include "ap_panel_preferences.h"
-+using namespace mkwvk;
-+struct TextField {char text[256];int len,caret,max;void* allow=nullptr;void* pad=nullptr;bool masked=false;};
-+void text_set(TextField& f,const char* s){snprintf(f.text,sizeof f.text,"%.*s",f.max,s);f.len=f.caret=strlen(f.text);}
-+struct FieldRow {const char* n;TextField* f;const char* (*apply)();};
-+bool ap_panel_send(const char*){return false;}
-+std::string host, player, secret;
-+void ap_configure(const char* h,const char* p,const char* s){host=h;player=p;secret=s;}
-+#include "menu/archipelago_fields.inc"
-+void set(int i,const char* value){
-+    text_set(*ap_field_rows[i].f,value);assert(!ap_field_rows[i].apply());
-+}
-+void check(const char* h,const char* p,const char* s){
-+    assert(host==h && player==p && secret==s);
-+    assert(ap_server_field.text==host && ap_slot_field.text==player && ap_password_field.text==secret);
-+    assert(ap_password_field.masked && ap_password_field.caret==(int)secret.size());
-+}
-+int main(int argc,char** argv){
-+    assert(argc==2);std::string phase=argv[1];ap_restore_fields();
-+    if(phase=="first"){
-+        check("","","");set(0,"room.example:38281");set(1,"Link Receiver");set(2,"demo % pass");assert(!ap_storage_notice);
-+    }else if(phase=="edit"){
-+        check("room.example:38281","Link Receiver","demo % pass");set(1,"Other Slot");set(2,"");assert(!ap_storage_notice);
-+    }else if(phase=="switch"){
-+        check("room.example:38281","Other Slot","");set(2,"temporary");set(0,"other.example:4000");
-+        check("other.example:4000","Other Slot","");
-+    }else if(phase=="limits"){
-+        check("other.example:4000","Other Slot","");set(0,std::string(255,'a').c_str());set(1,std::string(127,'b').c_str());set(2,std::string(127,'c').c_str());
-+    }else if(phase=="clear"){
-+        check(std::string(255,'a').c_str(),std::string(127,'b').c_str(),std::string(127,'c').c_str());set(0,"");set(1,"");set(2,"");
-+    }else if(phase=="empty"){check("","","");assert(!ap_storage_notice);
-+    }else if(phase=="malformed"){check("","","");assert(ap_storage_notice);
-+    }else if(phase=="no-vault"){set(0,"temporary.example");check("temporary.example","","");assert(ap_storage_notice);
-+    }else return 1;
-+}
-+"""
-+
-+def main():
-+    arg = argparse.ArgumentParser()
-+    arg.add_argument("--cxx", default="g++")
-+    cxx = arg.parse_args().cxx
-+    with tempfile.TemporaryDirectory() as td:
-+        root = Path(td)
-+        (root / "case.cpp").write_text(SOURCE)
-+        header = (VK / "ap_panel_preferences.h").read_text()
-+        (root / "ap_panel_preferences.h").write_text(header.replace("Longshot-AP/Archipelago/connection-v1",
-+                                                                    "Longshot-AP-Test/" + uuid.uuid4().hex))
-+        flags = ["-ladvapi32"] if os.name == "nt" else ["-D_WIN32"]
-+        if os.name != "nt":
-+            (root/"windows.h").write_text("#pragma once\n")
-+            (root/"wincred.h").write_text(MOCK)
-+        exe = root / ("case.exe" if os.name == "nt" else "case")
-+        subprocess.run([cxx,"-std=c++20","-Wall","-Wextra","-Werror","-I"+str(root),"-I"+str(VK),
-+                        str(root/"case.cpp"),"-o",str(exe),*flags],check=True)
-+        for phase in ("first","edit","switch","limits","clear","empty"):
-+            subprocess.run([exe,phase],cwd=root,check=True)
-+        if os.name != "nt":
-+            (root/"mock-vault").write_bytes(b"example\0partial")
-+            subprocess.run([exe,"malformed"],cwd=root,check=True)
-+            (root/"mock-vault").unlink()
-+            subprocess.run([exe,"no-vault"],cwd=root,check=True,env=dict(os.environ,MOCK_WRITE_FAIL="1"))
-+    print("AP connection preferences passed the menu and restart checks")
-+
-+if __name__=="__main__":
-+    main()

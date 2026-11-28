@@ -1,0 +1,1972 @@
+diff --git a/builder/crates/build-compile/src/lib.rs b/builder/crates/build-compile/src/lib.rs
+index 3dd9d9a..afff0f2 100644
+--- a/builder/crates/build-compile/src/lib.rs
++++ b/builder/crates/build-compile/src/lib.rs
+@@ -1134,7 +1134,7 @@ fn link_renderer(
+         cmd.extend(tc.native_link.iter().cloned());
+         cmd.extend(["-shared".into(), "-o".into(), vdll.display().to_string()]);
+         cmd.extend(tc.linker(&[format!("/map:{}", vdll.with_extension("map").display())]));
+-        cmd.extend([format!("@{}", vrsp.display()), "-luser32".into()]);
++        cmd.extend([format!("@{}", vrsp.display()), "-luser32".into(), "-ladvapi32".into()]);
+         if s.vk_pgo == options::Pgo::Generate {
+             cmd.extend(tc.linker(&["/nodefaultlib:clang_rt.profile.lib".into()]));
+         }
+diff --git a/game/oot_ap.inc b/game/oot_ap.inc
+new file mode 100644
+index 0000000..2fd05be
+--- /dev/null
++++ b/game/oot_ap.inc
+@@ -0,0 +1,63 @@
++/* Included after the existing inventory and GameData helpers in hos_main.c. Experimental AP adapter:
++   uses the same guest entry points as the inventory editor, only during Link's update. No guessed
++   check IDs or save layout are embedded here. The client must supply a locally verified mapping. */
++static int oot_ap_known_item(const char *name) {
++    static const char *const probes[] = {OOT_CHEAT_ITEM_PROBES};
++    for (unsigned i = 0; i < OOT_ITEM_COUNT; i++)
++        if (!strcmp(name, oot_item_names[i])) return 1;
++    for (unsigned i = 0; i < sizeof probes / sizeof probes[0]; i++)
++        if (!strcmp(name, probes[i])) return 1;
++    return 0;
++}
++
++#include "oot_ap_remote.inc"
++
++static void oot_ap_apply(void *ctx, HosApRequest *r) {
++    Ctx *c = (Ctx *)ctx;
++    snprintf(r->build, sizeof r->build, "%s", hos_main_build_id);
++    if (strncmp(hos_main_build_id, "e0f3ccfa", 8)) {
++        snprintf(r->error, sizeof r->error, "unsupported game build; expected e0f3ccfa");
++        return;
++    }
++    int loading = 1;
++    if ((r->victory || r->snapshot) && (strcmp(hos_main_build_id, "e0f3ccfaf50065ae4ea01eb5aeb13b1a45da3348") ||
++                      r->grant || r->remote || r->nitems || r->nflags64 || !r->nflags || r->nflags > (r->snapshot ? HOS_AP_SNAPSHOT_FLAGS : HOS_AP_FLAGS))) {
++        snprintf(r->error, sizeof r->error, "snapshot/victory reads require exact build and Boolean flags only");
++        return;
++    }
++    /* The final death marker is written during an event. Only the explicit
++       read-only Boolean request may observe it there; all writes and inventory
++       accesses retain their ordinary-gameplay guard. Still run on Link's thread. */
++    if (!oot_gamedata_bool(c, 0xef2b60c2u, &loading) || loading || (!r->victory && oot_event_playing(c))) {
++        snprintf(r->error, sizeof r->error, "wait for normal gameplay, outside events and loading");
++        return;
++    }
++    if (r->remote) { oot_ap_remote(c, r); return; }
++    if (!r->grant) {
++        for (int i = 0; i < r->nflags; i++) {
++            int value = 0;
++            r->flags[i] = oot_gamedata_bool(c, r->hashes[i], &value) ? value : -1;
++        }
++        if (r->nflags64 && strcmp(hos_main_build_id, "e0f3ccfaf50065ae4ea01eb5aeb13b1a45da3348")) {
++            snprintf(r->error, sizeof r->error, "64-bit reads require the exact verified game build");
++            return;
++        }
++        for (int i = 0; i < r->nflags64; i++) {
++            int value = 0;
++            r->flags64[i] = oot_gamedata_bool64(c, r->hashes64[i], &value) ? value : -1;
++        }
++        for (int i = 0; i < r->nitems; i++)
++            r->counts[i] = oot_ap_known_item(r->names[i]) ? oot_pouch_count(c, r->names[i]) : -1;
++        return;
++    }
++    if (!oot_ap_known_item(r->names[0]) || (r->before = oot_pouch_count(c, r->names[0])) < 0 ||
++        r->before > 2147483548) {
++        snprintf(r->error, sizeof r->error, "item is not recognized by the inventory adapter");
++        return;
++    }
++    const int result = oot_pouch_change(c, r->names[0], r->amount);
++    r->after = oot_pouch_count(c, r->names[0]);
++    if (result < 0 || r->after != r->before + r->amount)
++        snprintf(r->error, sizeof r->error, "grant not confirmed: before=%d after=%d status=%d; do not retry automatically",
++                 r->before, r->after, result);
++}
+diff --git a/game/oot_ap_death.inc b/game/oot_ap_death.inc
+new file mode 100644
+index 0000000..7996a1f
+--- /dev/null
++++ b/game/oot_ap_death.inc
+@@ -0,0 +1,65 @@
++/* Observe BeforeGameOver's transient IsGameOverTrig on the player thread. A
++   companion poll can miss the edge while it is waiting on a different mailbox.
++   Arm only for one bound save and expire the lease when its client stops. */
++static struct {
++    uint32_t binding;
++    unsigned serial;
++    int initialized, signal, remote, saw_event;
++    int64_t lease, dispatched;
++} ap_death;
++
++static void oot_ap_death_observe(Ctx *c, int64_t now) {
++    if (!ap_death.binding || now >= ap_death.lease) {
++        ap_death.binding = 0;
++        return;
++    }
++    int bound = 0, signal = 0, loading = 1;
++    if (!oot_gamedata_bool(c, ap_death.binding, &bound) || !bound ||
++        !oot_gamedata_bool(c, 0xef2b60c2u, &loading) || loading ||
++        !oot_gamedata_bool(c, 0x2fd0bc6cu, &signal)) {
++        ap_death.initialized = ap_death.remote = 0;
++        return;
++    }
++    /* BeforeGameOver consumes the trigger. Zero native life also identifies the
++       same lethal episode when the sequence clears it before Link updates. */
++    int64_t life = -1;
++    if (oot_ap_life(&life) && life == 0) signal = 1;
++    if (ap_death.initialized && signal && !ap_death.signal && !ap_death.remote)
++        ++ap_death.serial;
++    ap_death.signal = signal;
++    ap_death.initialized = 1;
++    if (ap_death.remote) {
++        if (signal || oot_event_playing(c)) ap_death.saw_event = 1;
++        else if (ap_death.saw_event || now - ap_death.dispatched > 5000000000LL)
++            ap_death.remote = 0;
++    }
++}
++
++static void oot_ap_death(Ctx *c, HosApRequest *r) {
++    snprintf(r->build, sizeof r->build, "%s", hos_main_build_id);
++    snprintf(r->delivery, sizeof r->delivery, "inactive");
++    if (strcmp(hos_main_build_id, "e0f3ccfaf50065ae4ea01eb5aeb13b1a45da3348") || r->nflags != 1)
++        return;
++    const int64_t now = hos_now_ns();
++    if (ap_death.binding != r->hashes[0]) {
++        memset(&ap_death, 0, sizeof ap_death);
++        ap_death.binding = r->hashes[0];
++    }
++    ap_death.lease = now + 15000000000LL;
++    oot_ap_death_observe(c, now);
++    r->death_serial = ap_death.serial;
++    if (!ap_death.initialized) return;
++    snprintf(r->delivery, sizeof r->delivery, "observing");
++    if (ap_death.signal || ap_death.remote || oot_event_playing(c)) return;
++    snprintf(r->delivery, sizeof r->delivery, "ready");
++    if (!r->death_request) return;
++    /* Fixed native EventSetting, with its own player death, retry and fairy
++       branches. Do not overwrite hearts or set a persistent save flag. */
++    int sent = oot_ap_event_request(c, "DmF_SY_GameOver");
++    if (sent > 0) {
++        ap_death.remote = 1;
++        ap_death.saw_event = 0;
++        ap_death.dispatched = now;
++    }
++    snprintf(r->delivery, sizeof r->delivery, "%s", sent > 0 ? "requested" : "inactive");
++}
+diff --git a/game/oot_ap_event.inc b/game/oot_ap_event.inc
+new file mode 100644
+index 0000000..4dd82ba
+--- /dev/null
++++ b/game/oot_ap_event.inc
+@@ -0,0 +1,83 @@
++/* Development incoming-event adapter. The immutable prepared event checks its
++   own seed/save binding and writes intent -> effect -> receipt on the game thread.
++   This request never grants an inventory item itself and never retries a request.
++   Game scheduling, serialization and crash windows still need native testing. */
++static uint64_t oot_ap_event_player;
++static uint32_t oot_ap_event_pending_bound, oot_ap_event_pending_receipt;
++
++static int oot_ap_event_request(Ctx *c, const char *event) {
++    const uint64_t events = oot_singleton(c, OOT_EVENTMGR_SLOT);
++    A64Fn make = a64_lookup(0x80d99f10ULL), request = a64_lookup(0x80d9a820ULL);
++    A64Fn set_link = a64_lookup(0x802dc440ULL), release = a64_lookup(0x8022b6f0ULL);
++    if (!events || !make || !request || !set_link || !release || !oot_ap_event_player) return -1;
++    const Ctx saved = *c;
++    const uint64_t arg = (c->x[31] - OOT_EVENT_ARG_SIZE - 0x100) & ~0xfULL;
++    c->x[31] = arg; c->x[0] = arg; make(c);
++    const uint64_t buffer = recomp_load64(c, arg + 6800);
++    const uint32_t capacity = recomp_load32(c, arg + 6808);
++    void *target = buffer && strlen(event)+1 <= capacity ? hos_guest_range(buffer, strlen(event)+1) : NULL;
++    int sent = 0;
++    if (target) {
++        memcpy(target, event, strlen(event)+1);
++        c->x[31] = arg; c->x[0] = arg+0x1950; c->x[1] = oot_ap_event_player; c->x[2] = 0; set_link(c);
++        c->x[31] = arg; c->x[0] = events; c->x[1] = arg; request(c);
++        /* A zero result is ambiguous, not authorization to repeat it. */
++        sent = 1;
++    }
++    for (unsigned i=0; i<2; ++i) {
++        const uint64_t link = arg+(i ? 0x1950 : 0x1968);
++        recomp_store64(c, link, 0x84994b20ULL);
++        c->x[31] = arg; c->x[0] = link; release(c);
++    }
++    *c = saved;
++    return sent;
++}
++
++static void oot_ap_event(Ctx *c, HosApRequest *r) {
++    snprintf(r->delivery,sizeof r->delivery,"not_dispatched");
++    snprintf(r->build,sizeof r->build,"%s",hos_main_build_id);
++    if (strcmp(hos_main_build_id,"e0f3ccfaf50065ae4ea01eb5aeb13b1a45da3348") ||
++        (r->nflags<4 || r->nflags>HOS_AP_SNAPSHOT_FLAGS) || r->nitems || r->nflags64 || r->grant || r->remote || r->victory || r->snapshot ||
++        strlen(r->event_name)!=15 || strncmp(r->event_name,"APD",3) ||
++        strspn(r->event_name+3,"0123456789abcdef")!=12) {
++        snprintf(r->error,sizeof r->error,"invalid prepared incoming event or build"); return;
++    }
++    int loading=1;
++    if (!oot_gamedata_bool(c,0xef2b60c2u,&loading) || loading || oot_event_playing(c)) {
++        return; /* Definitively before any request or save write: retry is safe. */
++    }
++    for (int i=0;i<r->nflags;i++) {
++        if (!r->hashes[i] || !oot_gamedata_bool(c,r->hashes[i],&r->flags[i])) {
++            snprintf(r->error,sizeof r->error,"incoming save markers unavailable"); return;
++        }
++        if (r->expected[i]<0 || r->expected[i]>1 || r->flags[i]!=r->expected[i]) return;
++        for (int j=0;j<i;j++) if (r->hashes[i]==r->hashes[j]) {
++            snprintf(r->error,sizeof r->error,"duplicate incoming marker"); return;
++        }
++    }
++    if (!r->flags[0] || (r->flags[2] && !r->flags[1])) {
++        snprintf(r->error,sizeof r->error,"wrong save binding or inconsistent receipt"); return;
++    }
++    if (r->flags[2]) { snprintf(r->delivery,sizeof r->delivery,"applied"); return; }
++    if (r->flags[3]) { snprintf(r->delivery,sizeof r->delivery,"uncertain"); return; }
++    if (r->flags[1]) { snprintf(r->delivery,sizeof r->delivery,"uncertain"); return; }
++    if (oot_ap_event_pending_receipt) {
++        int bound=0,done=0;
++        if (!oot_gamedata_bool(c,oot_ap_event_pending_bound,&bound) || !bound ||
++            !oot_gamedata_bool(c,oot_ap_event_pending_receipt,&done) || !done) {
++            snprintf(r->delivery,sizeof r->delivery,"uncertain"); return;
++        }
++    }
++    /* Retain a process latch even when the request fails or response is lost.
++       The companion also journals before calling; restart never re-dispatches. */
++    oot_ap_event_pending_bound=r->hashes[0];oot_ap_event_pending_receipt=r->hashes[2];
++    /* This saved permit belongs to this source item, not just the AP slot.
++       A queued event loaded into an older bound save cannot use a missing permit.
++       The queued setter's visibility before event execution needs native testing;
++       failure remains uncertain, never a reason to send the grant again. */
++    if (!oot_ap_saved_bool(c,r->hashes[3],1)) {
++        snprintf(r->delivery,sizeof r->delivery,"uncertain"); return;
++    }
++    int sent=oot_ap_event_request(c,r->event_name);
++    snprintf(r->delivery,sizeof r->delivery,sent>0?"requested":"uncertain");
++}
+diff --git a/game/oot_ap_remote.inc b/game/oot_ap_remote.inc
+new file mode 100644
+index 0000000..8415aa4
+--- /dev/null
++++ b/game/oot_ap_remote.inc
+@@ -0,0 +1,98 @@
++/* Two-item experimental receiving pilot. This is NOT a general transactional save API.
++   Intent is set BEFORE dispatch; the native receipt is set only after a later update
++   observes the effect. Lost intent/receipt, rollback or process loss fails closed in
++   the companion. A count is not an engine completion callback: the controlled pilot
++   must not acquire/spend the same item while delivery is pending. */
++typedef struct {
++    uint32_t hashes[7];
++    int active, kind, before, expected, receipt_queued;
++    int64_t started;
++} OotAPDelivery;
++static OotAPDelivery oot_ap_deliveries[2];
++
++static int oot_ap_remote_count(Ctx *c, int kind) {
++    if (kind == 2) return oot_pouch_count(c, "Weapon_Sword_Kokiri");
++    int64_t value;
++    return game_flag_number(game_flags_mgr(), GAME_FLAG_INT, 0xa77921d7u, &value) && value >= 0 && value <= 9999 ? (int)value : -1;
++}
++
++static void oot_ap_remote(Ctx *c, HosApRequest *r) {
++    if (strcmp(hos_main_build_id, "e0f3ccfaf50065ae4ea01eb5aeb13b1a45da3348")) {
++        snprintf(r->error, sizeof r->error, "remote pilot requires the exact supported build"); return;
++    }
++    for (int i = 0; i < 7; ++i) {
++        if (!oot_gamedata_bool(c, r->hashes[i], &r->flags[i])) {
++            snprintf(r->error, sizeof r->error, "remote save markers unavailable; wrong profile or build"); return;
++        }
++    }
++    r->nitems = 2;
++    r->counts[0] = oot_ap_remote_count(c, 1);
++    r->counts[1] = oot_ap_remote_count(c, 2);
++    const int i = r->remote_index, at = 1 + 3*i;
++    OotAPDelivery *job = &oot_ap_deliveries[i];
++    r->before = r->after = -1;
++    snprintf(r->delivery, sizeof r->delivery, "unbound");
++    if (r->remote_op == 1) {
++        /* Enrollment is explicit in the companion, before any remote delivery. */
++        for (int n = 1; n < 7; ++n) if (r->flags[n]) {
++            snprintf(r->error, sizeof r->error, "cannot bind a save with existing delivery markers"); return;
++        }
++        if (!oot_ap_saved_bool(c, r->hashes[0], 1)) {
++            snprintf(r->error, sizeof r->error, "cannot bind this save"); return;
++        }
++        oot_gamedata_bool(c, r->hashes[0], &r->flags[0]);
++        snprintf(r->delivery, sizeof r->delivery, r->flags[0] ? "bound" : "binding_pending"); return;
++    }
++    if (!r->flags[0]) return;
++    if (r->flags[at] && r->flags[at+2] != (r->remote_kind == 2)) {
++        snprintf(r->error, sizeof r->error, "receipt item identity mismatch"); return;
++    }
++    if (r->flags[at+1]) {
++        if (!r->flags[at]) { snprintf(r->error, sizeof r->error, "receipt without intent"); return; }
++        job->active = 0;
++        snprintf(r->delivery, sizeof r->delivery, "applied"); return;
++    }
++    if (r->flags[at]) {
++        snprintf(r->delivery, sizeof r->delivery, "uncertain");
++        if (!job->active || memcmp(job->hashes, r->hashes, sizeof job->hashes) || job->kind != r->remote_kind) return;
++        r->before = job->before; r->after = oot_ap_remote_count(c, job->kind);
++        if (!job->receipt_queued && r->after == job->expected) {
++            if (!oot_ap_saved_bool(c, r->hashes[at+1], 1)) return;
++            job->receipt_queued = 1;
++            snprintf(r->delivery, sizeof r->delivery, "pending");
++        } else if (hos_now_ns() - job->started < 30000000000LL) {
++            snprintf(r->delivery, sizeof r->delivery, "pending");
++        }
++        return;
++    }
++    /* A rollback within this process must not redispatch a still queued native grant. */
++    if (job->active) {
++        /* The saved setter can still be queued. Never dispatch again while it catches up. */
++        const int same = !memcmp(job->hashes, r->hashes, sizeof job->hashes) && job->kind == r->remote_kind;
++        snprintf(r->delivery, sizeof r->delivery, same && hos_now_ns()-job->started < 30000000000LL ? "pending" : "uncertain");
++        return;
++    }
++    snprintf(r->delivery, sizeof r->delivery, "ready");
++    if (r->remote_op != 2) return;
++    if (i && !r->flags[2]) { snprintf(r->error, sizeof r->error, "prior received index has no receipt"); return; }
++    const int before = oot_ap_remote_count(c, r->remote_kind);
++    if (before < 0) { snprintf(r->delivery, sizeof r->delivery, "not_ready"); return; }
++    if ((r->remote_kind == 1 && before > 79) || (r->remote_kind == 2 && before != 0)) {
++        snprintf(r->delivery, sizeof r->delivery, "precondition"); return;
++    }
++    if (!oot_ap_saved_bool(c, r->hashes[at+2], r->remote_kind == 2) ||
++        !oot_ap_saved_bool(c, r->hashes[at], 1)) {
++        snprintf(r->error, sizeof r->error, "unable to write delivery intent; nothing dispatched"); return;
++    }
++    memcpy(job->hashes, r->hashes, sizeof job->hashes);
++    job->active = 1; job->kind = r->remote_kind; job->before = before; job->receipt_queued = 0;
++    job->expected = before + (r->remote_kind == 1 ? 20 : 1); job->started = hos_now_ns();
++    oot_gamedata_bool(c, r->hashes[at], &r->flags[at]);
++    oot_gamedata_bool(c, r->hashes[at+2], &r->flags[at+2]);
++    r->before = before;
++    /* Use the game's pouch grant (also used by the inventory editor), not an icon bit. */
++    const int status = oot_pouch_change(c, r->remote_kind == 1 ? "Obj_Rupee_Red" : "Weapon_Sword_Kokiri", 1);
++    r->after = oot_ap_remote_count(c, r->remote_kind);
++    snprintf(r->delivery, sizeof r->delivery, status < 0 ? "uncertain" : "pending");
++    /* Even synchronous success is confirmed on a subsequent game-thread request. */
++}
+diff --git a/game/oot_tools.c b/game/oot_tools.c
+index ca78333..9294237 100644
+--- a/game/oot_tools.c
++++ b/game/oot_tools.c
+@@ -5,6 +5,7 @@
+ #include "game_host.h"   /* (what the host gives the game: host/game_host.h) */
+ #include "flags.h"   /* (the game's flags: Link's age, the map, the songs) */
+ #include "oot_cheat_items.h"
++#include "oot_heart_containers.h"
+ #include "oot_teleport_check.h"   /* (the teleport's follow-up: a dropped request sent again) */
+ #include <math.h>
+ #include <stdio.h>
+@@ -948,6 +949,33 @@ static int oot_flight_moved_away(Ctx *c, uint64_t actor, const float held[3]) {
+     return apart > 2.0f * 2.0f;
+ }
+ 
++static int oot_gamedata_bool(Ctx *c, uint32_t hash, int *value) {
++    (void)c;
++    return game_flag_bool(game_flags_mgr(), hash, value);
++}
++static int oot_gamedata_bool64(Ctx *c, uint64_t hash, int *value) {
++    (void)c;
++    int at = -1;
++    *value = game_flag_bool64(game_flags_mgr(), hash, &at);
++    return *value >= 0;
++}
++static int oot_ap_saved_bool(Ctx *c, uint32_t hash, int value) {
++    int old;
++    return game_flag_bool(game_flags_mgr(), hash, &old) && !oot_gamedata_queue_bool(c, hash, value);
++}
++#include "oot_ap.inc"
++#include "oot_ap_event.inc"
++static int oot_ap_life(int64_t *value) {
++    return game_flag_number(game_flags_mgr(), GAME_FLAG_INT, 0x31ab5580u, value);
++}
++#include "oot_ap_death.inc"
++
++static void oot_ap_service_apply(void *ctx,HosApRequest *request) {
++    if (request->death_status) oot_ap_death((Ctx *)ctx, request);
++    else if (request->event_delivery) oot_ap_event((Ctx *)ctx,request);
++    else oot_ap_apply(ctx,request);
++}
++
+ static void oot_update_player_cheats(Ctx *c, uint64_t actor, uint64_t components) {
+     int rx_option(int id, int otherwise);
+     static uint64_t flying_actor, marked_actor, marked_controller;
+@@ -992,6 +1020,10 @@ static void oot_update_player_cheats(Ctx *c, uint64_t actor, uint64_t components
+     oot_inventory_refresh(c, now);
+     oot_player_speed(c, components);
+     oot_map_refresh(c, now);
++    oot_ap_death_observe(c, now);
++    oot_ap_event_player=actor;
++    hos_control_ap_service(c, oot_ap_service_apply);
++    oot_ap_event_player=0;
+     if (action >= OOT_CHEAT_ITEM_ACTION && action < OOT_CHEAT_ITEM_ACTION + 256 * (int)OOT_ITEM_COUNT) {
+         oot_inventory_edit(c, action);
+     } else if (action == OOT_AGE_ACTION) {
+diff --git a/gpu/vk/ap_panel.h b/gpu/vk/ap_panel.h
+new file mode 100644
+index 0000000..f0964ae
+--- /dev/null
++++ b/gpu/vk/ap_panel.h
+@@ -0,0 +1,32 @@
++/* The AP menu's local companion mailbox. Connection preferences are managed by the menu. */
++#pragma once
++#include <stdint.h>
++typedef struct LongshotAPRequest {
++    uint64_t serial;
++    int action; /* 1 connect, 2 disconnect, 3 Say */
++    int death_link;
++    char server[256], slot[128], password[128];
++    char message[256];
++} LongshotAPRequest;
++#ifdef __cplusplus
++#include <string>
++#include <vector>
++namespace mkwvk {
++extern int ap_death_link;
++void ap_configure(const char* server, const char* slot, const char* password);
++void ap_connect();
++void ap_disconnect();
++bool ap_panel_send(const char* text);
++void ap_submit_command();
++void ap_panel_log(uint64_t serial, const char* text);
++void ap_panel_notify(uint64_t serial, const char* key, int received, const char* item, const char* sender);
++struct APNotice { std::string key, item, sender; bool received; double expires; };
++// Render-thread clock in seconds; paused presentation retains pending notices.
++std::vector<APNotice> ap_panel_notices(double now);
++std::vector<std::string> ap_panel_lines();
++int ap_panel_take(LongshotAPRequest* out);
++void ap_panel_report(uint64_t serial, const char* text);
++std::string ap_panel_text();
++bool ap_panel_changed();
++}
++#endif
+diff --git a/gpu/vk/ap_panel_preferences.h b/gpu/vk/ap_panel_preferences.h
+new file mode 100644
+index 0000000..8ab25bc
+--- /dev/null
++++ b/gpu/vk/ap_panel_preferences.h
+@@ -0,0 +1,67 @@
++// The last AP connection belongs to the Windows user, across seeds and saves.
++#pragma once
++#ifdef _WIN32
++#include <windows.h>
++#include <wincred.h>
++#include <cstring>
++#include <initializer_list>
++
++namespace mkwvk::ap_preferences {
++inline constexpr wchar_t target[] = L"Longshot-AP/Archipelago/connection-v1";
++
++struct Connection {
++    char server[256]{};
++    char slot[128]{};
++    char password[128]{};
++    ~Connection() { SecureZeroMemory(password, sizeof password); }
++};
++
++inline bool read(Connection& out, const wchar_t* name = target) {
++    PCREDENTIALW stored = nullptr;
++    if (!CredReadW(name, CRED_TYPE_GENERIC, 0, &stored))
++        return GetLastError() == ERROR_NOT_FOUND;
++    // Three NUL-terminated printable ASCII strings, as accepted by the menu editor.
++    size_t left = stored->CredentialBlobSize;
++    const BYTE* pos = stored->CredentialBlob;
++    auto field = [&](auto& dest) {
++        if (!pos || !left) return false;
++        const auto* end = static_cast<const BYTE*>(std::memchr(pos, 0, left));
++        if (!end || static_cast<size_t>(end - pos) >= sizeof dest) return false;
++        for (const BYTE* p = pos; p != end; ++p)
++            if (*p < 32 || *p > 126) return false;
++        const size_t size = static_cast<size_t>(end - pos) + 1;
++        std::memcpy(dest, pos, size);
++        left -= size;
++        pos += size;
++        return true;
++    };
++    Connection decoded;
++    const bool valid = field(decoded.server) && field(decoded.slot) && field(decoded.password) && left == 0;
++    if (valid) out = decoded;
++    if (stored->CredentialBlob) SecureZeroMemory(stored->CredentialBlob, stored->CredentialBlobSize);
++    CredFree(stored);
++    return valid;
++}
++
++inline bool write(const Connection& details, const wchar_t* name = target) {
++    if (!details.server[0] && !details.slot[0] && !details.password[0])
++        return CredDeleteW(name, CRED_TYPE_GENERIC, 0) || GetLastError() == ERROR_NOT_FOUND;
++    BYTE blob[sizeof details.server + sizeof details.slot + sizeof details.password];
++    size_t used = 0;
++    for (const char* field : {details.server, details.slot, details.password}) {
++        const size_t size = std::strlen(field) + 1;
++        std::memcpy(blob + used, field, size);
++        used += size;
++    }
++    CREDENTIALW entry{};
++    entry.Type = CRED_TYPE_GENERIC;
++    entry.TargetName = const_cast<LPWSTR>(name);
++    entry.CredentialBlob = blob;
++    entry.CredentialBlobSize = static_cast<DWORD>(used);
++    entry.Persist = CRED_PERSIST_LOCAL_MACHINE;
++    const bool saved = CredWriteW(&entry, 0) != FALSE;
++    SecureZeroMemory(blob, sizeof blob);
++    return saved;
++}
++}
++#endif
+diff --git a/gpu/vk/ap_panel_state.cpp b/gpu/vk/ap_panel_state.cpp
+new file mode 100644
+index 0000000..373ed06
+--- /dev/null
++++ b/gpu/vk/ap_panel_state.cpp
+@@ -0,0 +1,144 @@
++// A bounded, thread-safe mailbox between the menu thread and local control bridge.
++#include "ap_panel.h"
++#include <atomic>
++#include <chrono>
++#include <cstdio>
++#include <cstring>
++#include <mutex>
++#include <deque>
++#include <algorithm>
++
++namespace mkwvk {
++int ap_death_link = 0;
++namespace {
++std::mutex mu;
++LongshotAPRequest config{}, pending{};
++uint64_t serial = 0;
++std::deque<std::string> lines, commands;
++std::deque<APNotice> notices, visible;
++std::deque<std::string> notice_keys;
++void clear_notices() { notices.clear(); visible.clear(); notice_keys.clear(); }
++bool session_requested = false;
++std::string status = "Not connected. Start with the AP launcher.";
++std::atomic<bool> changed{false};
++std::chrono::steady_clock::time_point last_poll{};
++template <size_t N> void copy(char (&out)[N], const char* text) { snprintf(out, N, "%s", text ? text : ""); }
++std::string clean_text(const char* text, size_t limit) {
++    std::string clean;
++    for (const unsigned char* p = (const unsigned char*)(text ? text : ""); *p && clean.size() < limit; ++p)
++        if (*p >= 32 && *p < 127) clean += (char)*p;
++    // Also scrub credentials if a server echoes them back.
++    if (config.password[0]) {
++        size_t at;
++        while ((at = clean.find(config.password)) != std::string::npos) clean.erase(at, strlen(config.password));
++    }
++    return clean;
++}
++void append(const std::string& text) {
++    lines.push_back(text);
++    while (lines.size() > 200) lines.pop_front();
++    changed = true;
++}
++void say(const char* text) {
++    std::string clean = clean_text(text, 240);
++    if (status != clean) append(clean);
++    status = clean; changed = true;
++}
++void clear_password(char* text, size_t n) {
++    volatile char* p = text;
++    while (n--) *p++ = 0;
++}
++}
++void ap_configure(const char* server, const char* slot, const char* password) {
++    std::lock_guard lock(mu);
++    copy(config.server, server); copy(config.slot, slot); copy(config.password, password);
++}
++void ap_connect() {
++    std::lock_guard lock(mu);
++    if (!config.server[0] || !config.slot[0]) { say("Enter the server address and slot name."); return; }
++    if (std::chrono::steady_clock::now() - last_poll > std::chrono::seconds(3)) {
++        say("AP companion unavailable. Start with the AP launcher."); return;
++    }
++    commands.clear();
++    clear_notices();
++    session_requested = true;
++    pending = config;
++    pending.serial = ++serial; pending.action = 1; pending.death_link = ap_death_link;
++    say("Connecting...");
++}
++void ap_disconnect() {
++    std::lock_guard lock(mu);
++    session_requested = false;
++    clear_notices();
++    commands.clear();
++    clear_password(pending.password, sizeof pending.password);
++    pending = {}; pending.serial = ++serial; pending.action = 2;
++    say("Disconnecting...");
++}
++int ap_panel_take(LongshotAPRequest* out) {
++    if (!out) return 0;
++    std::lock_guard lock(mu);
++    last_poll = std::chrono::steady_clock::now();
++    if (!pending.action && !commands.empty()) {
++        pending.serial = serial; pending.action = 3;
++        copy(pending.message, commands.front().c_str()); commands.pop_front();
++    }
++    *out = pending;
++    clear_password(pending.password, sizeof pending.password);
++    pending = {};
++    return out->action != 0;
++}
++void ap_panel_report(uint64_t request, const char* text) {
++    std::lock_guard lock(mu);
++    if (request != serial) return; // A disconnected or replaced session cannot repaint the current one.
++    say(text);
++}
++bool ap_panel_send(const char* text) {
++    std::lock_guard lock(mu);
++    if (!text || !*text || strlen(text) > 255 || !session_requested || pending.action || commands.size() >= 16 ||
++        std::chrono::steady_clock::now() - last_poll > std::chrono::seconds(3)) {
++        append("Command not queued. Connect first or wait for the companion."); return false;
++    }
++    commands.emplace_back(text);
++    return true;
++}
++void ap_panel_log(uint64_t request, const char* text) {
++    std::lock_guard lock(mu);
++    if (request == serial) append(clean_text(text, 768));
++}
++void ap_panel_notify(uint64_t request, const char* key, int received, const char* item, const char* sender) {
++    std::lock_guard lock(mu);
++    if (!session_requested || request != serial || !key || !*key || !item || !*item) return;
++    const std::string id = clean_text(key, 160);
++    if (std::find(notice_keys.begin(), notice_keys.end(), id) != notice_keys.end()) return;
++    notice_keys.push_back(id);
++    if (notice_keys.size() > 1024) notice_keys.pop_front();
++    notices.push_back({id, clean_text(item, 128), clean_text(sender, 128), received != 0, 0});
++    if (notices.size() > 64) notices.pop_front(); // Cosmetic only; the AP log retains deliveries.
++}
++std::vector<APNotice> ap_panel_notices(double now) {
++    std::lock_guard lock(mu);
++    while (!visible.empty() && visible.front().expires <= now) visible.pop_front();
++    while (!notices.empty()) {
++        if (visible.size() == 3) visible.pop_front();
++        auto entry = notices.front(); notices.pop_front();
++        entry.expires = now + 8; visible.push_back(entry);
++    }
++    return {visible.begin(), visible.end()};
++}
++std::vector<std::string> ap_panel_lines() { std::lock_guard lock(mu); return {lines.begin(), lines.end()}; }
++std::string ap_panel_text() { std::lock_guard lock(mu); return status; }
++bool ap_panel_changed() {
++    std::lock_guard lock(mu);
++    if (session_requested && std::chrono::steady_clock::now() - last_poll > std::chrono::seconds(3)) {
++        session_requested = false;
++        commands.clear();
++        clear_notices();
++        ++serial; // Ignore late status replies from the lost companion.
++        clear_password(pending.password, sizeof pending.password);
++        pending = {};
++        say("AP companion lost. Restart with the AP launcher.");
++    }
++    return changed.exchange(false);
++}
++}
+diff --git a/gpu/vk/menu/archipelago.cpp b/gpu/vk/menu/archipelago.cpp
+new file mode 100644
+index 0000000..97c5e5a
+--- /dev/null
++++ b/gpu/vk/menu/archipelago.cpp
+@@ -0,0 +1,32 @@
++// Feature-owned rows; networking stays in the local Python companion, off the render thread.
++#include "menu_module.h"
++#include "ap_panel.h"
++namespace mkwvk {
++#ifndef MENU_LAYOUT_ONLY
++namespace {
++const char* ap_status_hint(int, int variant) {
++    static std::string text;
++    if (variant >= 0) return nullptr;
++    text = ap_panel_text();
++    return text.c_str();
++}
++}
++#endif
++MENU_MODULE(archipelago) {
++    menu::tab("archipelago")
++        .row({.key = "ap_server", .label = "Server address", .help = "Server IP or hostname and port, for example archipelago.gg:38281. Enter to edit.", .kind = menu::Kind::Action})
++        .row({.key = "ap_slot", .label = "Slot name", .help = "The player name from your generated Archipelago YAML. Enter to edit.", .kind = menu::Kind::Action})
++        .row({.key = "ap_password", .label = "Room password", .help = "Optional room password. Masked on screen. On Windows the connection is saved in Credential Manager. Clear this field to forget the password.", .kind = menu::Kind::Action})
++        .row({.key = "ap_death_link", .label = "DeathLink", .help = "Share deaths with other players. Select On, then Connect to share deaths while playing the bound multiworld save.",
++              .kind = menu::Kind::Toggle, .value = &ap_death_link, .preset_exempt = true})
++        .row({.key = "ap_connect", .label = "Connect", .help = "Connect to the AP server. This development build can connect but cannot yet randomize or deliver items in the game.",
++              .kind = menu::Kind::Action, .on_activate = MENU_HOOK(ap_connect), .verb = "Connect"})
++        .row({.key = "ap_disconnect", .label = "Disconnect", .help = "Close the AP connection and stop reconnecting.", .kind = menu::Kind::Action,
++              .on_activate = MENU_HOOK(ap_disconnect), .verb = "Disconnect"})
++        .row({.key = "ap_status", .label = "Connection status", .help = "Server connection status. Connected does not mean native item delivery is ready.",
++              .kind = menu::Kind::Action, .text = MENU_HOOK([](int) { return ap_panel_text(); }),
++              .hint = MENU_HOOK(ap_status_hint)})
++        .row({.key = "ap_command", .label = "AP command", .help = "Type !help or !hint Item Name, then press Enter or Send. Server hint costs apply.", .kind = menu::Kind::Action})
++        .row({.key = "ap_send", .label = "Send", .help = "Send the typed command to the connected Archipelago server.", .kind = menu::Kind::Action, .on_activate = MENU_HOOK(ap_submit_command)});
++}
++}
+diff --git a/gpu/vk/menu/archipelago_fields.inc b/gpu/vk/menu/archipelago_fields.inc
+new file mode 100644
+index 0000000..d28a67d
+--- /dev/null
++++ b/gpu/vk/menu/archipelago_fields.inc
+@@ -0,0 +1,53 @@
++// Included by the presenter after its TextField and FieldRow declarations.
++TextField ap_server_field{{}, 0, 0, 255};
++TextField ap_slot_field{{}, 0, 0, 127};
++TextField ap_password_field{{}, 0, 0, 127, nullptr, nullptr, true};
++TextField ap_command_field{{}, 0, 0, 255};
++const char* ap_command_apply() {
++    if (!ap_command_field.len) return nullptr;
++    if (!ap_panel_send(ap_command_field.text)) return "Connect first, or wait for the command queue to clear.";
++    text_set(ap_command_field, "");
++    return nullptr;
++}
++const char* ap_storage_notice = nullptr;
++#ifdef _WIN32
++char ap_previous_server[sizeof ap_preferences::Connection::server]{};
++#endif
++
++void ap_restore_fields() {
++#ifdef _WIN32
++    ap_preferences::Connection saved;
++    if (!ap_preferences::read(saved)) {
++        ap_storage_notice = "Could not read the saved AP connection from Windows Credential Manager.";
++        return;
++    }
++    text_set(ap_server_field, saved.server);
++    text_set(ap_slot_field, saved.slot);
++    text_set(ap_password_field, saved.password);
++    snprintf(ap_previous_server, sizeof ap_previous_server, "%s", saved.server);
++    ap_configure(saved.server, saved.slot, saved.password);
++#endif
++}
++
++const char* ap_fields_apply() {
++#ifdef _WIN32
++    // A password entered for the previous room must not follow a server change.
++    if (ap_previous_server[0] && strcmp(ap_previous_server, ap_server_field.text))
++        text_set(ap_password_field, "");
++    ap_preferences::Connection details;
++    snprintf(details.server, sizeof details.server, "%.*s", ap_server_field.max, ap_server_field.text);
++    snprintf(details.slot, sizeof details.slot, "%.*s", ap_slot_field.max, ap_slot_field.text);
++    snprintf(details.password, sizeof details.password, "%.*s", ap_password_field.max, ap_password_field.text);
++    snprintf(ap_previous_server, sizeof ap_previous_server, "%s", details.server);
++    ap_storage_notice = ap_preferences::write(details) ? nullptr :
++        "Windows could not save these AP details. You can still connect for this session.";
++#endif
++    ap_configure(ap_server_field.text, ap_slot_field.text, ap_password_field.text);
++    return nullptr;
++}
++const FieldRow ap_field_rows[] = {
++    {"Server address", &ap_server_field, ap_fields_apply},
++    {"Slot name", &ap_slot_field, ap_fields_apply},
++    {"Room password", &ap_password_field, ap_fields_apply},
++    {"AP command", &ap_command_field, ap_command_apply},
++};
+diff --git a/gpu/vk/menu/archipelago_notifications.inc b/gpu/vk/menu/archipelago_notifications.inc
+new file mode 100644
+index 0000000..e9d4f85
+--- /dev/null
++++ b/gpu/vk/menu/archipelago_notifications.inc
+@@ -0,0 +1,30 @@
++// Confirmed AP acquisitions. No log parsing, networking or game-memory access here.
++static void draw_ap_notices(ui::Ctx& c, const std::vector<APNotice>& notices, double now) {
++    const float s = c.s, size = 20 * s, pad = 12 * s;
++    const float right = c.w - std::max(c.safe, 24 * s);
++    float bottom = c.h - 48 * s;
++    auto width = [&](const std::string& text) { return c.f.body->CalcTextSizeA(size, FLT_MAX, 0, text.c_str()).x; };
++    const float maximum = std::min(600 * s, c.w * .85f);
++    for (auto it = notices.rbegin(); it != notices.rend(); ++it) {
++        const auto& n = *it;
++        const float opacity = (float)std::clamp(n.expires - now, 0.0, 1.0);
++        std::string prefix = n.received ? "Received " : "You found ";
++        std::string item = n.item, sender = n.received && !n.sender.empty() ? "from " + n.sender : "";
++        auto shorten = [&](std::string text, float limit) {
++            if (width(text) <= limit) return text;
++            while (!text.empty() && width(text + "...") > limit) text.pop_back();
++            return text + "...";
++        };
++        item = shorten(item, maximum - 2 * pad - width(prefix));
++        sender = shorten(sender, maximum - 2 * pad);
++        const float box = std::max(width(prefix) + width(item), width(sender)) + 2 * pad;
++        const float height = (sender.empty() ? 34 : 58) * s;
++        const float top = bottom - height, x = right - box;
++        c.d->AddRectFilled(ImVec2(x, top), ImVec2(right, bottom), IM_COL32(12, 10, 8, (int)(190 * opacity)), 4 * s);
++        const ImVec2 pos(x + pad, top + 5 * s);
++        c.d->AddText(c.f.body, size, pos, IM_COL32(240, 235, 220, (int)(255 * opacity)), prefix.c_str());
++        c.d->AddText(c.f.body, size, ImVec2(pos.x + width(prefix), pos.y), IM_COL32(240, 145, 145, (int)(255 * opacity)), item.c_str());
++        if (!sender.empty()) c.d->AddText(c.f.body, size, ImVec2(pos.x, pos.y + 24 * s), IM_COL32(207, 193, 159, (int)(255 * opacity)), sender.c_str());
++        bottom = top - 6 * s;
++    }
++}
+diff --git a/gpu/vk/menu/archipelago_panel.inc b/gpu/vk/menu/archipelago_panel.inc
+new file mode 100644
+index 0000000..54e3ae4
+--- /dev/null
++++ b/gpu/vk/menu/archipelago_panel.inc
+@@ -0,0 +1,88 @@
++// Commit one field and activate the clicked AP control in the same click.
++bool ap_field_click(const menu_hit::Hit& hit, int buttons, bool on_field) {
++    if (cur_tab != TAB_ARCHIPELAGO || !(buttons & HOS_MOUSE_LEFT) || on_field) return false;
++    const bool command = editing == &ap_command_field;
++    const bool send = hit.part == menu_hit::kRow && hit.index == 8;
++    if (command && !send) edit_apply = nullptr; // Preserve an unsent command draft on blur.
++    edit_end(true);
++    if (editing) return true; // Validation failed: leave the field focused.
++    if (hit.part == menu_hit::kRow && hit.index >= 0 && hit.index < tab_row_count(cur_tab)) {
++        tab_selected[cur_tab] = hit.index;
++        const Row& r = rows[tab_row_to_global(cur_tab, hit.index)];
++        if (const FieldRow* f = field_row(r)) edit_start(*f->field, f->apply);
++        else if (r.setting && r.setting->on_activate && !(command && send)) r.setting->on_activate();
++    }
++    return true;
++}
++// Feature-owned layout. All controls use the menu's real text editor and hit map.
++int ap_log_scroll = 0;
++void draw_archipelago(ui::Ctx& original, float hh) {
++    ui::Ctx c = original;
++    c.s = std::min(c.s, (c.h - hh - 20.0f) / 590.0f);
++    const float s = c.s, left = std::max(c.safe, 40 * s), right = c.w - left;
++    const float rh = 42 * s, gap = 8 * s, split = left + 230 * s;
++    float y = hh + 14 * s;
++    const int selected = tab_selected[TAB_ARCHIPELAGO];
++    auto row = [&](int index, float top, float end) {
++        const Row& r = rows[tab_row_to_global(TAB_ARCHIPELAGO, index)];
++        name_cell(c, ImVec2(left, top), ImVec2(split, top + rh), r.name, selected == index);
++        float t0 = 0, t1 = 0;
++        row_value_cell(c, r, ImVec2(split, top), ImVec2(end, top + rh), selected == index, &t0, &t1);
++        hits.add(left, top, end, top + rh, menu_hit::kRow, index, split, end);
++    };
++    auto button = [&](int index, float x0, float x1, float top) {
++        const Row& r = rows[tab_row_to_global(TAB_ARCHIPELAGO, index)];
++        c.d->AddRectFilled(ImVec2(x0, top), ImVec2(x1, top + rh),
++                          selected == index ? ui::kGoldInk : ui::kTabInset, 4 * s);
++        c.d->AddRect(ImVec2(x0, top), ImVec2(x1, top + rh), ui::kEdge, 4 * s);
++        ui::text_mid_centre(c, c.f.strong, 19 * s, (x0 + x1) * .5f, top + rh * .5f, ui::kInkBright, r.name);
++        hits.add(x0, top, x1, top + rh, menu_hit::kRow, index);
++    };
++    for (int i = 0; i < 4; ++i) { row(i, y, right); y += rh + gap; }
++    const float middle = (left + right) * .5f;
++    button(4, left, middle - gap * .5f, y);
++    button(5, middle + gap * .5f, right, y);
++    y += rh + 16 * s;
++    // Status stays visible independently of log scrolling.
++    c.d->PushClipRect(ImVec2(left, y), ImVec2(right, y + 25 * s), true);
++    ui::text_mid(c, c.f.body, 17 * s, left, y + 10 * s, ui::kGoldHi, ap_panel_text().c_str());
++    c.d->PopClipRect();
++    y += 30 * s;
++    ui::text_mid(c, c.f.heading, 21 * s, left, y + 10 * s, ui::kInkBright, "AP Log");
++    ui::text_mid_right(c, c.f.body, 15 * s, right, y + 10 * s, ui::kSoft, "Mouse wheel: history | Item delivery follows the active test profile");
++    y += 27 * s;
++    const float command_y = c.h - 76 * s, bottom = command_y - 10 * s, line_h = 22 * s;
++    c.d->AddRectFilled(ImVec2(left, y), ImVec2(right, bottom), ui::rgba(12, 15, 18, 220), 4 * s);
++    c.d->AddRect(ImVec2(left, y), ImVec2(right, bottom), ui::kEdge, 4 * s);
++    static std::vector<std::string> previous_lines, wrapped;
++    static float previous_width = 0, previous_scale = 0;
++    const auto lines = ap_panel_lines();
++    const float width = right - left - 30 * s;
++    if (previous_lines != lines || previous_width != width || previous_scale != s) {
++        previous_lines = lines; previous_width = width; previous_scale = s;
++        wrapped.clear();
++        for (const auto& line : lines) {
++            const char* pos = line.c_str();
++            const char* end = pos + line.size();
++            do {
++                const char* next = c.f.body->CalcWordWrapPosition(17 * s, pos, end, width);
++                if (next <= pos && pos < end) next = pos + 1;
++                wrapped.emplace_back(pos, next);
++                pos = next;
++                while (pos < end && *pos == ' ') ++pos;
++            } while (pos < end);
++        }
++    }
++    if (wrapped.empty()) wrapped.push_back("Connect to see server messages and items. Type !help or !hint Item Name below.");
++    const int visible = std::max(1, (int)((bottom - y - 16 * s) / line_h));
++    ap_log_scroll = std::clamp(ap_log_scroll, 0, std::max(0, (int)wrapped.size() - visible));
++    int start = std::max(0, (int)wrapped.size() - visible - ap_log_scroll);
++    c.d->PushClipRect(ImVec2(left + 8 * s, y + 4 * s), ImVec2(right - 8 * s, bottom - 4 * s), true);
++    for (int i = start; i < (int)wrapped.size() && i < start + visible; ++i)
++        ui::text_mid(c, c.f.body, 17 * s, left + 12 * s, y + 17 * s + (i - start) * line_h, ui::kInk, wrapped[i].c_str());
++    c.d->PopClipRect();
++    row(7, command_y, right - 126 * s);
++    button(8, right - 116 * s, right, command_y);
++    const char* help = edit_why ? edit_why : ap_storage_notice ? ap_storage_notice : "Click a field to type. Enter applies / sends; Esc cancels. Connect applies the DeathLink setting.";
++    ui::text_mid(c, c.f.body, 15 * s, left, c.h - 16 * s, ui::kSoft, help);
++}
+diff --git a/gpu/vk/switches.def b/gpu/vk/switches.def
+index 1d8e08d..e2deaec 100644
+--- a/gpu/vk/switches.def
++++ b/gpu/vk/switches.def
+@@ -6,6 +6,8 @@
+ // The rows were first written on 2026-11-16 from a reading of each switch's code: where a row and the code disagree, the
+ // code is right and the row wants correcting.
+ SW(HOS_AB, diag, string, "off: no A/B", "<switch>=<value>[,<seconds>[,<warm-up s>]]: after the warm-up (20 s) the switch alternates every period (3 s) between its normal value and <value>, an A/B within one run; the frame trace gets ab_side (scripts/perf.py ab).")
++SW(HOS_AP_FULL_EVENTS, diag, enum, "off: prepared AP event requests disabled", "1 permits development-only seed-bound incoming events with HOS_CONTROL_AP=rw; native save/event ordering remains unverified and full-world installation stays gated.")
++SW(HOS_AP_REMOTE_PILOT, diag, enum, "off: remote delivery commands disabled", "1 enables the isolated two-item AP receiving pilot with HOS_CONTROL_AP=rw; experimental saved receipts, no automatic retry of uncertain grants.")
+ SW(HOS_ASPECT, player, float, "the menu's Aspect ratio row (ultrawide=)", "Sets the picture's aspect ratio (e.g. 2.3889) over the options file's Aspect ratio.")
+ SW(HOS_AUDIO, kill, bool, "sound device opened", "=0 opens no sound device; the mixer still runs.")
+ SW(HOS_AUDIO_CHANNELS, player, int, "the menu's Audio output row, else the default device's layout", "Forces the layout the game mixes for: 6 or more is 5.1, anything else stereo.")
+@@ -30,6 +32,7 @@ SW(HOS_COLLECT_VECTOR, kill, bool, "on: the written-page walk tests 256 marks at
+ SW(HOS_COLLECT_WIDE, kill, bool, "on: the word walk of the written pages tests 256 marks at once", "=0: the word walk steps over at most 32 clear write marks at a time, as before; the vector walk does not read it; HOS_AB may flip it.")
+ SW(HOS_COND_RECORD, attempt, enum, "0: conditional-render conditions read at replay", "1-4: conditions (and for 3, 4 the reports) are read at record time instead of at replay.")
+ SW(HOS_CONTROL, diag, string, "off: no control bridge", "Starts the control bridge on the given socket path, so a local tool or test can drive the game.")
++SW(HOS_CONTROL_AP, diag, enum, "off: AP game operations disabled", "ro permits experimental AP inventory and flag inspection; rw also permits diagnostic item grants. The menu companion uses ro.")
+ SW(HOS_CONTROL_MEM, diag, enum, "off: the control bridge cannot read or write guest memory", "ro or rw lets control bridge clients read (or read and write) the game's memory.")
+ SW(HOS_CONTROL_PEER_SID, diag, string, "unset: the control pipe is this user's alone", "Lets one more Windows account (by SID) connect to the control bridge's pipe.")
+ SW(HOS_CORES, tune, int, "6 (or the game's own count where it is set up for more)", "Sets how many cores the game sees, 1 to 8.")
+diff --git a/gpu/vk/vk_api.h b/gpu/vk/vk_api.h
+index 205f1c3..d83626e 100644
+--- a/gpu/vk/vk_api.h
++++ b/gpu/vk/vk_api.h
+@@ -5,6 +5,7 @@
+    and routes the rx_* calls to the table it returns (without it they go to stand-ins that draw nothing). The DLL
+    carries Eden's shader recompiler (gpu/vk/eden, SPIR-V back end) and sirit. */
+ #pragma once
++#include "ap_panel.h"
+ 
+ #include <stdint.h>
+ 
+@@ -14,7 +15,7 @@
+ extern "C" {
+ #endif
+ 
+-#define MKWVK_API_VERSION 48   /* (45: Windows Vulkan loader resolver; 46: romfs_read; 47: no romfs_dir; 48: game_menu_rows) */
++#define MKWVK_API_VERSION 1048   /* (45: Windows Vulkan loader resolver; 46: romfs_read; 47: no romfs_dir; 48: game_menu_rows) */
+ 
+ enum { OUTPUT_TRIAL_EXPIRED, OUTPUT_TRIAL_PREPARING, OUTPUT_TRIAL_READY, OUTPUT_TRIAL_ACTIVE, OUTPUT_TRIAL_SHOWN };
+ enum { HOS_MONITOR_CURRENT = 1, HOS_MONITOR_PRIMARY = 2 };
+@@ -484,6 +485,12 @@ typedef struct MkwVkRenderer {
+     int (*output_trial_phase)(uint64_t serial, int cancel);
+     int (*output_trial_publish)(uint64_t serial, void (*apply)(void *state, uint64_t generation), void *state);
+     void (*nvn_present_trial)(const nvn_tex *t, const int crop[4], uint64_t generation);
++    /* Version 42: AP companion mailbox; never carries credentials in settings or logs. */
++    int (*ap_panel_take)(LongshotAPRequest *out);
++    void (*ap_panel_report)(uint64_t serial, const char *text);
++    void (*ap_panel_log)(uint64_t serial, const char *text);
++    /* Version 44: confirmed acquisition HUD notifications. */
++    void (*ap_panel_notify)(uint64_t serial, const char *key, int received, const char *item, const char *sender);
+ } MkwVkRenderer;
+ 
+ /* the DLL's one export: null when Vulkan is not usable (the executable then draws nothing) */
+diff --git a/gpu/vk/vk_menu.cpp b/gpu/vk/vk_menu.cpp
+index 14b8908..f9a7684 100644
+--- a/gpu/vk/vk_menu.cpp
++++ b/gpu/vk/vk_menu.cpp
+@@ -70,6 +70,8 @@
+ #include "menu/bindings.h"   // (the Controls page's module, still used here: the grid, the options file, menu_tick)
+ #include "menu/sprint.h"   // (the Sprint module's, still used here: the Controls page's Reset lays Sprint out again)
+ #include "menu/sim_turf.h"   // (the Simulated turf page's area observation, persistence and live resource edits)
++#include "ap_panel.h"
++#include "ap_panel_preferences.h"
+ #include "menu/pipeline_list.h"   // (Save my pipeline list's, still used here: its worker finished, its line measured)
+ #include "menu/dlss5.h"   // (the DLSS 5 module's: the renderer told what its rows hold, at the start)
+ #include "menu/nfc.h"   // (the NFC module's, still used here: its tags listed when the menu opens, a scan followed)
+@@ -119,7 +121,8 @@ enum MenuTab {
+     TAB_NFC = 4,     // (longshot: the player's NFC tags, held to the game's reader: host/nn_nfp.c)
+     TAB_MODS = 5,    // (the mods folder's mods and their cheats, shown when there are mods: draw_mods)
+     TAB_DEBUG = 6,   // (the OoT debug tools, a tab of their own)
+-    TAB_COUNT = 7,
++    TAB_ARCHIPELAGO = 7,
++    TAB_COUNT = 8,
+     TAB_MOTION = TAB_COUNT,   // (longshot: not a tab of the strip, the Motion page that the Controls tab's Motion row
+                               // opens: one past the strip's tabs, so a tab added before TAB_COUNT moves it along)
+     TAB_SPEAKER = TAB_MOTION + 1,   // (longshot: not a tab either, the Controller speaker page, from the Audio tab)
+@@ -278,11 +281,12 @@ const char* vsync_env() {
+ // back are Enter and Esc, its D-pad moves the caret and cycles characters, its shoulders add and remove a character,
+ // its paste button (menu_keys::paste) pastes; a click elsewhere is Enter, a right click Esc; closing the menu is Esc too ----
+ struct TextField {
+-    char text[64];                     // (NUL-terminated)
++    char text[256];                     // (NUL-terminated)
+     int len = 0, caret = 0;            // (in bytes, a character each: ASCII)
+     int max = 63;                      // (the most it holds, below sizeof text)
+     bool (*allow)(char c) = nullptr;   // (of the printable ASCII, what it takes; nullptr all of it)
+     const char* (*pad_chars)(const TextField&) = nullptr;   // (characters offered at the caret, in cycling order)
++    bool secret = false; // Never draw a password, including while editing it.
+ };
+ enum { kTextGoOn, kTextDone, kTextCancel };
+ /// One input to a field: a character typed (a Unicode code point) or HOS_TEXT_KEY | an editing key (vk_api.h). The text and its
+@@ -418,10 +422,10 @@ constexpr int kCoreRows = sizeof core::rows / sizeof core::rows[0];
+ const char* (ini_key)(const Row& r);   // (spelled apart from its definition: the checks cut that by its text)
+ /// The model's page for each MenuTab: the strip's tabs, then the pages a row opens
+ const char* const kTabIds[TAB_PAGE + 1] = {"graphics", "audio",  "gameplay",    "controls",     "nfc",
+-                                           "mods",     "debug",  "motion",      "controller_speaker", "fps_details",
++                                           "mods",     "debug", "archipelago", "motion",      "controller_speaker", "fps_details",
+                                            "recordings", "sim_turf_settings", "dlss5_settings", "controls_page"};
+ const char* const kTabLabels[TAB_PAGE + 1] = {"Graphics", "Audio", "Gameplay", "Controls",            "NFC",
+-                                              "Mods",     "Debug", "Motion",   "Controller speaker",  "FPS counter details",
++                                              "Mods",     "Debug", "Archipelago", "Motion",   "Controller speaker",  "FPS counter details",
+                                               "Play recording", "Simulated turf", "DLSS 5 settings", "Controls"};
+ int page_tab(const char* id);   // (a page's MenuTab by its id: below)
+ // (rows modules describe, headings included; past it a row is left out, and logged. Every row is a module's: 110 of them
+@@ -1556,10 +1560,14 @@ struct FieldRow {
+     const char* (*apply)();
+ };
+ const FieldRow field_rows[] = {{"Custom output size", &output_field, output_field_apply}};
++#include "menu/archipelago_fields.inc"
+ /// A row that is a text field (a row with no value, by its name, as is_motion_row): its field and apply; nullptr any other
+ const FieldRow* field_row(const Row& r) {
+     for (const FieldRow& f : field_rows)
+         if (!r.value && !strcmp(r.name, f.name)) return &f;
++    if (r.tab == TAB_ARCHIPELAGO)
++        for (const FieldRow& f : ap_field_rows)
++            if (!r.value && !strcmp(r.name, f.name)) return &f;
+     return nullptr;
+ }
+ TextField* editing = nullptr;            // (the field that has the keyboard, menu_tick; nullptr none)
+@@ -2136,7 +2144,8 @@ void text_cell(ui::Ctx& c, ImVec2 a, ImVec2 b, const TextField& f, bool sel, boo
+     value_frame(c, a, b, sel);
+     if (sel && !typing) ui::gold(c, a + ImVec2(in, in), b - ImVec2(in, in));
+     ImFont* font = sel ? c.f.strong : c.f.body;
+-    const std::string t(f.text, (size_t)std::clamp(f.len, 0, (int)sizeof f.text - 1));
++    const size_t length = (size_t)std::clamp(f.len, 0, (int)sizeof f.text - 1);
++    const std::string t = f.secret ? std::string(length, '*') : std::string(f.text, length);
+     if (t.empty() && !typing) {
+         ui::text_mid(c, c.f.body, px, x0, mid, sel ? ui::kGoldInk : ui::kDim, placeholder);
+     } else if (!typing) {
+@@ -2419,6 +2428,8 @@ bool bug_report_picture(const char* path, uint64_t ticket) {
+                          (void*)(uintptr_t)ticket) != 0;
+ }
+ } // namespace   // (#1633: asked by the modules too, menu_module.h's "what modules ask the renderer")
++void ap_submit_command() { ap_command_apply(); }
++
+ /// A or Enter on the Bug report: the report gathered here (the menu's part) and written on a thread of its own
+ void bug_report_save() {
+     if (bug_report::state() == bug_report::kSaving) return;
+@@ -2436,7 +2447,7 @@ void bug_report_save() {
+ }
+ namespace {   // (#1633: the anonymous namespace again, after what the modules ask)
+ 
+-const char* const tab_titles[TAB_COUNT] = {"Graphics", "Audio", "Gameplay", "Controls", "NFC", "Mods", "Debug"};
++const char* const tab_titles[TAB_COUNT] = {"Graphics", "Audio", "Gameplay", "Controls", "NFC", "Mods", "Debug", "Archipelago"};
+ inline const char* tab_title(int t) { return t >= 0 && t < TAB_COUNT ? tab_titles[t] : "Settings"; }
+ inline bool cheat_is_toggle(int c) { return c == 0 || c == 1 || c == 7; }
+ 
+@@ -2627,6 +2638,8 @@ void draw_mods(ui::Ctx& c, float cx0, float cx1, float hx0, float hx1, bool narr
+     ui::prompt_bar(c, prompt_list, prompts_n);
+ }
+ 
++#include "menu/archipelago_panel.inc"
++
+ void draw_options(ui::Ctx& c) {
+     const float s = c.s, hh = banner_h(c);
+     ui::banner(c, hh);
+@@ -2699,6 +2712,7 @@ void draw_options(ui::Ctx& c) {
+         if (fit > 0) ui::text_mid_right(c, c.f.body, fit, right, vy, ui::kBannerInk, ver.c_str());
+         if (name_fit > 0) ui::text_mid_right(c, c.f.body, name_fit, right, ty + 9 * s, ui::alpha(ui::kBannerInk, 0.8f), name.c_str());
+     }
++    if (cur_tab == TAB_ARCHIPELAGO) { draw_archipelago(c, hh); return; }
+     // the rows, in the column; the help beside it
+     float cx0, cx1, hx0, hx1;
+     bool narrow;
+@@ -4242,6 +4256,7 @@ void menu_init() {
+     static bool done;
+     if (done) return;
+     done = true;
++    ap_restore_fields();
+     for (auto& count : item_counts) count.store(-1, std::memory_order_relaxed);
+     bool has_options = false;
+     bool has_output = false;   // (an output_res= line: the Output resolution chosen; none: hos_output_default, as the host)
+@@ -4742,7 +4757,7 @@ void menu_option_set(int id, int value) {
+ // its own thread: menu_mu keeps them apart from menu_tick (the present's thread) and from menu_option_set (the game's)
+ bool bridge_row(int i) { return rows[i].value && !rows[i].heading && rows[i].cheat < 0 && (row_shown(i) || rows[i].value == &opts.resolution); }
+ void bridge_fill(int i, MkwVkSetting* out) {
+-    static const char* const tabs[] = {"graphics", "audio", "gameplay", "controls", "nfc", "mods", "debug", "motion",
++    static const char* const tabs[] = {"graphics", "audio", "gameplay", "controls", "nfc", "mods", "debug", "archipelago", "motion",
+                                        "audio", "gameplay", "debug", "graphics", "graphics", "controls"};
+     static_assert(sizeof tabs / sizeof tabs[0] == TAB_PAGE + 1, "a name for each MenuTab");
+     const Row& r = rows[i];
+@@ -5257,7 +5272,7 @@ void menu_tick() {
+     bool tab_left = press[10] || pad(HOS_PAD_LSHOULDER) || pad(HOS_PAD_LTRIGGER);
+     bool tab_right = press[11] || press[12] || pad(HOS_PAD_RSHOULDER) || pad(HOS_PAD_RTRIGGER);
+     if (press[12] && (GetAsyncKeyState(VK_SHIFT) & 0x8000)) tab_left = true, tab_right = false;
+-    bool changed = menu_refresh;
++    bool changed = menu_refresh || ap_panel_changed();
+     menu_refresh = false;
+     // (longshot) the mouse, while the menu is open: the cursor in the window image's pixels (mx, my), tested against the
+     // controls as last drawn (hits, vk_menu_hit.h), whether it moved since the last frame, and its clicks and wheel since then
+@@ -5391,8 +5406,11 @@ void menu_tick() {
+         if (mouse && done == kTextGoOn) {   // (a click elsewhere sets the text, a right click puts it back; no wheel scrolling)
+             const menu_hit::Hit hit = hits.at((float)mx, (float)my);
+             const bool on_field = hit.part == menu_hit::kRow && hit.index == tab_selected[cur_tab];
+-            if ((ptr.pressed & HOS_MOUSE_LEFT) && !on_field) done = kTextDone;
+-            if (ptr.pressed & HOS_MOUSE_RIGHT) done = kTextCancel;
++            if (ap_field_click(hit, ptr.pressed, on_field)) changed = true;
++            else {
++                if ((ptr.pressed & HOS_MOUSE_LEFT) && !on_field) done = kTextDone;
++                if (ptr.pressed & HOS_MOUSE_RIGHT) done = kTextCancel;
++            }
+         }
+         if (done != kTextGoOn) edit_end(done == kTextDone), changed = true;
+     } else if (open_now.load() && page == 5) {   // (longshot) the restart question: Later (the default) or Restart now
+@@ -5670,7 +5688,11 @@ void menu_tick() {
+             if (ptr.pressed & HOS_MOUSE_RIGHT) press[5] = true;   // (as Esc)
+             // (the wheel scrolls the rows, wherever the cursor is; it never changes a value, the selection or the tab: the
+             // values change by a click on their arrows or halves, a slider's drag, Left and Right, A and Enter)
+-            if (ptr.wheel && !drag_state.active()) wheel_rows[cur_tab] += ptr.wheel, changed = true;
++            if (ptr.wheel && !drag_state.active()) {
++                if (cur_tab == TAB_ARCHIPELAGO) ap_log_scroll = std::max(0, ap_log_scroll + ptr.wheel * 3);
++                else wheel_rows[cur_tab] += ptr.wheel;
++                changed = true;
++            }
+         }
+         if (tune_down && (press[12] || tab_left || tab_right || press[1] || press[2] || press[3] || press[4] || press[5] || press[7] || ptr.pressed))
+             tune_cancelled = true;
+@@ -5742,6 +5764,10 @@ void menu_tick() {
+                     changed = true;
+                 }
+             }
++            if (cur_tab == TAB_ARCHIPELAGO) {
++                if (selected == 6) selected = press[1] ? 5 : 7;
++                if ((selected == 4 || selected == 5) && (press[3] || press[4])) selected = press[3] ? 4 : 5;
++            }
+             Row& r = rows[tab_row_to_global(cur_tab, selected)];
+             const bool confirm_selected = r.setting && r.setting->confirm;   // (#1633: Restart, Quit: gpu/vk/menu/session.cpp)
+             if (pending && (pending != &r || !mine)) pending = nullptr, changed = true;
+@@ -5765,12 +5791,12 @@ void menu_tick() {
+             else if (press[7] && is_speaker_row(r)) cur_tab = TAB_SPEAKER, tab_selected[TAB_SPEAKER] = 0, press[7] = false, changed = true;
+             else if (press[7] && is_sim_turf_row(r)) cur_tab = TAB_SIM_TURF, tab_selected[TAB_SIM_TURF] = 0, press[7] = false, changed = true;
+             else if (press[7] && is_dlss5_row(r)) cur_tab = TAB_DLSS5, tab_selected[TAB_DLSS5] = 0, press[7] = false, changed = true;
++            else if (const FieldRow* f = press[7] ? field_row(r) : nullptr) edit_start(*f->field, f->apply), changed = true;   // (longshot)
+             else if (press[7] && r.setting && r.setting->on_activate &&   // (#1633: a module's button, unless locked)
+                      !(r.setting->locked && r.setting->locked()))
+                 r.setting->on_activate(), press[7] = false, changed = true;
+             else if (press[7] && r.setting && (r.setting->kind == menu::Kind::Action || r.setting->kind == menu::Kind::Page))
+                 press[7] = false;   // (#1633: a module's button or page that did nothing (locked): not the bindings page below)
+-            else if (const FieldRow* f = press[7] ? field_row(r) : nullptr) edit_start(*f->field, f->apply), changed = true;   // (longshot)
+             else if (press[7] && !r.value && can_bind()) page = 1, csel = 0, ccol = menu_hit::kCtlPrimary, changed = true;
+             if (nfc_scan_moved()) changed = true;   // (a scan ends by itself: its line drawn again: gpu/vk/menu/nfc.cpp)
+             if ((press[3] || press[4] || press[7]) && r.value) {   // (Enter, or A, as Right)
+@@ -5838,11 +5864,14 @@ void menu_rumble_tick() {
+     if (was >= 0 && opts.rumble != was && menu_is_open() && host && host->rumble_test) host->rumble_test();
+     was = opts.rumble;
+ }
++#include "menu/archipelago_notifications.inc"
+ void menu_record(VkCommandBuffer cmd, uint32_t index, uint32_t w, uint32_t h, int colour_vision) {
+     const bool start = startup_on.load(std::memory_order_acquire);
+     const bool fps = opts.show_fps && !start;   // (no game frames yet: not "0 FPS" over the start-up screen)
+     const bool open = open_now.load(std::memory_order_relaxed);
+-    if (!start && !fps && !open) {   // (nothing shows: no ImGui frame, no render pass)
++    const double notice_now = prof_now() / 1e9;
++    const auto notices = !start && !open ? ap_panel_notices(notice_now) : std::vector<APNotice>{};
++    if (!start && !fps && !open && notices.empty()) {   // (nothing shows: no ImGui frame, no render pass)
+         // (but a new window size or Menu size since the last bake: one frame with nothing drawn that bakes the menu's glyphs
+         // and measures its page for the new size, so the next open has no hitch whatever was resized while nothing showed)
+         if (prebake_needed(w, h) && ui::begin(w, h)) {
+@@ -5867,6 +5896,7 @@ void menu_record(VkCommandBuffer cmd, uint32_t index, uint32_t w, uint32_t h, in
+     if (start) draw_startup(c);   // (under the menu)
+     if (open) draw_menu(c);
+     if (fps) draw_fps(c, open);
++    draw_ap_notices(c, notices, notice_now);
+     ::mkwvk::rec::boundary(::mkwvk::rec::B_DIRECT);   // (Dear ImGui records into cmd directly, its backend through its own pointers: what this thread recorded through vk_work.h reaches cmd first)
+     ui::record(cmd, index, w, h, colour_vision);
+ }
+@@ -5874,11 +5904,14 @@ void menu_record(VkCommandBuffer cmd, uint32_t index, uint32_t w, uint32_t h, in
+ void menu_record_image(VkCommandBuffer cmd, VkImage image, VkImageView view, uint32_t w, uint32_t h) {
+     const bool open = open_now.load(std::memory_order_relaxed);
+     const bool fps = opts.show_fps && !startup_on.load(std::memory_order_acquire);
+-    if (!open && !fps) return;
++    const double notice_now = prof_now() / 1e9;
++    const auto notices = !open && !startup_on.load(std::memory_order_acquire) ? ap_panel_notices(notice_now) : std::vector<APNotice>{};
++    if (!open && !fps && notices.empty()) return;
+     if (!ui::begin(w, h)) return;
+     ui::Ctx c = ui_ctx(w, h);
+     if (open) draw_menu(c);
+     if (fps) draw_fps(c, open);
++    draw_ap_notices(c, notices, notice_now);
+     ::mkwvk::rec::boundary(::mkwvk::rec::B_DIRECT);   // (Dear ImGui records into cmd directly, its backend through its own pointers: what this thread recorded through vk_work.h reaches cmd first)
+     ui::record_to(cmd, image, view, w, h);
+ }
+diff --git a/gpu/vk/vk_replay.cpp b/gpu/vk/vk_replay.cpp
+index 87fafee..9520a86 100644
+--- a/gpu/vk/vk_replay.cpp
++++ b/gpu/vk/vk_replay.cpp
+@@ -8812,6 +8812,10 @@ void fill_replay_table(MkwVkRenderer& t) {
+     t.jitter_sample = jitter_sample;
+     t.frame_info = frame_info;
+     t.shot = shot_ask;
++    t.ap_panel_take = ap_panel_take;
++    t.ap_panel_report = ap_panel_report;
++    t.ap_panel_log = ap_panel_log;
++    t.ap_panel_notify = ap_panel_notify;
+     t.setting = menu_setting;
+     t.setting_set = menu_setting_set;
+     t.nvn_register_sampler = register_sampler_queued;
+diff --git a/host/control.c b/host/control.c
+index 30100fc..b7ed88f 100644
+--- a/host/control.c
++++ b/host/control.c
+@@ -57,7 +57,7 @@
+ #define CTL_PENDING 64
+ #define CTL_INPUTS 256
+ #define CTL_LOG_RING 256
+-#define CTL_NODES 1024
++#define CTL_NODES 16384
+ #define CTL_MEM 8
+ #define CTL_MEM_RANGES 64
+ #define CTL_MEM_CAP (1u << 20)   /* 1 MB a request */
+@@ -311,7 +311,7 @@ typedef struct Conn {
+     unsigned log_seen;   /* (the log ring's count it has seen) */
+ } Conn;
+ 
+-enum { P_INPUT = 1, P_WAIT, P_SHOT, P_MEM, P_TELEPORT, P_STATUS };
++enum { P_INPUT = 1, P_WAIT, P_SHOT, P_MEM, P_TELEPORT, P_STATUS, P_AP };
+ enum { W_FRAME = 1, W_STATE, W_LOADING_START, W_LOADING_END, W_CHANGE, W_MAP };
+ typedef struct {
+     int used, conn, gen, kind;
+@@ -348,6 +348,8 @@ static struct {
+     const HosControlGame *game;
+     int mem_level;   /* 0 off, 1 ro, 2 rw (HOS_CONTROL_MEM) */
+     MemReq mems[CTL_MEM];
++    int ap_level;
++    struct { int state, token, abandoned; HosApRequest request; } ap;
+     char path[1024], base_dir[1040], shots_dir[1060];   /* base_dir: relative shot paths and shots/ (with its separator) */
+     ctl_mutex mu;     /* inputs, memory requests, shot results: the controller's read and the shot writer take it */
+     Input inputs[CTL_INPUTS];
+@@ -1188,6 +1190,7 @@ static int setting_find(const char *name, HosControlSetting *out) {
+         if (name_match(name, out)) return 1;
+     return 0;
+ }
++#include "control_ap_panel.inc"
+ static void cmd_option_get(int ci, const JDoc *d, int req, const char *id) {
+     Conn *c = &G.conns[ci];
+     const char *name = str_arg(d, req, "name");
+@@ -1696,6 +1699,7 @@ static void mem_submit(Conn *c, int ci, const char *id, MemReq *req, int64_t dea
+     ctl_unlock(&G.mu);
+     p->mem_slot = slot, p->deadline = deadline;
+ }
++#include "control_ap.inc"
+ static int mem_off(const char *cmd) { return !strcmp(cmd, "mem_read") || !strcmp(cmd, "mem_read_many") || !strcmp(cmd, "mem_write"); }
+ 
+ static void cmd_mem(int ci, const JDoc *d, int req, const char *id, const char *cmd) {
+@@ -1975,8 +1979,10 @@ static void request(int ci, const char *line, size_t len) {
+     else if (!strcmp(cmd, "saves")) cmd_saves(ci, id);
+     else if (!strcmp(cmd, "teleport")) cmd_teleport(ci, &d, req, id);
+     else if (!strcmp(cmd, "age")) cmd_age(ci, &d, req, id);
++    else if (!strcmp(cmd, "oot_ap_read") || !strcmp(cmd, "oot_ap_death") || !strcmp(cmd, "oot_ap_grant") || !strcmp(cmd, "oot_ap_remote") || !strcmp(cmd, "oot_ap_victory") || !strcmp(cmd, "oot_ap_snapshot") || !strcmp(cmd, "oot_ap_event")) cmd_ap(ci, &d, req, id, cmd);
+     else if (!strcmp(cmd, "shot")) cmd_shot(ci, &d, req, id);
+     else if (!strcmp(cmd, "wait")) cmd_wait(ci, &d, req, id);
++    else if (!strcmp(cmd, "ap_panel_poll") || !strcmp(cmd, "ap_panel_status") || !strcmp(cmd, "ap_panel_log") || !strcmp(cmd, "ap_panel_notify")) cmd_ap_panel(ci, &d, req, id, cmd);
+     else if (!strcmp(cmd, "option_get")) cmd_option_get(ci, &d, req, id);
+     else if (!strcmp(cmd, "option_set")) cmd_option_set(ci, &d, req, id);
+     else if (!strcmp(cmd, "subscribe")) cmd_subscribe(ci, &d, req, id);
+@@ -2041,6 +2047,7 @@ static void pending_drop(Pending *p) {
+         ctl_unlock(&G.mu);
+     } else if (p->kind == P_TELEPORT && G.game->teleport_cancel) G.game->teleport_cancel(p->token);
+     else if (p->kind == P_STATUS) G.game->game_sample_cancel(p->sample_ticket);
++    else if (p->kind == P_AP) ap_drop(p->token);
+     p->used = 0;
+ }
+ /* a client gone: what it waited for is dropped, its inputs let go */
+@@ -2066,7 +2073,7 @@ static void pending_tick(int64_t now) {
+         }
+         const int done = p->kind == P_INPUT ? input_done(p, c, now) : p->kind == P_WAIT ? wait_done(p, c, now)
+                        : p->kind == P_MEM ? mem_finished(p, c, now) : p->kind == P_TELEPORT ? teleport_done(p, c, now)
+-                       : p->kind == P_STATUS ? status_done(p, now) : shot_finished(p, c, now);
++                       : p->kind == P_STATUS ? status_done(p, now) : p->kind == P_AP ? ap_finished(p, c, now) : shot_finished(p, c, now);
+         if (done) p->used = 0;
+     }
+ }
+@@ -2525,6 +2532,8 @@ int hos_control_serve(const char *path, const HosControlGame *game) {
+         snprintf(G.shots_dir, sizeof G.shots_dir, "%sshots", G.base_dir);
+     }
+     G.state = S_BOOT;
++    G.ap_level = hos_control_mem_level(getenv("HOS_CONTROL_AP"));
++    if (G.ap_level < 0) G.ap_level = 0;
+     G.mem_level = hos_control_mem_level(getenv("HOS_CONTROL_MEM"));
+     if (G.mem_level < 0) {
+         ctl_log("control: HOS_CONTROL_MEM=%s is not ro or rw: guest memory stays off", getenv("HOS_CONTROL_MEM"));
+@@ -2617,7 +2626,13 @@ static void game_recorder(HosControlRecorder *out) {
+     out->syncs = s.syncs, out->anchors = s.anchors, out->anchors_wanted = s.anchors_wanted, out->largest = s.largest;
+     snprintf(out->path, sizeof out->path, "%s", s.path);
+ }
++int rx_control_ap_take(LongshotAPRequest *out);
++void rx_control_ap_report(uint64_t serial, const char *text);
++void rx_control_ap_log(uint64_t serial, const char *text);
++void rx_control_ap_notify(uint64_t serial, const char *key, int received, const char *item, const char *sender);
+ static HosControlGame game = {
++    .ap_panel_notify = rx_control_ap_notify,
++    .ap_panel_take = rx_control_ap_take, .ap_panel_report = rx_control_ap_report, .ap_panel_log = rx_control_ap_log,
+     .frame = game_frame, .frame_info = rx_control_frame_info, .shot = rx_control_shot, .setting = rx_control_setting,
+     .setting_set = rx_control_setting_set, .mem_region = game_mem_region, .mem_read = game_mem_read,
+     .mem_write = game_mem_write, .save_root = game_save_root, .save_end = hos_fs_save_end, .log = game_log, .quit = game_quit,
+diff --git a/host/control.h b/host/control.h
+index d21ae27..b4b632d 100644
+--- a/host/control.h
++++ b/host/control.h
+@@ -4,6 +4,7 @@
+ 
+ #include <stddef.h>
+ #include <stdint.h>
++#include "../gpu/vk/ap_panel.h"
+ 
+ #ifdef __cplusplus
+ extern "C" {
+@@ -31,6 +32,29 @@ typedef struct HosControlPicture {
+     unsigned texture_width, texture_height;
+     unsigned width, height;   /* crop size, or the texture size when there is no crop */
+ } HosControlPicture;
++/* Experimental Archipelago research API. Served at Link's update, never on the network thread.
++   Values of -1 mean unknown; unknown flags must not be interpreted as unchecked locations. */
++#define HOS_AP_FLAGS 64
++#define HOS_AP_SNAPSHOT_FLAGS 4096
++#define HOS_AP_ITEMS 16
++typedef struct HosApRequest {
++    int grant, nflags, nflags64, nitems, amount, victory, snapshot;
++    int remote, remote_op, remote_index, remote_kind;
++    int death_status, death_request;
++    unsigned death_serial;
++    int event_delivery;
++    int expected[HOS_AP_SNAPSHOT_FLAGS];
++    char event_name[16];
++    char delivery[32];
++    uint32_t hashes[HOS_AP_SNAPSHOT_FLAGS];
++    uint64_t hashes64[HOS_AP_FLAGS];
++    char names[HOS_AP_ITEMS][96];
++    int flags[HOS_AP_SNAPSHOT_FLAGS], flags64[HOS_AP_FLAGS], counts[HOS_AP_ITEMS];
++    int before, after;
++    char build[65];
++    char error[160];
++} HosApRequest;
++void hos_control_ap_service(void *ctx, void (*apply)(void *, HosApRequest *));
+ 
+ /* One of the Insert menu's settings (gpu/vk/vk_api.h MkwVkSetting's fields) */
+ typedef struct HosControlSetting {
+@@ -122,6 +146,10 @@ typedef struct HosControlGame {
+     int (*play_start)(const char *path, int sync, float sync_max);
+     void (*play_stop)(void);
+     void (*recorder)(HosControlRecorder *out);
++    int (*ap_panel_take)(LongshotAPRequest *out);
++    void (*ap_panel_report)(uint64_t serial, const char *text);
++    void (*ap_panel_log)(uint64_t serial, const char *text);
++    void (*ap_panel_notify)(uint64_t serial, const char *key, int received, const char *item, const char *sender);
+ } HosControlGame;
+ 
+ /* Listens on path and serves on a thread of its own. 0 when it could not (logged) */
+diff --git a/host/control_ap.inc b/host/control_ap.inc
+new file mode 100644
+index 0000000..e525f57
+--- /dev/null
++++ b/host/control_ap.inc
+@@ -0,0 +1,203 @@
++/* Included by control.c: experimental, opt-in game-thread mailbox. One bounded operation at a time.
++   Cancellation removes queued work. A running grant cannot be rolled back; clients must treat a lost
++   response as an uncertain outcome and never blindly retry it. The opt-in remote pilot adds bounded saved
++   intent/receipt flags; legacy oot_ap_grant still has no receipt ledger. */
++void hos_control_ap_service(void *ctx, void (*apply)(void *, HosApRequest *)) {
++    if (!hos_control_on || !G.ap_level) return;
++    HosApRequest r;
++    ctl_lock(&G.mu);
++    if (G.ap.state != 1) { ctl_unlock(&G.mu); return; }
++    G.ap.state = 2;
++    r = G.ap.request;
++    ctl_unlock(&G.mu);
++    apply(ctx, &r);   /* Guest calls may read the controller: never hold G.mu around them. */
++    ctl_lock(&G.mu);
++    G.ap.request = r;
++    G.ap.state = G.ap.abandoned ? 0 : 3;
++    ctl_unlock(&G.mu);
++}
++
++static void ap_drop(int token) {
++    ctl_lock(&G.mu);
++    if (G.ap.state && G.ap.token == token) {
++        if (G.ap.state == 2) G.ap.abandoned = 1;
++        else G.ap.state = 0;
++    }
++    ctl_unlock(&G.mu);
++}
++
++/* Decimal strings preserve all 64 bits through JSON implementations that use doubles. */
++static int ap_u64(const char *s, uint64_t *value) {
++    if (!s || *s < '1' || *s > '9') return 0;
++    uint64_t n = 0;
++    for (; *s; s++) {
++        if (*s < '0' || *s > '9') return 0;
++        unsigned digit = (unsigned)(*s - '0');
++        if (n > (UINT64_MAX - digit) / 10) return 0;
++        n = n * 10 + digit;
++    }
++    *value = n;
++    return 1;
++}
++
++static void cmd_ap(int ci, const JDoc *d, int req, const char *id, const char *cmd) {
++    Conn *c = &G.conns[ci];
++    if (!G.ap_level) return reply_error(c, id, "forbidden", "HOS_CONTROL_AP=ro or rw is required");
++    HosApRequest r = {0};
++    r.death_status = !strcmp(cmd, "oot_ap_death");
++    if (r.death_status) {
++        const char *enabled = getenv("HOS_AP_FULL_EVENTS");
++        const char *op = str_arg(d, req, "op");
++        if (G.ap_level < 2 || !enabled || strcmp(enabled, "1"))
++            return reply_error(c, id, "forbidden", "DeathLink requires an active full-world bridge");
++        if (!op || (strcmp(op, "status") && strcmp(op, "kill")))
++            return reply_error(c, id, "bad_request", "DeathLink requires status or kill");
++        r.death_request = !strcmp(op, "kill");
++    }
++    r.event_delivery = !strcmp(cmd, "oot_ap_event");
++    if (r.event_delivery) {
++        const char *enabled=getenv("HOS_AP_FULL_EVENTS"), *name=str_arg(d,req,"event");
++        if (G.ap_level<2 || !enabled || strcmp(enabled,"1"))
++            return reply_error(c,id,"forbidden","incoming events require their development launcher and rw bridge");
++        if (!name || strlen(name)!=15 || strncmp(name,"APD",3) || strspn(name+3,"0123456789abcdef")!=12)
++            return reply_error(c,id,"bad_request","prepared incoming event name required");
++        snprintf(r.event_name,sizeof r.event_name,"%s",name);
++    }
++    r.snapshot = !strcmp(cmd, "oot_ap_snapshot");
++    r.victory = !strcmp(cmd, "oot_ap_victory");
++    r.remote = !strcmp(cmd, "oot_ap_remote");
++    if (r.remote) {
++        const char *enabled = getenv("HOS_AP_REMOTE_PILOT");
++        if (G.ap_level < 2 || !enabled || strcmp(enabled, "1"))
++            return reply_error(c, id, "forbidden", "remote pilot requires its launcher and rw bridge");
++        const char *op = str_arg(d, req, "op");
++        const JNode *index = j_get(d, req, "index"), *kind = j_get(d, req, "kind");
++        if (!op || (strcmp(op, "status") && strcmp(op, "bind") && strcmp(op, "deliver")) ||
++            !index || index->type != J_NUM || (index->num != 0 && index->num != 1) ||
++            !kind || kind->type != J_NUM || (kind->num != 1 && kind->num != 2))
++            return reply_error(c, id, "bad_request", "remote op status/bind/deliver, index 0..1, kind 1..2 required");
++        r.remote_op = !strcmp(op, "bind") ? 1 : !strcmp(op, "deliver") ? 2 : 0;
++        r.remote_index = (int)index->num;
++        r.remote_kind = (int)kind->num;
++    }
++    r.grant = !strcmp(cmd, "oot_ap_grant");
++    if (r.grant && G.ap_level < 2)
++        return reply_error(c, id, "forbidden", "grants require HOS_CONTROL_AP=rw and a disposable test save");
++    const JNode *flags = j_get(d, req, "flags"), *items = j_get(d, req, "items");
++    const JNode *flags64 = j_get(d, req, "flags64");
++    if ((r.victory || r.snapshot) && (!flags || flags->type != J_ARR || flags->first < 0 || items || flags64))
++        return reply_error(c, id, "bad_request", "snapshot/victory accepts only nonempty 32-bit Boolean flags");
++    if (r.grant) {
++        const char *name = str_arg(d, req, "item");
++        const JNode *amount = j_get(d, req, "amount");
++        if (!name || !*name || strlen(name) >= sizeof r.names[0] ||
++            strspn(name, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_") != strlen(name) ||
++            !amount || amount->type != J_NUM || amount->num < 1 || amount->num > 99 || floor(amount->num) != amount->num)
++            return reply_error(c, id, "bad_request", "item: actor name, amount: integer 1..99");
++        snprintf(r.names[0], sizeof r.names[0], "%s", name);
++        r.nitems = 1, r.amount = (int)amount->num;
++    } else {
++        if ((flags && flags->type != J_ARR) || (flags64 && flags64->type != J_ARR) || (items && items->type != J_ARR))
++            return reply_error(c, id, "bad_request", "flags, flags64 and items must be arrays");
++        for (int k = flags ? flags->first : -1; k >= 0; k = d->n[k].next) {
++            const JNode *n = &d->n[k];
++            if (r.nflags == ((r.snapshot || r.event_delivery) ? HOS_AP_SNAPSHOT_FLAGS : HOS_AP_FLAGS) || n->type != J_NUM || n->num < 1 || n->num > 4294967295.0 ||
++                n->num != floor(n->num))
++                return reply_error(c, id, "bad_request", r.snapshot ? "at most 4096 nonzero uint32 flag hashes" : "at most 64 nonzero uint32 flag hashes");
++            r.hashes[r.nflags++] = (uint32_t)n->num;
++        }
++        for (int k = flags64 ? flags64->first : -1; k >= 0; k = d->n[k].next) {
++            const JNode *n = &d->n[k];
++            uint64_t hash;
++            if (r.nflags64 == HOS_AP_FLAGS || n->type != J_STR || !ap_u64(n->s, &hash))
++                return reply_error(c, id, "bad_request", "at most 64 canonical nonzero uint64 decimal strings in flags64");
++            r.hashes64[r.nflags64++] = hash;
++        }
++        for (int k = items ? items->first : -1; k >= 0; k = d->n[k].next) {
++            const JNode *n = &d->n[k];
++            if (r.nitems == HOS_AP_ITEMS || n->type != J_STR || !*n->s || strlen(n->s) >= sizeof r.names[0] ||
++                strspn(n->s, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_") != strlen(n->s))
++                return reply_error(c, id, "bad_request", "at most 16 actor names of 1..95 ASCII letters, digits or underscores");
++            snprintf(r.names[r.nitems++], sizeof r.names[0], "%s", n->s);
++        }
++    }
++    if (r.death_status && (r.nflags != 1 || r.nflags64 || r.nitems))
++        return reply_error(c, id, "bad_request", "DeathLink requires one save binding");
++    if (r.remote) {
++        if (r.nflags != 7 || r.nflags64 || r.nitems)
++            return reply_error(c, id, "bad_request", "remote pilot requires seven distinct saved flag hashes");
++        for (int i = 0; i < 7; ++i) for (int j = 0; j < i; ++j)
++            if (r.hashes[i] == r.hashes[j]) return reply_error(c, id, "bad_request", "duplicate receipt flag");
++    }
++    if (r.event_delivery) {
++        const JNode *expected=j_get(d,req,"expected");
++        if (r.nflags<4 || r.nitems || r.nflags64 || !expected || expected->type!=J_ARR)
++            return reply_error(c,id,"bad_request","incoming event requires binding, intent, receipt, permit and complete expected history");
++        int n=0;
++        for (int k=expected->first;k>=0;k=d->n[k].next) {
++            const JNode *v=&d->n[k];
++            if(n==r.nflags || v->type!=J_NUM || (v->num!=0 && v->num!=1))
++                return reply_error(c,id,"bad_request","expected values must be Boolean integers matching flags");
++            r.expected[n++]=(int)v->num;
++        }
++        if(n!=r.nflags) return reply_error(c,id,"bad_request","incomplete expected history");
++        for (int i=0;i<r.nflags;i++) for (int j=0;j<i;j++) if (r.hashes[i]==r.hashes[j])
++            return reply_error(c,id,"bad_request","duplicate incoming marker");
++    }
++    Pending *p = pending_new(ci, id, P_AP);
++    if (!p) return reply_error(c, id, "busy", "too many requests waiting");
++    ctl_lock(&G.mu);
++    if (G.ap.state) {
++        ctl_unlock(&G.mu);
++        p->used = 0;
++        return reply_error(c, id, "busy", "another game operation is pending");
++    }
++    G.ap.request = r;
++    G.ap.abandoned = 0;
++    p->token = G.ap.token = ++G.next_token;
++    G.ap.state = 1;
++    ctl_unlock(&G.mu);
++    p->deadline = ctl_now_ns() + 5000000000LL;
++}
++
++static int ap_finished(Pending *p, Conn *c, int64_t now) {
++    HosApRequest r;
++    ctl_lock(&G.mu);
++    const int done = G.ap.state == 3 && G.ap.token == p->token;
++    if (done) { r = G.ap.request; G.ap.state = 0; }
++    ctl_unlock(&G.mu);
++    if (!done) {
++        if (now < p->deadline) return 0;
++        ap_drop(p->token);
++        reply_error(c, p->id, "timeout", "no result from Link's update; a grant's outcome may be uncertain, do not retry");
++        return 1;
++    }
++    if (r.error[0]) return reply_error(c, p->id, "refused", "%s", r.error), 1;
++    Buf b = {0};
++    reply_start(&b, p->id, 1);
++    buf_printf(&b, ",\"ap_protocol\":1,\"instance\":\"%lld\",\"build\":", (long long)G.started_ns);
++    buf_str(&b, r.build);
++    buf_puts(&b, ",\"capabilities\":[\"flags64\"]");
++    if (r.event_delivery) { buf_puts(&b, ",\"event_protocol\":2,\"delivery\":"); buf_str(&b,r.delivery); }
++    if (r.death_status) {
++        buf_printf(&b, ",\"death_protocol\":1,\"deaths\":%u,\"state\":", r.death_serial);
++        buf_str(&b, r.delivery);
++    }
++    if (r.snapshot) buf_puts(&b, ",\"snapshot_protocol\":1");
++    if (r.remote) {
++        buf_puts(&b, ",\"remote_protocol\":1,\"delivery\":"); buf_str(&b, r.delivery);
++        buf_printf(&b, ",\"index\":%d,\"kind\":%d,\"before\":%d,\"after\":%d", r.remote_index, r.remote_kind, r.before, r.after);
++    }
++    if (r.grant) buf_printf(&b, ",\"before\":%d,\"after\":%d", r.before, r.after);
++    else {
++        buf_puts(&b, ",\"flags\":[");
++        for (int i = 0; i < r.nflags; i++) buf_printf(&b, "%s%d", i ? "," : "", r.flags[i]);
++        buf_puts(&b, "],\"flags64\":[");
++        for (int i = 0; i < r.nflags64; i++) buf_printf(&b, "%s%d", i ? "," : "", r.flags64[i]);
++        buf_puts(&b, "],\"counts\":[");
++        for (int i = 0; i < r.nitems; i++) buf_printf(&b, "%s%d", i ? "," : "", r.counts[i]);
++        buf_puts(&b, "]");
++    }
++    reply_end(c, &b);
++    return 1;
++}
+diff --git a/host/control_ap_panel.inc b/host/control_ap_panel.inc
+new file mode 100644
+index 0000000..0119b02
+--- /dev/null
++++ b/host/control_ap_panel.inc
+@@ -0,0 +1,47 @@
++/* Local owner-only bridge commands. Credentials are handed once to the companion,
++   without writing them to bridge logs. */
++static void cmd_ap_panel(int ci, const JDoc *d, int req, const char *id, const char *cmd) {
++    Conn *c = &G.conns[ci];
++    if (!G.game->ap_panel_take || !G.game->ap_panel_report)
++        return reply_error(c, id, "unavailable", "AP menu is unavailable in this renderer");
++    Buf b = {0};
++    if (!strcmp(cmd, "ap_panel_poll")) {
++        LongshotAPRequest r = {0};
++        const int have = G.game->ap_panel_take(&r);
++        reply_start(&b, id, 1);
++        buf_printf(&b, ",\"action\":%d,\"serial\":%llu,\"death_link\":%s", have ? r.action : 0,
++                   (unsigned long long)r.serial, r.death_link ? "true" : "false");
++        buf_puts(&b, ",\"death_protocol\":1");
++        if (have && r.action == 1) {
++            buf_puts(&b, ",\"server\":"); buf_str(&b, r.server);
++            buf_puts(&b, ",\"slot\":"); buf_str(&b, r.slot);
++            buf_puts(&b, ",\"password\":"); buf_str(&b, r.password);
++        }
++        if (have && r.action == 3) { buf_puts(&b, ",\"message\":"); buf_str(&b, r.message); }
++        memset(&r, 0, sizeof r);
++    } else if (!strcmp(cmd, "ap_panel_notify")) {
++        const JNode *serial = j_get(d, req, "serial");
++        const JNode *received = j_get(d, req, "received");
++        const char *key = str_arg(d, req, "key"), *item = str_arg(d, req, "item"), *sender = str_arg(d, req, "sender");
++        if (!serial || serial->type != J_NUM || serial->num < 0 || serial->num > 9007199254740991.0 ||
++            serial->num != floor(serial->num) || !received || received->type != J_NUM ||
++            (received->num != 0 && received->num != 1) || !key || !*key || strlen(key) > 160 ||
++            !item || !*item || strlen(item) > 128 || !sender || strlen(sender) > 128)
++            return reply_error(c, id, "bad_request", "AP notification requires bounded key/item/sender, serial and received (0 or 1)");
++        if (!G.game->ap_panel_notify) return reply_error(c, id, "unavailable", "AP notifications unavailable");
++        G.game->ap_panel_notify((uint64_t)serial->num, key, (int)received->num, item, sender);
++        reply_start(&b, id, 1);
++    } else {
++        const JNode *serial = j_get(d, req, "serial");
++        const char *text = str_arg(d, req, "text");
++        if (!serial || serial->type != J_NUM || serial->num < 0 || serial->num > 9007199254740991.0 ||
++            serial->num != floor(serial->num) || !text || strlen(text) > (!strcmp(cmd, "ap_panel_log") ? 768u : 240u))
++            return reply_error(c, id, "bad_request", "AP status requires serial and bounded text");
++        if (!strcmp(cmd, "ap_panel_log")) {
++            if (!G.game->ap_panel_log) return reply_error(c, id, "unavailable", "AP log unavailable");
++            G.game->ap_panel_log((uint64_t)serial->num, text);
++        } else G.game->ap_panel_report((uint64_t)serial->num, text);
++        reply_start(&b, id, 1);
++    }
++    reply_end(c, &b);
++}
+diff --git a/host/oot_ap.inc b/host/oot_ap.inc
+new file mode 100644
+index 0000000..deca43a
+--- /dev/null
++++ b/host/oot_ap.inc
+@@ -0,0 +1 @@
++#include "../game/oot_ap.inc"
+diff --git a/host/oot_ap_death.inc b/host/oot_ap_death.inc
+new file mode 100644
+index 0000000..9f59456
+--- /dev/null
++++ b/host/oot_ap_death.inc
+@@ -0,0 +1 @@
++#include "../game/oot_ap_death.inc"
+diff --git a/host/oot_ap_event.inc b/host/oot_ap_event.inc
+new file mode 100644
+index 0000000..e049518
+--- /dev/null
++++ b/host/oot_ap_event.inc
+@@ -0,0 +1 @@
++#include "../game/oot_ap_event.inc"
+diff --git a/host/oot_ap_remote.inc b/host/oot_ap_remote.inc
+new file mode 100644
+index 0000000..cdc381f
+--- /dev/null
++++ b/host/oot_ap_remote.inc
+@@ -0,0 +1 @@
++#include "../game/oot_ap_remote.inc"
+diff --git a/host/rx_backend.c b/host/rx_backend.c
+index 887ef90..343529b 100644
+--- a/host/rx_backend.c
++++ b/host/rx_backend.c
+@@ -932,6 +932,12 @@ static void control_setting_copy(HosControlSetting *to, const MkwVkSetting *from
+     to->value = from->value, to->lo = from->lo, to->hi = from->hi, to->step = from->step;
+     to->restart = from->restart, to->fixed = from->fixed;
+ }
++int rx_control_ap_take(LongshotAPRequest *out) {
++    return vk && vk->ap_panel_take ? vk->ap_panel_take(out) : 0;
++}
++void rx_control_ap_report(uint64_t serial, const char *text) {
++    if (vk && vk->ap_panel_report) vk->ap_panel_report(serial, text);
++}
+ int rx_control_setting(int index, HosControlSetting *out) {
+     MkwVkSetting s;
+     if (!vk || !vk->setting || !vk->setting(index, &s)) return 0;
+@@ -959,3 +965,11 @@ void rx_nvn_vmap_changing(uint64_t gpu, uint64_t size) {
+ void rx_nvn_pool_created(uint64_t gpu, uint64_t size) {
+     if (vk && vk->nvn_pool_created) vk->nvn_pool_created(gpu, size);
+ }
++
++void rx_control_ap_log(uint64_t serial, const char *text) {
++    if (vk && vk->ap_panel_log) vk->ap_panel_log(serial, text);
++}
++
++void rx_control_ap_notify(uint64_t serial, const char *key, int received, const char *item, const char *sender) {
++    if (vk && vk->ap_panel_notify) vk->ap_panel_notify(serial, key, received, item, sender);
++}
+diff --git a/tests/test_ap_connection_preferences.py b/tests/test_ap_connection_preferences.py
+new file mode 100644
+index 0000000..3945fb7
+--- /dev/null
++++ b/tests/test_ap_connection_preferences.py
+@@ -0,0 +1,109 @@
++"""Exercise committed menu edits across processes. Windows uses an isolated Credential Manager target."""
++import argparse
++import os
++from pathlib import Path
++import subprocess
++import tempfile
++import uuid
++
++RUN_ALL_ARGS = ["--cxx", "{cxx}"]
++VK = Path(__file__).resolve().parents[1] / "gpu/vk"
++# Non-Windows CI substitutes the vault calls only. Production has no text-file fallback.
++MOCK = r"""
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <vector>
++using BYTE=unsigned char; using DWORD=unsigned int; using LPWSTR=wchar_t*;
++constexpr int CRED_TYPE_GENERIC=1, ERROR_NOT_FOUND=1168, CRED_PERSIST_LOCAL_MACHINE=2, FALSE=0;
++struct CREDENTIALW {int Type; LPWSTR TargetName; BYTE* CredentialBlob; DWORD CredentialBlobSize; int Persist;};
++using PCREDENTIALW=CREDENTIALW*;
++static int error;
++int GetLastError(){return error;}
++void SecureZeroMemory(void* p,size_t n){std::memset(p,0,n);}
++bool CredReadW(const wchar_t*,int,int,PCREDENTIALW* result){
++    static CREDENTIALW cred{}; static std::vector<BYTE> buf;
++    FILE* f=std::fopen("mock-vault","rb");
++    if(!f){error=ERROR_NOT_FOUND;return false;}
++    buf.clear();int ch;while((ch=std::fgetc(f))!=EOF)buf.push_back((BYTE)ch);
++    std::fclose(f);cred.CredentialBlob=buf.data();cred.CredentialBlobSize=buf.size();*result=&cred;return true;
++}
++void CredFree(PCREDENTIALW){}
++bool CredWriteW(PCREDENTIALW c,int){
++    if(c->Persist!=CRED_PERSIST_LOCAL_MACHINE || std::getenv("MOCK_WRITE_FAIL"))return false;
++    FILE* f=std::fopen("mock-vault","wb");if(!f)return false;
++    bool ok=std::fwrite(c->CredentialBlob,1,c->CredentialBlobSize,f)==c->CredentialBlobSize;
++    return std::fclose(f)==0 && ok;
++}
++bool CredDeleteW(const wchar_t*,int,int){if(!std::remove("mock-vault"))return true;error=ERROR_NOT_FOUND;return false;}
++"""
++SOURCE = r"""
++#include <cassert>
++#include <cstdio>
++#include <cstring>
++#include <string>
++#include "ap_panel_preferences.h"
++using namespace mkwvk;
++struct TextField {char text[256];int len,caret,max;void* allow=nullptr;void* pad=nullptr;bool masked=false;};
++void text_set(TextField& f,const char* s){snprintf(f.text,sizeof f.text,"%.*s",f.max,s);f.len=f.caret=strlen(f.text);}
++struct FieldRow {const char* n;TextField* f;const char* (*apply)();};
++bool ap_panel_send(const char*){return false;}
++std::string host, player, secret;
++void ap_configure(const char* h,const char* p,const char* s){host=h;player=p;secret=s;}
++#include "menu/archipelago_fields.inc"
++void set(int i,const char* value){
++    text_set(*ap_field_rows[i].f,value);assert(!ap_field_rows[i].apply());
++}
++void check(const char* h,const char* p,const char* s){
++    assert(host==h && player==p && secret==s);
++    assert(ap_server_field.text==host && ap_slot_field.text==player && ap_password_field.text==secret);
++    assert(ap_password_field.masked && ap_password_field.caret==(int)secret.size());
++}
++int main(int argc,char** argv){
++    assert(argc==2);std::string phase=argv[1];ap_restore_fields();
++    if(phase=="first"){
++        check("","","");set(0,"room.example:38281");set(1,"Link Receiver");set(2,"demo % pass");assert(!ap_storage_notice);
++    }else if(phase=="edit"){
++        check("room.example:38281","Link Receiver","demo % pass");set(1,"Other Slot");set(2,"");assert(!ap_storage_notice);
++    }else if(phase=="switch"){
++        check("room.example:38281","Other Slot","");set(2,"temporary");set(0,"other.example:4000");
++        check("other.example:4000","Other Slot","");
++    }else if(phase=="limits"){
++        check("other.example:4000","Other Slot","");set(0,std::string(255,'a').c_str());set(1,std::string(127,'b').c_str());set(2,std::string(127,'c').c_str());
++    }else if(phase=="clear"){
++        check(std::string(255,'a').c_str(),std::string(127,'b').c_str(),std::string(127,'c').c_str());set(0,"");set(1,"");set(2,"");
++    }else if(phase=="empty"){check("","","");assert(!ap_storage_notice);
++    }else if(phase=="malformed"){check("","","");assert(ap_storage_notice);
++    }else if(phase=="no-vault"){set(0,"temporary.example");check("temporary.example","","");assert(ap_storage_notice);
++    }else return 1;
++}
++"""
++
++def main():
++    arg = argparse.ArgumentParser()
++    arg.add_argument("--cxx", default="g++")
++    cxx = arg.parse_args().cxx
++    with tempfile.TemporaryDirectory() as td:
++        root = Path(td)
++        (root / "case.cpp").write_text(SOURCE)
++        header = (VK / "ap_panel_preferences.h").read_text()
++        (root / "ap_panel_preferences.h").write_text(header.replace("Longshot-AP/Archipelago/connection-v1",
++                                                                    "Longshot-AP-Test/" + uuid.uuid4().hex))
++        flags = ["-ladvapi32"] if os.name == "nt" else ["-D_WIN32"]
++        if os.name != "nt":
++            (root/"windows.h").write_text("#pragma once\n")
++            (root/"wincred.h").write_text(MOCK)
++        exe = root / ("case.exe" if os.name == "nt" else "case")
++        subprocess.run([cxx,"-std=c++20","-Wall","-Wextra","-Werror","-I"+str(root),"-I"+str(VK),
++                        str(root/"case.cpp"),"-o",str(exe),*flags],check=True)
++        for phase in ("first","edit","switch","limits","clear","empty"):
++            subprocess.run([exe,phase],cwd=root,check=True)
++        if os.name != "nt":
++            (root/"mock-vault").write_bytes(b"example\0partial")
++            subprocess.run([exe,"malformed"],cwd=root,check=True)
++            (root/"mock-vault").unlink()
++            subprocess.run([exe,"no-vault"],cwd=root,check=True,env=dict(os.environ,MOCK_WRITE_FAIL="1"))
++    print("AP connection preferences passed the menu and restart checks")
++
++if __name__=="__main__":
++    main()
+diff --git a/tests/test_ap_deathlink.py b/tests/test_ap_deathlink.py
+new file mode 100644
+index 0000000..c975c1e
+--- /dev/null
++++ b/tests/test_ap_deathlink.py
+@@ -0,0 +1,66 @@
++"""Compile the native DeathLink observer with deterministic gameplay and save inputs."""
++import argparse
++from pathlib import Path
++import subprocess
++import tempfile
++
++ROOT = Path(__file__).resolve().parents[1]
++HARNESS = r'''
++#include <assert.h>
++#include <stdio.h>
++#include <stdint.h>
++#include <string.h>
++#include "control.h"
++typedef int Ctx;
++static int64_t now = 100;
++static int64_t life = 12;
++static int oot_ap_life(int64_t *v) { *v=life; return 1; }
++static int loading, bound = 1, dead, playing, calls;
++static const char *hos_main_build_id = "e0f3ccfaf50065ae4ea01eb5aeb13b1a45da3348";
++static int64_t hos_now_ns(void) { return now; }
++static int oot_event_playing(Ctx *c) { (void)c; return playing; }
++static int oot_gamedata_bool(Ctx *c, uint32_t hash, int *out) {
++    (void)c;
++    if (hash == 1) *out = bound;
++    else if (hash == 0xef2b60c2u) *out = loading;
++    else if (hash == 0x2fd0bc6cu) *out = dead;
++    else return 0;
++    return 1;
++}
++static int oot_ap_event_request(Ctx *c,const char *event) {
++    (void)c; assert(strcmp(event,"DmF_SY_GameOver")==0); ++calls; return 1;
++}
++#include "oot_ap_death.inc"
++int main(void) {
++    Ctx c=0;
++    HosApRequest r={0}; r.nflags=1; r.hashes[0]=1;
++    oot_ap_death(&c,&r); assert(!strcmp(r.delivery,"ready") && r.death_serial==0);
++    dead=1; oot_ap_death_observe(&c,now); oot_ap_death_observe(&c,now);
++    dead=0; oot_ap_death(&c,&r); assert(r.death_serial==1);
++    r.death_request=1;
++    bound=0; oot_ap_death(&c,&r); assert(!calls);
++    bound=1; loading=1; oot_ap_death(&c,&r); assert(!calls);
++    loading=0; playing=1; oot_ap_death(&c,&r); assert(!calls);
++    playing=0; oot_ap_death(&c,&r); assert(!strcmp(r.delivery,"requested") && calls==1);
++    oot_ap_death(&c,&r); assert(calls==1);
++    dead=1; playing=1; oot_ap_death_observe(&c,now);
++    dead=0; playing=0; r.death_request=0; oot_ap_death(&c,&r); assert(r.death_serial==1);
++    dead=1; oot_ap_death(&c,&r); assert(r.death_serial==2);
++    dead=0; life=0; oot_ap_death(&c,&r); assert(r.death_serial==2);
++    life=12; oot_ap_death(&c,&r);
++    life=0; oot_ap_death(&c,&r); assert(r.death_serial==3);
++    now+=16000000000LL; oot_ap_death_observe(&c,now); assert(!ap_death.binding);
++    puts("PASS bound DeathLink, gameplay guards, remote echo and independent second death");
++}
++'''
++
++if __name__ == '__main__':
++    parser = argparse.ArgumentParser()
++    parser.add_argument('--cc',default='cc')
++    with tempfile.TemporaryDirectory() as tmp:
++        source = Path(tmp)/'death.c'
++        exe = Path(tmp)/'test.exe'
++        source.write_text(HARNESS)
++        subprocess.run([parser.parse_args().cc,'-std=c11','-I',str(ROOT/'host'),
++                        str(source),'-o',str(exe)],check=True)
++        subprocess.run([str(exe)],check=True)
+diff --git a/tests/test_ap_event_delivery.py b/tests/test_ap_event_delivery.py
+new file mode 100644
+index 0000000..435a9ae
+--- /dev/null
++++ b/tests/test_ap_event_delivery.py
+@@ -0,0 +1,57 @@
++"""Compiled reward-event dispatch is exact-build, bound, one outstanding request.
++Run: python -I tests/test_ap_event_delivery.py [--cc gcc|clang]. Game-free C stand-ins.
++"""
++import argparse,os,subprocess,sys,tempfile
++from pathlib import Path
++ROOT=Path(__file__).resolve().parents[1]
++RUN_ALL_ARGS=['--cc','{cc}']
++def main():
++ p=argparse.ArgumentParser();p.add_argument('--cc',default='gcc');a=p.parse_args()
++ source=ROOT/'host/oot_ap_event.inc';assert source.exists(),'Native incoming event dispatcher missing'
++ code=r'''
++#include <assert.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <string.h>
++#include "control.h"
++typedef struct {uint64_t x[32];} Ctx;
++typedef void(*A64Fn)(Ctx*);
++#define OOT_EVENT_ARG_SIZE 0x1b20ULL
++#define OOT_EVENTMGR_SLOT 1
++static unsigned char mem[65536];
++static const char *hos_main_build_id="e0f3ccfaf50065ae4ea01eb5aeb13b1a45da3348";
++static int loading,playing,requests,releases,flags[10],available=1;
++static uint64_t recomp_load64(Ctx*c,uint64_t at){(void)c;uint64_t v;memcpy(&v,mem+at,8);return v;}
++static uint32_t recomp_load32(Ctx*c,uint64_t at){(void)c;uint32_t v;memcpy(&v,mem+at,4);return v;}
++static void recomp_store64(Ctx*c,uint64_t at,uint64_t v){(void)c;memcpy(mem+at,&v,8);}
++static void *hos_guest_range(uint64_t at,size_t n){return at+n<=sizeof mem?mem+at:NULL;}
++static uint64_t oot_singleton(Ctx*c,int slot){(void)c;(void)slot;return 100;}
++static int oot_event_playing(Ctx*c){(void)c;return playing;}
++static int oot_gamedata_bool(Ctx*c,uint32_t h,int*v){(void)c;if(h==0xef2b60c2u){*v=loading;return 1;}if(h>9)return 0;*v=flags[h];return 1;}
++static int oot_ap_saved_bool(Ctx*c,uint32_t h,int v){(void)c;flags[h]=v;return 1;}
++static void make(Ctx*c){uint64_t at=c->x[0];memset(mem+at,0,OOT_EVENT_ARG_SIZE);uint64_t buf=at+1000;memcpy(mem+at+6800,&buf,8);uint32_t cap=100;memcpy(mem+at+6808,&cap,4);}
++static void request(Ctx*c){requests++;assert(!strncmp((char*)mem+recomp_load64(c,c->x[1]+6800),"APD",3));c->x[0]=1;}
++static void link(Ctx*c){(void)c;}
++static void release(Ctx*c){(void)c;releases++;}
++static A64Fn a64_lookup(uint64_t addr){if(!available)return NULL;return addr==0x80d99f10ULL?make:addr==0x80d9a820ULL?request:addr==0x802dc440ULL?link:release;}
++'''+source.read_text()+r'''
++int main(void){Ctx c={0};c.x[31]=60000;Ctx saved=c;HosApRequest r={0};r.event_delivery=1;r.nflags=5;r.hashes[0]=1;r.hashes[1]=2;r.hashes[2]=3;r.hashes[3]=4;r.hashes[4]=5;strcpy(r.event_name,"APD0123456789ab");oot_ap_event_player=42;
++ r.expected[0]=1;r.expected[4]=1; /* A prior completed source/check. */
++ oot_ap_event(&c,&r);assert(!strcmp(r.delivery,"not_dispatched")&&!requests);r.error[0]=0;
++ flags[1]=1;flags[5]=1;loading=1;oot_ap_event(&c,&r);assert(!strcmp(r.delivery,"not_dispatched")&&!requests);loading=0;
++ playing=1;oot_ap_event(&c,&r);assert(!strcmp(r.delivery,"not_dispatched")&&!requests);playing=0;
++ flags[5]=0;oot_ap_event(&c,&r);assert(!strcmp(r.delivery,"not_dispatched")&&!requests&&!flags[4]); /* rollback after snapshot */
++ flags[5]=1;oot_ap_event(&c,&r);assert(!r.error[0]&&requests==1&&releases==2&&flags[4]&&!memcmp(&c,&saved,sizeof c));
++ r.expected[3]=1;oot_ap_event(&c,&r);assert(requests==1&&!strcmp(r.delivery,"uncertain"));
++ flags[2]=1;flags[3]=1;r.expected[1]=r.expected[2]=1;oot_ap_event(&c,&r);assert(requests==1&&!strcmp(r.delivery,"applied"));
++ r.hashes[1]=6;r.hashes[2]=7;r.hashes[3]=8;r.expected[1]=r.expected[2]=r.expected[3]=0;strcpy(r.event_name,"APD0123456789ac");oot_ap_event(&c,&r);assert(requests==2);
++ hos_main_build_id="e0f3ccfa-other";r.error[0]=0;oot_ap_event(&c,&r);assert(r.error[0]&&requests==2);
++ return 0;}
++
++'''
++ with tempfile.TemporaryDirectory() as tmp:
++  p=Path(tmp);src=p/'test.c';src.write_text(code);exe=p/('test.exe' if os.name=='nt' else 'test')
++  subprocess.run([a.cc,'-std=c11','-Wall','-Wextra','-Werror','-I',str(ROOT/'host'),str(src),'-o',str(exe)],check=True)
++  subprocess.run([str(exe)],check=True,timeout=10)
++ print('PASS native event binding, busy guards, no retry, context and link cleanup')
++if __name__=='__main__':main()
+diff --git a/tests/test_ap_snapshot_transport.py b/tests/test_ap_snapshot_transport.py
+new file mode 100644
+index 0000000..cf99e03
+--- /dev/null
++++ b/tests/test_ap_snapshot_transport.py
+@@ -0,0 +1,57 @@
++"""Real control parser/mailbox serializes a full snapshot without opening a socket.
++Run: python -I tests/test_ap_snapshot_transport.py [--cc gcc|clang].
++"""
++import argparse,os,subprocess,tempfile
++from pathlib import Path
++ROOT=Path(__file__).resolve().parents[1]
++RUN_ALL_ARGS=['--cc','{cc}']
++def main():
++ p=argparse.ArgumentParser();p.add_argument('--cc',default='gcc');a=p.parse_args()
++ code=r'''
++#define HOS_CONTROL_NO_GAME
++#include "control.c"
++#include <assert.h>
++static int calls;
++static void apply(void *ctx,HosApRequest*r){(void)ctx;calls++;assert((r->snapshot||r->event_delivery)&&!r->grant&&!r->remote);if(r->event_delivery){assert(r->nflags==4096);for(int i=0;i<r->nflags;i++)assert(r->expected[i]==i%2);strcpy(r->delivery,"not_dispatched");}for(int i=0;i<r->nflags;i++)r->flags[i]=i%2;strcpy(r->build,"test");}
++static void ask(const char*cmd,int count,const char*extra,int expected){
++ Buf b={0};buf_printf(&b,"{\"id\":1,\"cmd\":\"%s\",\"flags\":[",cmd);
++ for(int i=0;i<count;i++)buf_printf(&b,"%s%u",i?",":"",4294967295u-i);
++ buf_printf(&b,"]%s}",extra);assert(b.n<CTL_LINE_MAX);
++ buf_free(&G.conns[0].out);request(0,b.p,b.n);buf_free(&b);
++ if(expected){assert(G.ap.state==1);hos_control_ap_service(NULL,apply);assert(G.ap.state==3);assert(ap_finished(&G.pending[0],&G.conns[0],0));G.pending[0].used=0;
++ assert(strstr(G.conns[0].out.p,"\"snapshot_protocol\":1"));assert(strstr(G.conns[0].out.p,"\"ok\":true"));}
++ else{assert(!G.ap.state);assert(strstr(G.conns[0].out.p,"\"ok\":false"));}
++}
++static void ask_event(void){
++ Buf b={0};buf_puts(&b,"{\"id\":1,\"cmd\":\"oot_ap_event\",\"event\":\"APD0123456789ab\",\"flags\":[");
++ for(int i=0;i<4096;i++)buf_printf(&b,"%s%u",i?",":"",4294967295u-i);
++ buf_puts(&b,"],\"expected\":[");for(int i=0;i<4096;i++)buf_printf(&b,"%s%d",i?",":"",i%2);buf_puts(&b,"]}");
++ assert(b.n<CTL_LINE_MAX);buf_free(&G.conns[0].out);request(0,b.p,b.n);buf_free(&b);
++ assert(G.ap.state==1);hos_control_ap_service(NULL,apply);assert(ap_finished(&G.pending[0],&G.conns[0],0));G.pending[0].used=0;
++ assert(strstr(G.conns[0].out.p,"\"event_protocol\":2"));assert(strstr(G.conns[0].out.p,"\"delivery\":\"not_dispatched\""));
++}
++int main(void){
++ G.ap_level=1;hos_control_on=1;G.conns[0].used=1;G.conns[0].gen=1;
++ ask("oot_ap_snapshot",4096,"",1);assert(calls==1);
++ ask("oot_ap_snapshot",4097,"",0);ask("oot_ap_snapshot",0,"",0);
++ ask("oot_ap_read",65,"",0);ask("oot_ap_snapshot",2,",\"items\":[]",0);
++ ask("oot_ap_snapshot",2,",\"flags64\":[]",0);
++ G.ap_level=0;ask("oot_ap_snapshot",2,"",0);assert(calls==1);
++ G.ap_level=2;
++#ifdef _WIN32
++ _putenv_s("HOS_AP_FULL_EVENTS","1");
++#else
++ setenv("HOS_AP_FULL_EVENTS","1",1);
++#endif
++ ask_event();assert(calls==2);
++ buf_free(&G.conns[0].out);return 0;
++}
++'''
++ with tempfile.TemporaryDirectory() as td:
++  root=Path(td);src=root/'test.c';src.write_text(code);exe=root/('test.exe' if os.name=='nt' else 'test')
++  warnings=[] if 'clang' in a.cc else ['-Wno-format-truncation']
++  libs=['-ladvapi32'] if os.name=='nt' else ['-lpthread','-lm']
++  subprocess.run([a.cc,'-std=c11','-D_GNU_SOURCE','-D_CRT_SECURE_NO_WARNINGS','-Wall','-Wextra','-Werror',*warnings,'-I',str(ROOT/'host'),str(src),'-o',str(exe),*libs],check=True)
++  subprocess.run([str(exe)],check=True,timeout=15)
++ print('PASS: control parser/dispatch/mailbox/response: 4096 flags; bounds/legacy/write restrictions')
++if __name__=='__main__':main()

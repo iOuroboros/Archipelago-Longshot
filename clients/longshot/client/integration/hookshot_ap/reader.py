@@ -84,6 +84,12 @@ class FullCollectionReader(VictoryReader):
 class FullWorldReader(FullCollectionReader):
     """Prepared incoming event request; no arbitrary actor or raw save write."""
     async def call(self,cmd,**fields):
+        if cmd == 'oot_ap_death' and set(fields) == {'flags', 'op'}:
+            flags = fields['flags']
+            if (fields['op'] in ('status', 'kill') and isinstance(flags, list) and len(flags) == 1
+                    and type(flags[0]) is int and 0 < flags[0] < 2**32):
+                return await self._call(cmd, **fields)
+            raise ValueError('Invalid DeathLink save binding or operation')
         if cmd=='oot_ap_event' and set(fields)=={'event','flags','expected'}:
             return await self._call(cmd,**fields)
         return await super().call(cmd,**fields)

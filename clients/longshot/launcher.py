@@ -68,6 +68,9 @@ def prepare(home, state, path):
     return profile
 
 def play(home,state,game):
+    revision = game.name.split('.')[0]
+    nightly = ' (nightly-895-22d0d200)' if revision == '22d0d20098d6acaf16761ec18cc7b80059b19e46' else ''
+    print('Launching Longshot ' + revision[:12] + nightly, flush=True)
     from longshot_ap import launch
     from hookshot_ap.access_contract import digest
     p=home/'profiles'/state['profile']

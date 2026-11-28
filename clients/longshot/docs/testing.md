@@ -1,4 +1,4 @@
-# Public test coverage for 0.1.43
+# Public test coverage
 
 | Check | Result |
 | --- | --- |
@@ -12,3 +12,11 @@
 ## First Windows playthrough
 
 Generate a room using the default YAML plus one player from another game. Install from the extracted kit on a clean Windows machine, connect, enroll the save and exchange an item in each direction. Confirm the displayed recipient, its inventory effect, server acknowledgement and persistence after a full restart. Play through Ganon to test victory reporting. If the first build fails, include the first error in last-build.log. These complete Windows runs are pending.
+
+
+## Client 0.1.44 and nightly 895
+
+- Two connected slots on a stock AP 0.6.7 server exchanged DeathLink events in both directions with a simulated game bridge. The client discarded the duplicate, its own echo, and a death for a different save.
+- The native C harness exercised the game-thread observer, Game Over event request, loading and binding checks, and a second independent local death on both supported native source layouts.
+- The updater tests exercised migration from the 0.1.43 cache, legacy and Rust builder selection, offline fallback, failed compilation and patching, rollback, and retention of a saved profile.
+- Windows build and play verification is pending. Test a local death and a received death after continuing, then reconnect at the title screen and confirm that play resumes without a delayed death.

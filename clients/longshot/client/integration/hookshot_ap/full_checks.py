@@ -143,6 +143,7 @@ class FullCollectionClient:
 
 class FullWorldClient(FullCollectionClient):
     """Development composition: full check reporting plus compiled incoming events."""
+    supports_deathlink = True
     items_handling=1 # Local rewards are already granted by their native check.
     ready_message='Connected. Compiled full-world checks and incoming reward events; native verification pending.'
     def __init__(self,plan,compiled,directory,game):

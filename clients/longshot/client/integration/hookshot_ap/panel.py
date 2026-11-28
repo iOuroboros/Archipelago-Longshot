@@ -32,6 +32,9 @@ class PanelSession:
         self.death_link = bool(request.get("death_link"))
         self.report, self.log = report, log
         self.pilot = pilot
+        from .deathlink import DeathLink
+        self.deaths = (DeathLink(pilot, self.slot) if self.death_link and request.get('death_protocol') == 1
+                       and getattr(pilot, 'supports_deathlink', False) else None)
         self.notify = notify
         self.monitor_task = None
         self.ws = None
@@ -119,7 +122,7 @@ class PanelSession:
                 "cmd": "Connect", "game": self.pilot.plan["game"] if self.pilot else GAME, "name": self.slot,
                 "password": self.password, "uuid": "longshot-ap-panel-" + self.slot,
                 "version": {"major": 0, "minor": 6, "build": 7, "class": "Version"},
-                "tags": ["AP"] if self.pilot else ["AP", "Tracker"], "items_handling": getattr(self.pilot, 'items_handling', 0) if self.pilot else 7, "slot_data": True,
+                "tags": (["AP", "DeathLink"] if self.deaths else ["AP"] if self.pilot else ["AP", "Tracker"]), "items_handling": getattr(self.pilot, 'items_handling', 0) if self.pilot else 7, "slot_data": True,
             }]))
         elif cmd == "Connected":
             self.authenticated = True
@@ -139,12 +142,18 @@ class PanelSession:
             await self.report("Connected.")
             await self.emit(getattr(self.pilot,'ready_message',
                 "Prepared seed verified. Check scanning waits for gameplay; the AP connection stays active in menus."))
+            if self.deaths:
+                await self.emit("DeathLink enabled for the bound save.")
+            elif self.death_link:
+                await self.emit("DeathLink unavailable with this runtime or profile.")
             if not self.monitor_task:
                 self.monitor_task = asyncio.create_task(self.monitor(ws))
         elif cmd == "ConnectionRefused":
             reason = "Wrong room password." if "InvalidPassword" in packet.get("errors", []) else "Check slot name and game."
             await self.report("Connection refused. " + reason)
             return False
+        elif cmd == "Bounced" and self.deaths and self.authenticated:
+            self.deaths.receive(packet)
         elif cmd == "RoomUpdate":
             self.update_players(packet)
             if self.pilot:
@@ -194,6 +203,8 @@ class PanelSession:
             while True:
                 await self.pilot.tick(send, self.emit)
                 await self.flush_notifications()
+                if self.deaths:
+                    await self.deaths.tick(send, self.emit)
                 await asyncio.sleep(.25)
         except Exception:
             await self.report("Check reporting stopped. Preserve the save and journal; inspect the bridge/build/placement error before retrying.")
@@ -244,6 +255,8 @@ class PanelSession:
                         await asyncio.gather(self.monitor_task, return_exceptions=True)
                         self.monitor_task = None
                     if self.pilot: self.pilot.validated = False
+                    if self.deaths:
+                        self.deaths.reset()
                     self.authenticated = False
                     self.ws = None
                 await asyncio.sleep(delay)
